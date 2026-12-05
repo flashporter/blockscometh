@@ -1,0 +1,241 @@
+/* com/newgrounds/Medal.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+BitmapData *Medal_DEFAULT_ICON;
+As3List *Medal_DIFFICULT_NAMES;
+
+const As3Class Medal_class = {
+	"Medal", NULL, NULL,
+};
+
+Medal *Medal_new(uint32_t param1, const char *param2, uint32_t param3, uint32_t param4, bool param5, const char *param6)
+{
+	if (!Medal_inited)
+		Medal_static_init();
+	Medal *self = as3_alloc_obj(sizeof *self);
+	self->klass = &Medal_class;
+	self->_unlocked = false;
+	Medal_ctor(self, param1, param2, param3, param4, param5, param6);
+	return self;
+}
+
+void Medal_ctor(Medal *self, uint32_t volatile param1, const char *volatile param2, uint32_t volatile param3, uint32_t volatile param4, bool volatile param5, const char *volatile param6)
+{
+	uint32_t volatile id = 0;
+	const char *volatile name = NULL;
+	uint32_t volatile value = 0;
+	uint32_t volatile difficulty = 0;
+	bool volatile unlocked = false;
+	const char *volatile iconUrl = NULL;
+	URLRequest *_t2;
+	id = param1;
+	name = param2;
+	value = param3;
+	difficulty = param4;
+	unlocked = param5;
+	iconUrl = param6;
+	AS3_STORE_WB(BitmapData *, self->_icon, Medal_DEFAULT_ICON);
+	/* super() */ (void)0;
+	self->_id = id;
+	AS3_STORE_WB(const char *, self->_name, name);
+	self->_value = value;
+	self->_difficultyId = difficulty;
+	self->_unlocked = unlocked;
+	if (as3_str_truthy(iconUrl)) {
+		AS3_STORE_WB(URLRequest *, self->_iconUrl, URLRequest_new(iconUrl));
+		AS3_STORE_WB(Loader *, self->_iconLoader, Loader_new());
+		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), Event_INIT, any_fn(self, (void *)Medal_onIconLoaderInit), false, 0, false);
+		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), IOErrorEvent_IO_ERROR, any_fn(self, (void *)Medal_onIconLoaderError), false, 0, false);
+		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)Medal_onIconLoaderError), false, 0, false);
+		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), Event_COMPLETE, any_fn(self, (void *)Medal_onIconLoaderComplete), false, 0, false);
+		{
+			As3Try _try1;
+			bool _try1_pass = false;
+			as3_try_enter(&_try1);
+			if (setjmp(_try1.jb) == 0) {
+				_t2 = self->_iconUrl, Loader_load((Loader *)self->_iconLoader, _t2, any_obj(LoaderContext_new(true, NULL, any_obj(NULL))));
+				as3_try_leave();
+			}
+			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
+				Error *e = ((Error *)any_to_obj(_try1.error));
+				(void)e;
+				Medal_onIconLoaderError((Medal *)self, NULL);
+			}
+			else
+				_try1_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try1_pass)
+				as3_throw(_try1.error);
+		}
+	}
+}
+
+Medal *Medal_createFromObject(Any param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	return Medal_new(AS3_UINT(any_to_num(dyn_get_site(&_ds1, &Medal_class, param1, "medal_id"))), any_coerce_str(dyn_get_site(&_ds2, &Medal_class, param1, "medal_name")), AS3_UINT(any_to_num(dyn_get_site(&_ds3, &Medal_class, param1, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_ds4, &Medal_class, param1, "medal_difficulty"))), dyn_bool_site(&_ds5, &Medal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_ds6, &Medal_class, param1, "medal_icon")));
+	return NULL;
+}
+
+const char *Medal_get_difficulty(Medal *self)
+{
+	AS3_SELF(self);
+	return any_coerce_str(List_get(Medal_DIFFICULT_NAMES, (int32_t)(self->_difficultyId)));
+	return NULL;
+}
+
+uint32_t Medal_get_difficultyId(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_difficultyId;
+	return 0;
+}
+
+BitmapData *Medal_get_icon(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_icon;
+	return NULL;
+}
+
+uint32_t Medal_get_id(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_id;
+	return 0;
+}
+
+const char *Medal_get_name(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_name;
+	return NULL;
+}
+
+bool Medal_get_unlocked(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_unlocked;
+	return false;
+}
+
+bool Medal_isUnlocked(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_unlocked;
+	return false;
+}
+
+void Medal_set_unlocked(Medal *self, bool param1)
+{
+	AS3_SELF(self);
+	self->_unlocked = param1;
+}
+
+uint32_t Medal_get_value(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_value;
+	return 0;
+}
+
+uint32_t Medal_get_bytesLoaded(Medal *self)
+{
+	AS3_SELF(self);
+	return AS3_UINT(((self->_iconLoader != NULL) ? (Number)(AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(self->_iconLoader))->bytesLoaded) : 0));
+	return 0;
+}
+
+uint32_t Medal_get_bytesTotal(Medal *self)
+{
+	AS3_SELF(self);
+	return AS3_UINT(((self->_iconLoader != NULL) ? (Number)(AS3_NN(LoaderInfo *, Loader_get_contentLoaderInfo(self->_iconLoader))->bytesTotal) : 0));
+	return 0;
+}
+
+uint32_t Medal_getID(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_id;
+	return 0;
+}
+
+const char *Medal_getName(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_name;
+	return NULL;
+}
+
+uint32_t Medal_getValue(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_value;
+	return 0;
+}
+
+const char *Medal_getDifficulty(Medal *self)
+{
+	AS3_SELF(self);
+	return any_coerce_str(List_get(Medal_DIFFICULT_NAMES, (int32_t)(self->_difficultyId)));
+	return NULL;
+}
+
+void Medal_onIconLoaderInit(Medal *self, Event *param1)
+{
+	AS3_SELF(self);
+}
+
+void Medal_onIconLoaderError(Medal *self, IOErrorEvent *param1)
+{
+	AS3_SELF(self);
+	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI WARNING] :: Failed to load medal icon for ", Medal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")")) : (void)0;
+	Loader_unload((Loader *)self->_iconLoader);
+	AS3_STORE_WB(Loader *, self->_iconLoader, NULL);
+}
+
+void Medal_onIconLoaderComplete(Medal *self, Event *param1)
+{
+	Bitmap *_loc2_ = NULL;
+	AS3_SELF(self);
+	_loc2_ = AS3_AS((void *)Loader_get_content(self->_iconLoader), Bitmap);
+	AS3_STORE_WB(BitmapData *, self->_icon, AS3_NN(Bitmap *, _loc2_)->bitmapData);
+	Loader_unload((Loader *)self->_iconLoader);
+	AS3_STORE_WB(Loader *, self->_iconLoader, NULL);
+}
+
+void Medal_unlock(Medal *self)
+{
+	AS3_SELF(self);
+	if (!self->_unlocked) {
+		(API_inited ? (void)0 : API_static_init()), API_unlockMedal(self->_name);
+	}
+}
+
+Bitmap *Medal_createIconBitmap(Medal *self)
+{
+	AS3_SELF(self);
+	return Bitmap_new(Medal_get_icon(self), "auto", false);
+	return NULL;
+}
+
+const char *Medal_toString(Medal *self)
+{
+	AS3_SELF(self);
+	return self->_name;
+	return NULL;
+}
+
+bool Medal_inited;
+void Medal_static_init(void)
+{
+	if (Medal_inited)
+		return;
+	Medal_inited = true;
+	Medal_DEFAULT_ICON = BitmapData_new(50, 50, false, 0);
+	Medal_DIFFICULT_NAMES = LIST(any_obj(NULL), any_str("Easy"), any_str("Moderate"), any_str("Challenging"), any_str("Difficult"), any_str("Brutal"));
+}

@@ -1,0 +1,60 @@
+/* org/flixel/data/FlxQuake.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const As3Class FlxQuake_class = {
+	"FlxQuake", NULL, NULL,
+};
+
+FlxQuake *FlxQuake_new(uint32_t param1)
+{
+	FlxQuake *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FlxQuake_class;
+	self->_timer = NAN;
+	self->_intensity = NAN;
+	FlxQuake_ctor(self, param1);
+	return self;
+}
+
+void FlxQuake_ctor(FlxQuake *self, uint32_t param1)
+{
+	/* super() */ (void)0;
+	self->_zoom = param1;
+	FlxQuake_start((FlxQuake *)self, 0, 0.5);
+}
+
+void FlxQuake_update(FlxQuake *self)
+{
+	AS3_SELF(self);
+	if (self->_timer > 0) {
+		self->_timer -= FlxG_elapsed;
+		if (self->_timer <= 0) {
+			self->_timer = 0;
+			self->x = 0;
+			self->y = 0;
+		} else {
+			self->x = AS3_INT(((((((Math_random() * self->_intensity) * FlxG_width) * 2) - (self->_intensity * FlxG_width))) * self->_zoom));
+			self->y = AS3_INT(((((((Math_random() * self->_intensity) * FlxG_height) * 2) - (self->_intensity * FlxG_height))) * self->_zoom));
+		}
+	}
+}
+
+void FlxQuake_start(FlxQuake *self, Number param1, Number param2)
+{
+	AS3_SELF(self);
+	FlxQuake_stop((FlxQuake *)self);
+	self->_intensity = param1;
+	self->_timer = param2;
+}
+
+void FlxQuake_stop(FlxQuake *self)
+{
+	AS3_SELF(self);
+	self->x = 0;
+	self->y = 0;
+	self->_intensity = 0;
+	self->_timer = 0;
+}
+
+void FlxQuake_static_init(void)
+{
+}

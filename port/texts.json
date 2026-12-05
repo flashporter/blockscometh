@@ -1,0 +1,20 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "Press Space Bar To Start",
+      "now": "Press START To Play",
+      "in": "titleScreen"
+    },
+    {
+      "was": "SPACE BAR TO START",
+      "now": "PRESS START TO PLAY",
+      "in": "titleScreen"
+    },
+    {
+      "was": "SPACE BAR TO RESTART",
+      "now": "PRESS START TO RESTART",
+      "in": "BlocksGameScreen"
+    }
+  ]
+}

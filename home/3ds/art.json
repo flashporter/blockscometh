@@ -1,0 +1,14 @@
+{"frame": "#f7a33a",
+ "icon": [
+  {"pic": "original/assets/_assets/52_halfbot.game.gameScreen.titleScreen_blockman_title.png", "crop": [190, 190, 48, 48], "size": [48, 48]},
+  {"pic": "original/assets/_assets/66_halfbot.game.gameObjects.crate_ImgCrate32.png", "crop": [0, 0, 32, 32], "at": [24, 52], "scale": 1.5},
+  {"pic": "original/assets/_assets/65_halfbot.game.gameObjects.player_ImgPlayer.png", "crop": [8, 14, 16, 18], "at": [24, 20], "scale": 2}
+ ],
+ "banner": [
+  {"pic": "original/assets/_assets/52_halfbot.game.gameScreen.titleScreen_blockman_title.png", "crop": [32, 128, 256, 128]},
+  {"pic": "original/assets/_assets/66_halfbot.game.gameObjects.crate_ImgCrate32.png", "crop": [32, 0, 32, 32], "at": [44, 112]},
+  {"pic": "original/assets/_assets/66_halfbot.game.gameObjects.crate_ImgCrate32.png", "crop": [0, 0, 32, 32], "at": [76, 112]},
+  {"pic": "original/assets/_assets/66_halfbot.game.gameObjects.crate_ImgCrate32.png", "crop": [0, 0, 32, 32], "at": [212, 112]},
+  {"pic": "original/assets/_assets/65_halfbot.game.gameObjects.player_ImgPlayer.png", "crop": [8, 14, 16, 18], "at": [212, 88]},
+  {"pic": "original/assets/_assets/65_halfbot.game.gameObjects.player_ImgPlayer.png", "crop": [104, 14, 16, 18], "at": [60, 88]}
+ ]}

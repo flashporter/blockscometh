@@ -1,0 +1,13 @@
+# Blocks Cometh, translated build (the full original: preloader, title, game).
+# tests/play.txt is the native port's (it starts in the game); here the title is passed with
+# START (Space), then the player jumps from the floor three times. Each jump must leave the floor:
+# onFloor comes back on landing (audit NG-06 checked 2026-11-25: true on the floor, three floor
+# jumps, numAirJumps stays 1). A falling block crushes the player at about frame 629.
+300 btn START down
+304 btn START up
+420 btn A down
+424 btn A up
+510 btn A down
+514 btn A up
+600 btn A down
+604 btn A up

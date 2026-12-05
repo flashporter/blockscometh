@@ -1,0 +1,358 @@
+/* halfbot/game/gameScreen/titleScreen.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+static const GameVT titleScreen_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.FlxState_render = (void *)titleScreen_render,
+	.FlxState_update = (void *)titleScreen_update,
+	.FlxState_create = (void *)titleScreen_create,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class titleScreen_class = {
+	"titleScreen", &FlxState_class, (void *(*)(void))titleScreen_new,
+	.gvt = &titleScreen_gvt,
+};
+
+titleScreen *titleScreen_new(void)
+{
+	if (!titleScreen_inited)
+		titleScreen_static_init();
+	titleScreen *self = as3_alloc_obj(sizeof *self);
+	self->klass = &titleScreen_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	self->waitTimeOut = 3;
+	AS3_STORE_WB(MovieClip *, self->mc, NULL);
+	self->playRequested = false;
+	AS3_STORE_WB_ANY(self->waitforload, any_bool(true));
+	self->waitingForVariable = true;
+	self->creditsRequested = false;
+	titleScreen_ctor(self);
+	return self;
+}
+
+void titleScreen_ctor(titleScreen *self)
+{
+	AS3_STORE_WB(const void *, self->ImgHelp, &titleScreen_ImgHelp_class);
+	AS3_STORE_WB(URLLoader *, self->loader, URLLoader_new(NULL));
+	AS3_STORE_WB(const void *, self->ImgMore, &titleScreen_ImgMore_class);
+	AS3_STORE_WB(const void *, self->trans, &titleScreen_trans_class);
+	AS3_STORE_WB(const void *, self->ImgGB, &titleScreen_ImgGB_class);
+	AS3_STORE_WB(const void *, self->theMusic, &titleScreen_theMusic_class);
+	SUPER(FlxState_ctor((FlxState *)self));
+}
+
+void titleScreen_serverError(titleScreen *self, Event *param1)
+{
+	AS3_SELF(self);
+	As3_traceOn ? as3_trace("Server Error!") : (void)0;
+	self->waitingForVariable = false;
+	if (HB_IS_GENERIC) {
+		AS3_NN(FlxText *, self->errorGameShadow)->visible = true;
+		AS3_NN(FlxText *, self->errorGame)->visible = true;
+	}
+}
+
+void titleScreen_moreButtonPress(titleScreen *self)
+{
+	AS3_SELF(self);
+	if (HB_IS_GENERIC) {
+		(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_openURL("http://www.halfbot.com");
+	} else if (HB_IS_GAME_BUTLER) {
+		(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_openURL("http://www.gamesbutler.com/");
+	}
+}
+
+void titleScreen_render(titleScreen *self)
+{
+	AS3_SELF(self);
+	if (any_to_bool(self->waitforload)) {
+		return;
+	}
+	SUPER(FlxState_render((FlxState *)self));
+}
+
+void titleScreen_ShowScores(titleScreen *self)
+{
+	AS3_SELF(self);
+	HighScores_Scores(false, "HighScores", any_fn(self, (void *)titleScreen_DisplayScores), "alltime");
+}
+
+void titleScreen_helpButtonPress(titleScreen *self)
+{
+	AS3_SELF(self);
+	if ((!self->waitingForVariable && !self->creditsRequested) && !self->playRequested) {
+		self->creditsRequested = true;
+		MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
+		AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)creditsScreen_new());
+	}
+}
+
+void titleScreen_onComplete(titleScreen *self, Event *param1)
+{
+	AS3_SELF(self);
+	AS3_STORE_WB(Loader *, self->l, AS3_AS((void *)DisplayObjectContainer_getChildAt((DisplayObjectContainer *)self->animations, 0), Loader));
+	AS3_STORE_WB(MovieClip *, self->mc, AS3_AS((void *)Loader_get_content(self->l), MovieClip));
+	MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(13), NULL);
+	AS3_STORE_WB_ANY(self->waitforload, any_bool(false));
+}
+
+void titleScreen_fadeStart(titleScreen *self, Any param1)
+{
+	AS3_SELF(self);
+	if (FlxSprite_get_alpha((FlxSprite *)self->startGame) == 1) {
+		(GTweener_inited ? (void)0 : GTweener_static_init()), GTweener_to(any_obj(self->startGame), 1, any_obj(Dict_of(1, "alpha", any_num(0))), any_obj(Dict_of(1, "onComplete", any_fn(self, (void *)titleScreen_fadeStart))), any_obj(NULL));
+		(GTweener_inited ? (void)0 : GTweener_static_init()), GTweener_to(any_obj(self->startGameShadow), 1.5, any_obj(Dict_of(1, "alpha", any_num(0))), any_obj(NULL), any_obj(NULL));
+	} else {
+		(GTweener_inited ? (void)0 : GTweener_static_init()), GTweener_to(any_obj(self->startGame), 1, any_obj(Dict_of(1, "alpha", any_num(1))), any_obj(Dict_of(1, "onComplete", any_fn(self, (void *)titleScreen_fadeStart))), any_obj(NULL));
+		(GTweener_inited ? (void)0 : GTweener_static_init()), GTweener_to(any_obj(self->startGameShadow), 1.5, any_obj(Dict_of(1, "alpha", any_num(1))), any_obj(NULL), any_obj(NULL));
+	}
+}
+
+void titleScreen_timeOut(titleScreen *self, Any param1)
+{
+	AS3_SELF(self);
+	if (self->waitingForVariable) {
+		self->waitingForVariable = false;
+		if (HB_IS_GENERIC) {
+			AS3_NN(FlxText *, self->errorGameShadow)->visible = true;
+			AS3_NN(FlxText *, self->errorGame)->visible = true;
+		}
+	}
+}
+
+void titleScreen_update(titleScreen *self)
+{
+	AS3_SELF(self);
+	SUPER(FlxState_update((FlxState *)self));
+	if (self->waitingForVariable) {
+		FlxText_set_text(self->startGameShadow, "Loading Highscores. Please Wait ...");
+		FlxText_set_text(self->startGame, "Loading Highscores. Please Wait ...");
+	} else {
+		FlxText_set_text(self->startGameShadow, "Press START To Play");
+		FlxText_set_text(self->startGame, "Press START To Play");
+	}
+	if (((FlxKeyboard_justPressed((FlxKeyboard *)FlxG_keys, "SPACE") && !self->waitingForVariable) && !self->playRequested) && !self->creditsRequested) {
+		self->playRequested = true;
+		MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
+		AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)BlocksGameScreen_new());
+	}
+	if (((FlxKeyboard_justPressed((FlxKeyboard *)FlxG_keys, "C") && !self->waitingForVariable) && !self->creditsRequested) && !self->playRequested) {
+		self->creditsRequested = true;
+		MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
+		AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)creditsScreen_new());
+	}
+	if (((self->playRequested || self->creditsRequested)) && (MovieClip_get_currentFrame(self->mc) == 12)) {
+		(Log_inited ? (void)0 : Log_static_init()), Log_Play();
+		FlxG_set_state(self->nextGameState);
+	}
+}
+
+void titleScreen_varsLoaded(titleScreen *self, Event *param1)
+{
+	int32_t _loc2_ = 0;
+	AS3_SELF(self);
+	_loc2_ = 0;
+	while (_loc2_ < 10) {
+		if (any_to_bool(AS3_NN(URLLoader *, self->loader)->data) && any_to_bool(dyn_index_in(&titleScreen_class, AS3_NN(URLLoader *, self->loader)->data, any_str(AS3_CAT("name", as3_num_str((((int64_t)_loc2_ + 1)))))))) {
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_index_in(&titleScreen_class, AS3_NN(URLLoader *, self->loader)->data, any_str(AS3_CAT("name", as3_num_str((((int64_t)_loc2_ + 1)))))));
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_index_in(&titleScreen_class, AS3_NN(URLLoader *, self->loader)->data, any_str(AS3_CAT("score", as3_num_str((((int64_t)_loc2_ + 1)))))));
+		} else {
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), any_num(0));
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), any_str("Empty"));
+		}
+		_loc2_++;
+	}
+	HB_Data_Engine_lastScoreObtain = as3_getTimer();
+	HB_Data_Engine_saveData();
+	self->waitingForVariable = false;
+}
+
+void titleScreen_goToMyURL(titleScreen *self, MouseEvent *param1)
+{
+	AS3_SELF(self);
+	pkgfn_navigateToURL_call(URLRequest_new(HB_COMPANY_URL), NULL);
+}
+
+void titleScreen_DisplayScores(titleScreen *self, As3List *param1)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	Any _loc3_ = ANY_NULL;
+	Number _loc2_ = NAN;
+	AS3_SELF(self);
+	_loc3_ = any_obj(NULL);
+	_loc2_ = 0;
+	while (_loc2_ < 10) {
+		if ((param1 != NULL) && (_loc2_ < AS3_NN(As3List *, param1)->length)) {
+			_loc3_ = List_get(param1, AS3_INT(_loc2_));
+			As3_traceOn ? as3_trace(AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_ds1, &titleScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_ds2, &titleScreen_class, _loc3_, "Points")))) : (void)0;
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_ds3, &titleScreen_class, _loc3_, "Name"));
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_ds4, &titleScreen_class, _loc3_, "Points"));
+		} else {
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), any_num(0));
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), any_str("Empty"));
+		}
+		_loc2_++;
+	}
+	self->waitingForVariable = false;
+}
+
+void titleScreen_goToHBURL(titleScreen *self, MouseEvent *param1)
+{
+	AS3_SELF(self);
+	if ((AS3_NN(FlxMouse *, FlxG_mouse)->x > 90) && (AS3_NN(FlxMouse *, FlxG_mouse)->x < 200)) {
+		if (AS3_NN(FlxMouse *, FlxG_mouse)->y > 450) {
+			pkgfn_navigateToURL_call(URLRequest_new("http://www.halfbot.com"), NULL);
+		}
+	}
+}
+
+void titleScreen_create(titleScreen *self)
+{
+	static As3DynSite _ds1;
+	static As3DynSite _ds2;
+	static As3DynSite _ds3;
+	static As3DynSite _ds4;
+	static As3DynSite _ds5;
+	static As3DynSite _ds6;
+	static As3DynSite _ds7;
+	static As3DynSite _ds8;
+	static As3DynSite _ds9;
+	static As3DynSite _ds10;
+	static As3DynSite _ds11;
+	static As3DynSite _ds12;
+	Any _loc4_ = ANY_UNDEF;
+	FlxSprite *_loc5_ = NULL;
+	FlxSprite *_loc6_ = NULL;
+	Any _loc7_ = ANY_UNDEF;
+	FlxSprite *_loc9_ = NULL;
+	Any _loc10_ = ANY_UNDEF;
+	const void *_loc1_ = NULL;
+	Any _loc2_ = ANY_UNDEF;
+	FlxSprite *_loc3_ = NULL;
+	bool _loc8_ = false;
+	AS3_SELF(self);
+	_loc4_ = ANY_UNDEF;
+	_loc5_ = NULL;
+	_loc6_ = NULL;
+	_loc7_ = ANY_UNDEF;
+	_loc9_ = NULL;
+	_loc10_ = ANY_UNDEF;
+	_loc1_ = &titleScreen_blockman_title_class;
+	HB_Data_Engine_initializeSoundSaveData();
+	_loc2_ = any_obj(FlxButton_new(0, 0, any_fn(self, (void *)titleScreen_goToHBURL)));
+	_loc3_ = FlxSprite_new(0, 0, _loc1_);
+	dyn_set_site(&_ds1, &titleScreen_class, dyn_get_site(&_ds2, &titleScreen_class, _loc2_, "scrollFactor"), "y", any_num(0));
+	dyn_callv_site(&_ds3, &titleScreen_class, _loc2_, "loadGraphic", 1, (Any[]){any_obj(_loc3_)});
+	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc2_)));
+	AS3_STORE_WB(FlxText *, self->startGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 51) + 1)), FlxG_width, NULL, true));
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGameShadow)->scrollFactor)->y = 0;
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGameShadow)->scrollFactor)->x = 0;
+	FlxText_setFormat((FlxText *)self->startGameShadow, "system", 8, 0, "center", 0);
+	FlxState_add((FlxState *)self, (FlxObject *)self->startGameShadow);
+	FlxText_set_text(self->startGameShadow, "PRESS START TO PLAY");
+	AS3_STORE_WB(FlxText *, self->startGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 51)), FlxG_width, NULL, true));
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGame)->scrollFactor)->y = 0;
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGame)->scrollFactor)->x = 0;
+	FlxText_setFormat((FlxText *)self->startGame, "system", 8, 268435455, "center", 0);
+	FlxState_add((FlxState *)self, (FlxObject *)self->startGame);
+	FlxText_set_text(self->startGame, "PRESS START TO PLAY");
+	AS3_STORE_WB(FlxText *, self->controlesGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 20) + 1)), FlxG_width, NULL, true));
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGameShadow)->scrollFactor)->y = 0;
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGameShadow)->scrollFactor)->x = 0;
+	FlxText_setFormat((FlxText *)self->controlesGameShadow, "system", 8, 0, "center", 0);
+	FlxSprite_set_alpha((FlxSprite *)self->controlesGameShadow, 1);
+	FlxState_add((FlxState *)self, (FlxObject *)self->controlesGameShadow);
+	FlxText_set_text(self->controlesGameShadow, "(c) 2010 Halfbot.com");
+	AS3_STORE_WB(FlxText *, self->controlesGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 20)), FlxG_width, NULL, true));
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGame)->scrollFactor)->y = 0;
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGame)->scrollFactor)->x = 0;
+	FlxText_setFormat((FlxText *)self->controlesGame, "system", 8, 9924659, "center", 0);
+	FlxSprite_set_alpha((FlxSprite *)self->controlesGame, 1);
+	FlxState_add((FlxState *)self, (FlxObject *)self->controlesGame);
+	FlxText_set_text(self->controlesGame, "(c) 2010 Halfbot.com");
+	AS3_STORE_WB(FlxText *, self->errorGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 65) + 1)), FlxG_width, NULL, true));
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->errorGameShadow)->scrollFactor)->y = 0;
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->errorGameShadow)->scrollFactor)->x = 0;
+	FlxText_setFormat((FlxText *)self->errorGameShadow, "system", 8, 0, "center", 0);
+	FlxSprite_set_alpha((FlxSprite *)self->errorGameShadow, 0.9);
+	FlxState_add((FlxState *)self, (FlxObject *)self->errorGameShadow);
+	AS3_NN(FlxText *, self->errorGameShadow)->visible = false;
+	FlxText_set_text(self->errorGameShadow, "SERVER: GLOBAL SCORES FAILED TO LOAD!");
+	AS3_STORE_WB(FlxText *, self->errorGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 65)), FlxG_width, NULL, true));
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->errorGame)->scrollFactor)->y = 0;
+	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->errorGame)->scrollFactor)->x = 0;
+	FlxText_setFormat((FlxText *)self->errorGame, "system", 8, 11145489, "center", 0);
+	FlxSprite_set_alpha((FlxSprite *)self->errorGame, 0.9);
+	FlxState_add((FlxState *)self, (FlxObject *)self->errorGame);
+	AS3_NN(FlxText *, self->errorGame)->visible = false;
+	FlxText_set_text(self->errorGame, "SERVER: GLOBAL SCORES FAILED TO LOAD!");
+	titleScreen_fadeStart((titleScreen *)self, any_obj(NULL));
+	FlxMouse_show((FlxMouse *)FlxG_mouse, NULL, 0, 0);
+	_loc4_ = any_obj(FlxButton_new(5, (int32_t)(uint32_t)(((int64_t)FlxG_height - 40)), any_fn(self, (void *)titleScreen_helpButtonPress)));
+	_loc5_ = FlxSprite_new(0, 0, self->ImgHelp);
+	dyn_set_site(&_ds4, &titleScreen_class, dyn_get_site(&_ds5, &titleScreen_class, _loc4_, "scrollFactor"), "y", any_num(0));
+	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc5_)->scale)->x = 1;
+	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc5_)->scale)->y = 1;
+	dyn_callv_site(&_ds6, &titleScreen_class, _loc4_, "loadGraphic", 1, (Any[]){any_obj(_loc5_)});
+	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc4_)));
+	_loc6_ = FlxSprite_new(0, 0, self->ImgMore);
+	_loc7_ = any_obj(FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - ((Number)(AS3_NN(FlxSprite *, _loc6_)->width) / 2))), (int32_t)(uint32_t)(((int64_t)FlxG_height - 85)), any_fn(self, (void *)titleScreen_moreButtonPress)));
+	dyn_set_site(&_ds7, &titleScreen_class, dyn_get_site(&_ds8, &titleScreen_class, _loc7_, "scrollFactor"), "y", any_num(0));
+	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->x = 1;
+	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->y = 1;
+	dyn_callv_site(&_ds9, &titleScreen_class, _loc7_, "loadGraphic", 1, (Any[]){any_obj(_loc6_)});
+	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc7_)));
+	if (HB_IS_GAME_BUTLER) {
+		_loc9_ = FlxSprite_new(0, 0, self->ImgGB);
+		_loc10_ = any_obj(FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - ((Number)(AS3_NN(FlxSprite *, _loc9_)->width) / 2))), 10, any_fn(self, (void *)titleScreen_moreButtonPress)));
+		dyn_set_site(&_ds10, &titleScreen_class, dyn_get_site(&_ds11, &titleScreen_class, _loc10_, "scrollFactor"), "y", any_num(0));
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc9_)->scale)->x = 1;
+		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc9_)->scale)->y = 1;
+		dyn_callv_site(&_ds12, &titleScreen_class, _loc10_, "loadGraphic", 1, (Any[]){any_obj(_loc9_)});
+		FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc10_)));
+	}
+	FlxG_play(self->theMusic, 0.5, true);
+	_loc8_ = false;
+	if (((int64_t)(as3_getTimer()) - HB_Data_Engine_lastScoreObtain) <= (((Number)60 * 1000) * 5)) {
+	}
+	titleScreen_ShowScores((titleScreen *)self);
+	(GTweener_inited ? (void)0 : GTweener_static_init()), GTweener_to(any_obj(self), 10, any_obj(Dict_of(1, "waitTimeOut", any_num(0))), any_obj(Dict_of(1, "onComplete", any_fn(self, (void *)titleScreen_timeOut))), any_obj(NULL));
+	AS3_STORE_WB(MovieClip *, self->animations, ((MovieClip *)any_cast(as3_newv(self->trans, 0, NULL), &MovieClip_class)));
+	V_EventDispatcher_addEventListener(self->animations, Event_COMPLETE, any_fn(self, (void *)titleScreen_onComplete), false, 0, false);
+	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->animations);
+}
+
+bool titleScreen_inited;
+void titleScreen_static_init(void)
+{
+	if (titleScreen_inited)
+		return;
+	titleScreen_inited = true;
+	FlxState_static_init();
+}

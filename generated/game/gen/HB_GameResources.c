@@ -1,0 +1,28 @@
+/* halfbot/game/system/HB_GameResources.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const As3Class HB_GameResources_class = {
+	"HB_GameResources", NULL, (void *(*)(void))HB_GameResources_new,
+};
+
+HB_GameResources *HB_GameResources_new(void)
+{
+	HB_GameResources *self = as3_alloc_obj(sizeof *self);
+	self->klass = &HB_GameResources_class;
+	HB_GameResources_ctor(self);
+	return self;
+}
+
+void HB_GameResources_ctor(HB_GameResources *self)
+{
+	AS3_STORE_WB(const void *, self->background_image, &HB_GameResources_background_image_class);
+	AS3_STORE_WB(const void *, self->image_cannon_ball_shadow, &HB_GameResources_image_cannon_ball_shadow_class);
+	AS3_STORE_WB(const void *, self->image_enemy_test, &HB_GameResources_image_enemy_test_class);
+	AS3_STORE_WB(const void *, self->image_cannon_ball_smoke, &HB_GameResources_image_cannon_ball_smoke_class);
+	AS3_STORE_WB(const void *, self->image_cannon_ball, &HB_GameResources_image_cannon_ball_class);
+	/* super() */ (void)0;
+}
+
+void HB_GameResources_static_init(void)
+{
+}

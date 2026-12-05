@@ -1,0 +1,86 @@
+/* mx/core/FlexMovieClip.as (translated by as2c: do not edit, fix the tool) */
+#include "../game.h"
+
+const char *FlexMovieClip_VERSION = "3.2.0.3958";
+
+static const GameVT FlexMovieClip_gvt = {
+	.DisplayObject_contentRect = (void *)Sprite_contentRect,
+	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_renderContent = (void *)Sprite_renderContent,
+	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
+	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_get_width = (void *)DisplayObject_get_width,
+	.DisplayObject_set_width = (void *)DisplayObject_set_width,
+	.DisplayObject_get_height = (void *)DisplayObject_get_height,
+	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
+	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
+	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
+	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
+	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
+	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.IEventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
+	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
+	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
+};
+const As3Class FlexMovieClip_class = {
+	"FlexMovieClip", &MovieClip_class, (void *(*)(void))FlexMovieClip_new,
+	.gvt = &FlexMovieClip_gvt,
+};
+
+FlexMovieClip *FlexMovieClip_new(void)
+{
+	if (!FlexMovieClip_inited)
+		FlexMovieClip_static_init();
+	FlexMovieClip *self = as3_alloc_obj(sizeof *self);
+	self->klass = &FlexMovieClip_class;
+	EventDispatcher_fields((EventDispatcher *)self);
+	DisplayObject_fields((DisplayObject *)self);
+	InteractiveObject_fields((InteractiveObject *)self);
+	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
+	Sprite_fields((Sprite *)self);
+	MovieClip_fields((MovieClip *)self);
+	FlexMovieClip_ctor(self);
+	return self;
+}
+
+void FlexMovieClip_ctor(FlexMovieClip *self)
+{
+	SUPER(MovieClip_ctor((MovieClip *)self));
+	{
+		As3Try _try1;
+		bool _try1_pass = false;
+		as3_try_enter(&_try1);
+		if (setjmp(_try1.jb) == 0) {
+			AS3_STORE_WB(const char *, self->name, NameUtil_createUniqueName(any_obj(self)));
+			as3_try_leave();
+		}
+		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
+			Error *e = ((Error *)any_to_obj(_try1.error));
+			(void)e;
+		}
+		else
+			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try1_pass)
+			as3_throw(_try1.error);
+	}
+}
+
+const char *FlexMovieClip_toString(FlexMovieClip *self)
+{
+	AS3_SELF(self);
+	return NameUtil_displayObjectToString((DisplayObject *)self);
+	return NULL;
+}
+
+bool FlexMovieClip_inited;
+void FlexMovieClip_static_init(void)
+{
+	if (FlexMovieClip_inited)
+		return;
+	FlexMovieClip_inited = true;
+	MovieClip_static_init();
+}

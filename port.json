@@ -1,0 +1,20 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md); \"translated\": how the game is translated, \"3ds\": what belongs to that console.",
+  "name": "blockscometh",
+  "title": "The Blocks Cometh",
+  "description": "The Blocks Cometh (Flixel) for Nintendo 3DS",
+  "author": "Halfbot / FlashPorter",
+  "original_repo": "HalfBot",
+  "asset_root": "original/assets",
+  "3ds": {
+    "keys": [
+      ["LEFT", 37, null, null],
+      ["RIGHT", 39, null, null],
+      ["UP", 38, null, null],
+      ["A", 88, null, null],
+      ["B", 67, null, null],
+      ["SELECT", 32, null, null]
+    ],
+    "screens": "tall"
+  }
+}
