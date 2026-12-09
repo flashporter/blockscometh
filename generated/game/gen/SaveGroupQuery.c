@@ -1,6 +1,16 @@
 /* com/newgrounds/SaveGroupQuery.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+
 uint32_t SaveGroupQuery_TABLE_FILES = 1;
 uint32_t SaveGroupQuery_TABLE_KEYS = 2;
 uint32_t SaveGroupQuery_TABLE_RATINGS = 3;
@@ -264,12 +274,11 @@ void SaveGroupQuery_addRatingCondition(SaveGroupQuery *self, const char *param1,
 
 void SaveGroupQuery_addSortCondition(SaveGroupQuery *self, uint32_t param1, uint32_t param2, bool param3, Any param4)
 {
-	static As3DynSite _ds1;
 	Any _loc5_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc5_ = any_obj(Dict_of(3, "table", any_num(param1), "field", any_num(param2), "desc", any_bool(param3)));
 	if (any_to_bool(param4)) {
-		dyn_set_site(&_ds1, &SaveGroupQuery_class, _loc5_, "extra", param4);
+		dyn_set_site(&_dx1, &SaveGroupQuery_class, _loc5_, "extra", param4);
 	}
 	List_push(AS3_NN(As3List *, self->_sortConditions), _loc5_);
 }
@@ -360,40 +369,32 @@ const char *SaveGroupQuery_toString(SaveGroupQuery *self)
 
 Any SaveGroupQuery_toObject(SaveGroupQuery *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
 	Any _loc1_ = ANY_NULL;
 	AS3_SELF(self);
 	_loc1_ = any_obj(Dict_of(2, "page", any_num(self->_page), "num_results", any_num(self->_resultsPerPage)));
 	if (SaveGroupQuery_isRandomized((SaveGroupQuery *)self)) {
-		dyn_set_site(&_ds1, &SaveGroupQuery_class, _loc1_, "randomize", any_num(1));
+		dyn_set_site(&_dx2, &SaveGroupQuery_class, _loc1_, "randomize", any_num(1));
 	}
 	if ((self->_fileConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_fileConditions)->length) > (int64_t)0)) {
-		dyn_set_site(&_ds2, &SaveGroupQuery_class, _loc1_, "file_conditions", any_obj(self->_fileConditions));
+		dyn_set_site(&_dx3, &SaveGroupQuery_class, _loc1_, "file_conditions", any_obj(self->_fileConditions));
 	}
 	if ((self->_keyConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_keyConditions)->length) > (int64_t)0)) {
-		dyn_set_site(&_ds3, &SaveGroupQuery_class, _loc1_, "key_conditions", any_obj(self->_keyConditions));
+		dyn_set_site(&_dx4, &SaveGroupQuery_class, _loc1_, "key_conditions", any_obj(self->_keyConditions));
 	}
 	if ((self->_ratingConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_ratingConditions)->length) > (int64_t)0)) {
-		dyn_set_site(&_ds4, &SaveGroupQuery_class, _loc1_, "rating_conditions", any_obj(self->_ratingConditions));
+		dyn_set_site(&_dx5, &SaveGroupQuery_class, _loc1_, "rating_conditions", any_obj(self->_ratingConditions));
 	}
 	if ((self->_sortConditions != NULL) && ((int64_t)(AS3_NN(As3List *, self->_sortConditions)->length) > (int64_t)0)) {
-		dyn_set_site(&_ds5, &SaveGroupQuery_class, _loc1_, "sort_conditions", any_obj(self->_sortConditions));
+		dyn_set_site(&_dx6, &SaveGroupQuery_class, _loc1_, "sort_conditions", any_obj(self->_sortConditions));
 	}
 	if ((self->_lookupKeys != NULL) && ((int64_t)(AS3_NN(As3List *, self->_lookupKeys)->length) > (int64_t)0)) {
-		dyn_set_site(&_ds6, &SaveGroupQuery_class, _loc1_, "lookup_keys", any_obj(self->_lookupKeys));
+		dyn_set_site(&_dx7, &SaveGroupQuery_class, _loc1_, "lookup_keys", any_obj(self->_lookupKeys));
 	}
 	if ((self->_lookupRatings != NULL) && ((int64_t)(AS3_NN(As3List *, self->_lookupRatings)->length) > (int64_t)0)) {
-		dyn_set_site(&_ds7, &SaveGroupQuery_class, _loc1_, "lookup_ratings", any_obj(self->_lookupRatings));
+		dyn_set_site(&_dx8, &SaveGroupQuery_class, _loc1_, "lookup_ratings", any_obj(self->_lookupRatings));
 	}
 	if ((self->_groupBy != NULL) && ((int64_t)(AS3_NN(As3List *, self->_groupBy)->length) > (int64_t)0)) {
-		dyn_set_site(&_ds8, &SaveGroupQuery_class, _loc1_, "group_by", any_obj(self->_groupBy));
+		dyn_set_site(&_dx9, &SaveGroupQuery_class, _loc1_, "group_by", any_obj(self->_groupBy));
 	}
 	return _loc1_;
 	return ANY_NULL;

@@ -1,6 +1,9 @@
 /* halfbot/game/gameObjects/player.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 static const GameVT player_gvt = {
 	.FlxObject_update = (void *)player_update,
 	.FlxObject_render = (void *)player_render,
@@ -132,8 +135,6 @@ void player_kill(player *self)
 
 void player_update(player *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc1_ = 0;
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
@@ -205,10 +206,10 @@ void player_update(player *self)
 				_t1 = (_loc3_ + (self->width - 4)), _loc3_ = AS3_INT(_t1), _t1;
 				_loc1_ = self->_bulletVel;
 			} else {
-				_t2 = (_loc3_ - (any_to_num(dyn_get_site(&_ds1, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "width")) - 4)), _loc3_ = AS3_INT(_t2), _t2;
+				_t2 = (_loc3_ - (any_to_num(dyn_get_site(&_dx1, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "width")) - 4)), _loc3_ = AS3_INT(_t2), _t2;
 				_loc1_ = AS3_INT((-(Number)self->_bulletVel));
 			}
-			dyn_callv_site(&_ds2, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "shoot", 4, (Any[]){any_num(_loc3_), any_num(_loc4_), any_num(_loc1_), any_num(_loc2_)});
+			dyn_callv_site(&_dx2, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "shoot", 4, (Any[]){any_num(_loc3_), any_num(_loc4_), any_num(_loc1_), any_num(_loc2_)});
 			if (++self->_curBullet >= AS3_NN(As3List *, self->_bullets)->length) {
 				self->_curBullet = 0;
 			}

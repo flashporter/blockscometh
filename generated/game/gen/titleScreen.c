@@ -1,6 +1,23 @@
 /* halfbot/game/gameScreen/titleScreen.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+
 static const GameVT titleScreen_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -198,10 +215,6 @@ void titleScreen_goToMyURL(titleScreen *self, MouseEvent *param1)
 
 void titleScreen_DisplayScores(titleScreen *self, As3List *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc3_ = ANY_NULL;
 	Number _loc2_ = NAN;
 	AS3_SELF(self);
@@ -210,9 +223,9 @@ void titleScreen_DisplayScores(titleScreen *self, As3List *param1)
 	while (_loc2_ < 10) {
 		if ((param1 != NULL) && (_loc2_ < AS3_NN(As3List *, param1)->length)) {
 			_loc3_ = List_get(param1, AS3_INT(_loc2_));
-			As3_traceOn ? as3_trace(AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_ds1, &titleScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_ds2, &titleScreen_class, _loc3_, "Points")))) : (void)0;
-			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_ds3, &titleScreen_class, _loc3_, "Name"));
-			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_ds4, &titleScreen_class, _loc3_, "Points"));
+			As3_traceOn ? as3_trace(AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_dx1, &titleScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_dx2, &titleScreen_class, _loc3_, "Points")))) : (void)0;
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_dx3, &titleScreen_class, _loc3_, "Name"));
+			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_dx4, &titleScreen_class, _loc3_, "Points"));
 		} else {
 			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), any_num(0));
 			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), any_str("Empty"));
@@ -234,18 +247,6 @@ void titleScreen_goToHBURL(titleScreen *self, MouseEvent *param1)
 
 void titleScreen_create(titleScreen *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	static As3DynSite _ds7;
-	static As3DynSite _ds8;
-	static As3DynSite _ds9;
-	static As3DynSite _ds10;
-	static As3DynSite _ds11;
-	static As3DynSite _ds12;
 	Any _loc4_ = ANY_UNDEF;
 	FlxSprite *_loc5_ = NULL;
 	FlxSprite *_loc6_ = NULL;
@@ -267,8 +268,8 @@ void titleScreen_create(titleScreen *self)
 	HB_Data_Engine_initializeSoundSaveData();
 	_loc2_ = any_obj(FlxButton_new(0, 0, any_fn(self, (void *)titleScreen_goToHBURL)));
 	_loc3_ = FlxSprite_new(0, 0, _loc1_);
-	dyn_set_site(&_ds1, &titleScreen_class, dyn_get_site(&_ds2, &titleScreen_class, _loc2_, "scrollFactor"), "y", any_num(0));
-	dyn_callv_site(&_ds3, &titleScreen_class, _loc2_, "loadGraphic", 1, (Any[]){any_obj(_loc3_)});
+	dyn_set_site(&_dx6, &titleScreen_class, dyn_get_site(&_dx5, &titleScreen_class, _loc2_, "scrollFactor"), "y", any_num(0));
+	dyn_callv_site(&_dx7, &titleScreen_class, _loc2_, "loadGraphic", 1, (Any[]){any_obj(_loc3_)});
 	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc2_)));
 	AS3_STORE_WB(FlxText *, self->startGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 51) + 1)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGameShadow)->scrollFactor)->y = 0;
@@ -316,25 +317,25 @@ void titleScreen_create(titleScreen *self)
 	FlxMouse_show((FlxMouse *)FlxG_mouse, NULL, 0, 0);
 	_loc4_ = any_obj(FlxButton_new(5, (int32_t)(uint32_t)(((int64_t)FlxG_height - 40)), any_fn(self, (void *)titleScreen_helpButtonPress)));
 	_loc5_ = FlxSprite_new(0, 0, self->ImgHelp);
-	dyn_set_site(&_ds4, &titleScreen_class, dyn_get_site(&_ds5, &titleScreen_class, _loc4_, "scrollFactor"), "y", any_num(0));
+	dyn_set_site(&_dx9, &titleScreen_class, dyn_get_site(&_dx8, &titleScreen_class, _loc4_, "scrollFactor"), "y", any_num(0));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc5_)->scale)->x = 1;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc5_)->scale)->y = 1;
-	dyn_callv_site(&_ds6, &titleScreen_class, _loc4_, "loadGraphic", 1, (Any[]){any_obj(_loc5_)});
+	dyn_callv_site(&_dx10, &titleScreen_class, _loc4_, "loadGraphic", 1, (Any[]){any_obj(_loc5_)});
 	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc4_)));
 	_loc6_ = FlxSprite_new(0, 0, self->ImgMore);
 	_loc7_ = any_obj(FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - ((Number)(AS3_NN(FlxSprite *, _loc6_)->width) / 2))), (int32_t)(uint32_t)(((int64_t)FlxG_height - 85)), any_fn(self, (void *)titleScreen_moreButtonPress)));
-	dyn_set_site(&_ds7, &titleScreen_class, dyn_get_site(&_ds8, &titleScreen_class, _loc7_, "scrollFactor"), "y", any_num(0));
+	dyn_set_site(&_dx12, &titleScreen_class, dyn_get_site(&_dx11, &titleScreen_class, _loc7_, "scrollFactor"), "y", any_num(0));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->x = 1;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->y = 1;
-	dyn_callv_site(&_ds9, &titleScreen_class, _loc7_, "loadGraphic", 1, (Any[]){any_obj(_loc6_)});
+	dyn_callv_site(&_dx13, &titleScreen_class, _loc7_, "loadGraphic", 1, (Any[]){any_obj(_loc6_)});
 	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc7_)));
 	if (HB_IS_GAME_BUTLER) {
 		_loc9_ = FlxSprite_new(0, 0, self->ImgGB);
 		_loc10_ = any_obj(FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - ((Number)(AS3_NN(FlxSprite *, _loc9_)->width) / 2))), 10, any_fn(self, (void *)titleScreen_moreButtonPress)));
-		dyn_set_site(&_ds10, &titleScreen_class, dyn_get_site(&_ds11, &titleScreen_class, _loc10_, "scrollFactor"), "y", any_num(0));
+		dyn_set_site(&_dx15, &titleScreen_class, dyn_get_site(&_dx14, &titleScreen_class, _loc10_, "scrollFactor"), "y", any_num(0));
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc9_)->scale)->x = 1;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc9_)->scale)->y = 1;
-		dyn_callv_site(&_ds12, &titleScreen_class, _loc10_, "loadGraphic", 1, (Any[]){any_obj(_loc9_)});
+		dyn_callv_site(&_dx16, &titleScreen_class, _loc10_, "loadGraphic", 1, (Any[]){any_obj(_loc9_)});
 		FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc10_)));
 	}
 	FlxG_play(self->theMusic, 0.5, true);

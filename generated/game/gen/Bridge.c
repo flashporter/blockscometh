@@ -1,6 +1,9 @@
 /* com/newgrounds/Bridge.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+
 const As3Class Bridge_class = {
 	"Bridge", NULL, NULL,
 };
@@ -44,10 +47,8 @@ void Bridge_sendEvent(Bridge *self, const char *param1, Any param2)
 
 void Bridge_receiveEvent(Bridge *self, const char *param1, Any param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
-	(API_inited ? (void)0 : API_static_init()), API_callListener(param1, dyn_bool_site(&_ds1, &Bridge_class, param2, "success"), dyn_get_site(&_ds2, &Bridge_class, param2, "data"));
+	(API_inited ? (void)0 : API_static_init()), API_callListener(param1, dyn_bool_site(&_dx1, &Bridge_class, param2, "success"), dyn_get_site(&_dx2, &Bridge_class, param2, "data"));
 }
 
 Any Bridge_scrubParameters(Bridge *self, Any param1)

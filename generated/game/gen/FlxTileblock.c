@@ -81,7 +81,7 @@ void FlxTileblock_loadGraphic(FlxTileblock *self, const void *param1, uint32_t p
 	_loc7_ = 0;
 	while (_loc7_ < _loc5_) {
 		if ((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(true)) * (((int64_t)_loc6_ + param2))) > param2) {
-			List_push(AS3_NN(As3List *, self->_rects), any_rect((_t2 = (_t1 = self->_tileSize, (_t1 * floor((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(true)) * _loc6_)))), Rectangle_alloc(_t2, 0, (Number)(self->_tileSize), (Number)(self->_tileSize)))));
+			List_push(AS3_NN(As3List *, self->_rects), any_rect((_t2 = (_t1 = self->_tileSize, (_t1 * as3_floor((((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_random(true)) * _loc6_)))), Rectangle_alloc(_t2, 0, (Number)(self->_tileSize), (Number)(self->_tileSize)))));
 		} else {
 			List_push(AS3_NN(As3List *, self->_rects), any_obj(NULL));
 		}

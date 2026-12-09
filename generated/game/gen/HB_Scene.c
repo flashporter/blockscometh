@@ -1,6 +1,8 @@
 /* halfbot/game/iso_engine/HB_Scene.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 static const GameVT HB_Scene_gvt = {
 	.FlxObject_update = (void *)HB_Scene_update,
 	.FlxObject_render = (void *)HB_Scene_render,
@@ -195,13 +197,12 @@ void HB_Scene_render(HB_Scene *self)
 
 Any HB_Scene_setNodeAtActive(HB_Scene *self, int32_t param1, int32_t param2, bool param3)
 {
-	static As3DynSite _ds1;
 	int32_t _loc4_ = 0;
 	int32_t _loc5_ = 0;
 	AS3_SELF(self);
 	_loc4_ = AS3_INT(as3_mod(param2, self->gridSize));
 	_loc5_ = AS3_INT(as3_mod(param1, self->gridSize));
-	if (((_loc4_ >= 0) && ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->grid)->length))) && (((_loc5_ >= 0) && (_loc5_ < any_to_num(dyn_get_site(&_ds1, NULL, List_get(self->grid, 0), "length")))))) {
+	if (((_loc4_ >= 0) && ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->grid)->length))) && (((_loc5_ >= 0) && (_loc5_ < any_to_num(dyn_get_site(&_dx1, NULL, List_get(self->grid, 0), "length")))))) {
 		AS3_NN(HB_Node *, (AS3_AS(any_to_inst(dyn_index_in(NULL, List_get(self->grid, _loc4_), any_num(_loc5_))), HB_Node)))->active = param3;
 	}
 	return ANY_UNDEF;

@@ -1,8 +1,8 @@
 as2c report
-classes written: 281
+classes written: 316
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 85
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 94
   Accessibility
   AsyncErrorEvent
   AudioPlaybackMode
@@ -14,11 +14,14 @@ classes not linked (nothing the document classes reach names them; the Flash com
   BlurFilter
   CapsStyle
   ColorMatrixFilter
+  Context3DCompareMode
+  Context3DTextureFormat
   ContextMenu
   ContextMenuBuiltInItems
   ContextMenuEvent
   ContextMenuItem
   ConvolutionFilter
+  DatagramSocket
   DefinitionError
   DisplacementMapFilter
   EOFError
@@ -35,8 +38,10 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FontStyle
   FontType
   FontWeight
+  GameInput
   GlowFilter
   GradientType
+  GraphicsTrianglePath
   InterpolationMethod
   InvalidSWFError
   JointStyle
@@ -44,6 +49,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   LineScaleMode
   MemoryError
   MouseCursor
+  MouseCursorData
   Multitouch
   MultitouchInputMode
   NativeApplication
@@ -54,6 +60,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   NewgroundsAPIAsset_FlashAd_Container_23
   NewgroundsAPIAsset_Load_Indicator_3
   ObjectEncoding
+  Orientation3D
   PixelSnapping
   QName
   ScriptTimeoutError
@@ -62,6 +69,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   ShaderInput
   ShaderJob
   ShaderParameter
+  SimpleButton
   SpreadMethod
   StackOverflowError
   StageDisplayState
@@ -76,6 +84,7 @@ classes not linked (nothing the document classes reach names them; the Flash com
   TextLine
   TouchEvent
   TransformGestureEvent
+  TriangleCulling
   URLRequestHeader
   URLStream
   Utils3D
@@ -110,5 +119,5 @@ texts changed by port/texts.json "code": 3 of 3
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 269
-  A ALL_TIME ALT API B BACKSLASH BACKSPACE C CAPSLOCK COMMA CONTROL D DELETE DOWN E EIGHT ENTER ESCAPE F FIVE FOUR GET GTweener HEAD L LBRACKET LEFT MINUS NINE NULL Name NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat ONE OPTIONS P PAUSED PERIOD PLUS POST PUT Points QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T THREE TODAY TWO UP W X Y ZERO adMask ad_status ad_url addEventListener adsApproved alias allowLoadBytesCodeExecution alpha already_voted api_path apply artist as_version bestHeight best_ranks best_scores bitmapData board call can_read can_write cancel clear close color command_id connect content credits current data debug deny_host description dispatchEvent draft draw dust end enterFrame error_code error_msg event extra f file fileSaved file_conditions file_size file_url filename files float folder g getMedals get_contents global group_by group_id group_name group_type i icon id id3 image_file_path init instance key_conditions key_id key_name keys last lastNameEntered lastScore lastScoreObtain left length loadCustomLink loadFilesByDate loadFilesByViews loadGraphic loadMySite loadNewgrounds loadSaveFile loadScores loaderInfo loadingClip logCustomEvent lookupSaveFiles lookup_keys lookup_ratings m max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min movie_name movie_url movie_version music_on mute name newSaveFile ngLinkButton num_results num_scores numeric_value object open overwrite owner page paused period pluginData postScore publisher_id push randomize rateSaveFile rating_conditions rating_id ratings removeEventListener render request_portal_url response right saveFile save_file_path save_groups save_id score score_boards scores screen scroll scrollFactor secure seed sendCommand sendEvent sendSecureCommand services session_id setResults sfx_on shoot showSubmitScore solid songName sort_conditions sound soundFirstSave split stats status story_viewed string submitAchievement submitArray substr success swapValues tag text thumb thumbnail toJSON toLowerCase toUpperCase tween type uncaughtErrorEvents unload unloadAndStop unlockMedal unshift user user_email user_id user_name username val value visible volume votes w walk width writeBytes x y z
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 276
+  A ALL_TIME ALT API B BACKSLASH BACKSPACE C CAPSLOCK COMMA CONTROL D DELETE DOWN E EIGHT ENTER ESCAPE F FIVE FOUR GET GTweener HEAD L LBRACKET LEFT MINUS NINE NULL Name NewgroundsAPI_PublisherID NewgroundsAPI_SandboxID NewgroundsAPI_SaveFileID NewgroundsAPI_SaveGroupID NewgroundsAPI_SessionID NewgroundsAPI_UserID NewgroundsAPI_UserName NewgroundsAPI_UserpageFormat ONE OPTIONS P PAUSED PERIOD PLUS POST PUT Points QUOTE R RBRACKET RIGHT SEMICOLON SEVEN SHIFT SIX SLASH SPACE T THREE TODAY TWO UP W X Y Z ZERO adMask ad_status ad_url addEventListener adsApproved alias allowLoadBytesCodeExecution alpha already_voted api_path apply artist as_version bestHeight best_ranks best_scores bitmapData board call can_read can_write cancel clear close color command_id connect content credits current data debug deny_host description dispatchEvent draft draw dust end enterFrame error_code error_msg event extra f file fileSaved file_conditions file_size file_url filename files float folder g getMedals get_contents global group_by group_id group_name group_type i icon id id3 image_file_path index init input instance keyDown key_conditions key_id key_name keys last lastNameEntered lastScore lastScoreObtain left length loadCustomLink loadFilesByDate loadFilesByViews loadGraphic loadMySite loadNewgrounds loadSaveFile loadScores loaderInfo loadingClip logCustomEvent lookupSaveFiles lookup_keys lookup_ratings m max medal_difficulty medal_icon medal_id medal_name medal_unlocked medal_value medals min mouseDown mouseMove mouseUp movie_name movie_url movie_version music_on mute name newSaveFile ngLinkButton num_results num_scores numeric_value object open overwrite owner page paused period pluginData postScore publisher_id push randomize rateSaveFile rating_conditions rating_id ratings removeEventListener render request_portal_url response right saveFile save_file_path save_groups save_id score score_boards scores screen scroll scrollFactor secure seed sendCommand sendEvent sendSecureCommand services session_id setResults sfx_on shoot showSubmitScore solid songName sort_conditions sound soundFirstSave split stats status story_viewed string submitAchievement submitArray substr success swapValues tag text thumb thumbnail toJSON toLowerCase toUpperCase tween type uncaughtErrorEvents unload unloadAndStop unlockMedal unshift user user_email user_id user_name username val value visible volume votes w walk width writeBytes x y z

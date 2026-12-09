@@ -1,6 +1,13 @@
 /* com/newgrounds/Medal.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+
 BitmapData *Medal_DEFAULT_ICON;
 As3List *Medal_DIFFICULT_NAMES;
 
@@ -71,13 +78,7 @@ void Medal_ctor(Medal *self, uint32_t volatile param1, const char *volatile para
 
 Medal *Medal_createFromObject(Any param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
-	return Medal_new(AS3_UINT(any_to_num(dyn_get_site(&_ds1, &Medal_class, param1, "medal_id"))), any_coerce_str(dyn_get_site(&_ds2, &Medal_class, param1, "medal_name")), AS3_UINT(any_to_num(dyn_get_site(&_ds3, &Medal_class, param1, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_ds4, &Medal_class, param1, "medal_difficulty"))), dyn_bool_site(&_ds5, &Medal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_ds6, &Medal_class, param1, "medal_icon")));
+	return Medal_new(AS3_UINT(any_to_num(dyn_get_site(&_dx1, &Medal_class, param1, "medal_id"))), any_coerce_str(dyn_get_site(&_dx2, &Medal_class, param1, "medal_name")), AS3_UINT(any_to_num(dyn_get_site(&_dx3, &Medal_class, param1, "medal_value"))), AS3_UINT(any_to_num(dyn_get_site(&_dx4, &Medal_class, param1, "medal_difficulty"))), dyn_bool_site(&_dx5, &Medal_class, param1, "medal_unlocked"), any_coerce_str(dyn_get_site(&_dx6, &Medal_class, param1, "medal_icon")));
 	return NULL;
 }
 

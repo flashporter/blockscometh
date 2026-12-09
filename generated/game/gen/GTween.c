@@ -1,6 +1,16 @@
 /* com/gskinner/motion/GTween.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+
 Shape *GTween_shape;
 Number GTween_time_ = NAN;
 bool GTween_pauseAll = false;
@@ -49,7 +59,6 @@ GTween *GTween_new(Any param1, Number param2, Any param3, Any param4, Any param5
 
 void GTween_ctor(GTween *self, Any param1, Number param2, Any param3, Any param4, Any param5)
 {
-	static As3DynSite _ds1;
 	bool _loc6_ = false;
 	_loc6_ = false;
 	/* super() */ (void)0;
@@ -58,7 +67,7 @@ void GTween_ctor(GTween *self, Any param1, Number param2, Any param3, Any param4
 	self->duration = param2;
 	AS3_STORE_WB_ANY(self->pluginData, GTween_copy((GTween *)self, param5, any_obj(Dict_new()), false));
 	if (any_to_bool(param4)) {
-		_loc6_ = dyn_bool_site(&_ds1, NULL, param4, "swapValues");
+		_loc6_ = dyn_bool_site(&_dx1, NULL, param4, "swapValues");
 		dyn_delete(param4, any_str("swapValues"));
 	}
 	GTween_copy((GTween *)self, param4, any_obj(self), false);
@@ -73,8 +82,6 @@ void GTween_ctor(GTween *self, Any param1, Number param2, Any param3, Any param4
 
 void GTween_installPlugin(Any param1, As3List *param2, bool param3)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	const char *_loc5_ = NULL;
 	uint32_t _loc4_ = 0;
 	_loc5_ = NULL;
@@ -87,9 +94,9 @@ void GTween_installPlugin(Any param1, As3List *param2, bool param3)
 		if (any_is_null(dyn_index_in(NULL, GTween_plugins, any_str(_loc5_)))) {
 			dyn_index_set_in(NULL, GTween_plugins, any_str(_loc5_), any_obj(LIST(param1)));
 		} else if (param3) {
-			dyn_callv_site(&_ds1, NULL, dyn_index_in(NULL, GTween_plugins, any_str(_loc5_)), "unshift", 1, (Any[]){param1});
+			dyn_callv_site(&_dx2, NULL, dyn_index_in(NULL, GTween_plugins, any_str(_loc5_)), "unshift", 1, (Any[]){param1});
 		} else {
-			dyn_callv_site(&_ds2, NULL, dyn_index_in(NULL, GTween_plugins, any_str(_loc5_)), "push", 1, (Any[]){param1});
+			dyn_callv_site(&_dx3, NULL, dyn_index_in(NULL, GTween_plugins, any_str(_loc5_)), "push", 1, (Any[]){param1});
 		}
 		_loc4_++;
 	}
@@ -155,8 +162,6 @@ void GTween_set_delay(GTween *self, Number param1)
 
 void GTween_init(GTween *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	const char *_loc1_ = NULL;
 	As3List *_loc2_ = NULL;
 	uint32_t _loc3_ = 0;
@@ -187,7 +192,7 @@ void GTween_init(GTween *self)
 			_loc4_ = (dyn_has_in(AS3_SCOPE_PUBLIC, self->target, any_str(_loc1_)) ? any_to_num(dyn_index_in(NULL, self->target, any_str(_loc1_))) : NAN);
 			_loc5_ = 0;
 			while (_loc5_ < _loc3_) {
-				_loc4_ = any_to_num(dyn_callv_site(&_ds1, NULL, List_get(_loc2_, (int32_t)(_loc5_)), "init", 3, (Any[]){any_obj(self), any_str(_loc1_), any_num(_loc4_)}));
+				_loc4_ = any_to_num(dyn_callv_site(&_dx4, NULL, List_get(_loc2_, (int32_t)(_loc5_)), "init", 3, (Any[]){any_obj(self), any_str(_loc1_), any_num(_loc4_)}));
 				_loc5_++;
 			}
 			if (!(isnan(_loc4_))) {
@@ -202,7 +207,7 @@ void GTween_init(GTween *self)
 		_loc3_ = AS3_NN(As3List *, _loc2_)->length;
 		_loc5_ = 0;
 		while (_loc5_ < _loc3_) {
-			dyn_callv_site(&_ds2, NULL, List_get(_loc2_, (int32_t)(_loc5_)), "init", 3, (Any[]){any_obj(self), any_str("*"), any_num(NAN)});
+			dyn_callv_site(&_dx5, NULL, List_get(_loc2_, (int32_t)(_loc5_)), "init", 3, (Any[]){any_obj(self), any_str("*"), any_num(NAN)});
 			_loc5_++;
 		}
 	}
@@ -234,18 +239,16 @@ Number GTween_get_position(GTween *self)
 
 void GTween_setGCLock(GTween *self, bool param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	AS3_SELF(self);
 	if (param1) {
 		if (as3_is_IEventDispatcher(any_to_inst(self->target))) {
-			dyn_callv_site(&_ds1, NULL, self->target, "addEventListener", 2, (Any[]){any_str("_"), any_fn(self, (void *)GTween_setGCLock)});
+			dyn_callv_site(&_dx6, NULL, self->target, "addEventListener", 2, (Any[]){any_str("_"), any_fn(self, (void *)GTween_setGCLock)});
 		} else {
 			Dict_set(GTween_gcLockList, any_obj(self), any_bool(true));
 		}
 	} else {
 		if (as3_is_IEventDispatcher(any_to_inst(self->target))) {
-			dyn_callv_site(&_ds2, NULL, self->target, "removeEventListener", 2, (Any[]){any_str("_"), any_fn(self, (void *)GTween_setGCLock)});
+			dyn_callv_site(&_dx7, NULL, self->target, "removeEventListener", 2, (Any[]){any_str("_"), any_fn(self, (void *)GTween_setGCLock)});
 		}
 		dyn_delete(any_obj(GTween_gcLockList), any_obj(self));
 	}
@@ -351,8 +354,6 @@ void GTween_resetValues(GTween *self, Any param1)
 
 void GTween_set_position(GTween *self, Number param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	const char *_loc4_ = NULL;
 	Number _loc5_ = NAN;
 	Number _loc6_ = NAN;
@@ -405,7 +406,7 @@ void GTween_set_position(GTween *self, Number param1)
 				_loc9_ = AS3_NN(As3List *, _loc8_)->length;
 				_loc10_ = 0;
 				while (_loc10_ < _loc9_) {
-					_loc7_ = any_to_num(dyn_callv_site(&_ds1, NULL, List_get(_loc8_, (int32_t)(_loc10_)), "tween", 7, (Any[]){any_obj(self), any_str(_loc4_), any_num(_loc7_), any_num(_loc5_), any_num(_loc6_), any_num(self->ratio), any_bool(_loc3_)}));
+					_loc7_ = any_to_num(dyn_callv_site(&_dx8, NULL, List_get(_loc8_, (int32_t)(_loc10_)), "tween", 7, (Any[]){any_obj(self), any_str(_loc4_), any_num(_loc7_), any_num(_loc5_), any_num(_loc6_), any_num(self->ratio), any_bool(_loc3_)}));
 					_loc10_++;
 				}
 				if (!(isnan(_loc7_))) {
@@ -421,7 +422,7 @@ void GTween_set_position(GTween *self, Number param1)
 		_loc9_ = AS3_NN(As3List *, _loc8_)->length;
 		_loc10_ = 0;
 		while (_loc10_ < _loc9_) {
-			dyn_callv_site(&_ds2, NULL, List_get(_loc8_, (int32_t)(_loc10_)), "tween", 7, (Any[]){any_obj(self), any_str("*"), any_num(NAN), any_num(NAN), any_num(NAN), any_num(self->ratio), any_bool(_loc3_)});
+			dyn_callv_site(&_dx9, NULL, List_get(_loc8_, (int32_t)(_loc10_)), "tween", 7, (Any[]){any_obj(self), any_str("*"), any_num(NAN), any_num(NAN), any_num(NAN), any_num(self->ratio), any_bool(_loc3_)});
 			_loc10_++;
 		}
 	}

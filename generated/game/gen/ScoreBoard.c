@@ -1,6 +1,11 @@
 /* com/newgrounds/ScoreBoard.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 static const GameVT ScoreBoard_gvt = {
 	.EventDispatcher_addEventListener = (void *)EventDispatcher_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)EventDispatcher_removeEventListener,
@@ -151,10 +156,6 @@ void ScoreBoard_loadScoresInRange(ScoreBoard *self, const char *param1, uint32_t
 
 void ScoreBoard_setScores(ScoreBoard *self, As3List *param1, const char *param2, Number param3, Number param4, uint32_t param5)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	uint32_t _loc7_ = 0;
 	uint32_t _loc6_ = 0;
 	AS3_SELF(self);
@@ -168,7 +169,7 @@ void ScoreBoard_setScores(ScoreBoard *self, As3List *param1, const char *param2,
 	while (_loc6_ < AS3_NN(As3List *, param1)->length) {
 		_loc7_ = AS3_UINT(((((Number)self->_num_results * (((int64_t)self->_page - 1))) + 1) + _loc6_));
 		if (!(self->_desiredNumResults != 0) || ((_loc7_ >= self->_startRank) && (_loc7_ <= self->_endRank))) {
-			List_push(AS3_NN(As3List *, self->_scores), any_obj(Score_new(self, (Number)(_loc7_), any_coerce_str(dyn_get_site(&_ds1, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "username")), any_coerce_str(dyn_get_site(&_ds2, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "value")), AS3_UINT(any_to_num(dyn_get_site(&_ds3, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "numeric_value"))), any_coerce_str(dyn_get_site(&_ds4, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "tag")))));
+			List_push(AS3_NN(As3List *, self->_scores), any_obj(Score_new(self, (Number)(_loc7_), any_coerce_str(dyn_get_site(&_dx1, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "username")), any_coerce_str(dyn_get_site(&_dx2, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "value")), AS3_UINT(any_to_num(dyn_get_site(&_dx3, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "numeric_value"))), any_coerce_str(dyn_get_site(&_dx4, &ScoreBoard_class, List_get(param1, (int32_t)(_loc6_)), "tag")))));
 		}
 		_loc6_++;
 	}

@@ -1,6 +1,11 @@
 /* com/gskinner/motion/GTweener.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+
 As3Dict *GTweener_tweens;
 GTweener *GTweener_instance;
 
@@ -25,7 +30,6 @@ void GTweener_ctor(GTweener *self)
 
 void GTweener_add(GTween *param1)
 {
-	static As3DynSite _ds1;
 	Any _loc2_ = ANY_NULL;
 	As3List *_loc3_ = NULL;
 	Any _t1;
@@ -37,7 +41,7 @@ void GTweener_add(GTween *param1)
 		_loc3_ = ((As3List *)any_to_obj(Dict_set(GTweener_tweens, _loc2_, any_obj(List_new()))));
 	}
 	List_push(AS3_NN(As3List *, _loc3_), any_obj(param1));
-	dyn_set_site(&_ds1, NULL, AS3_NN(GTween *, param1)->pluginData, "GTweener", any_bool(true));
+	dyn_set_site(&_dx1, NULL, AS3_NN(GTween *, param1)->pluginData, "GTweener", any_bool(true));
 }
 
 void GTweener_resumeTweens(Any param1)
@@ -84,7 +88,6 @@ void GTweener_remove(GTween *param1)
 
 void GTweener_removeTweens(Any param1)
 {
-	static As3DynSite _ds1;
 	As3List *_loc2_ = NULL;
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
@@ -96,7 +99,7 @@ void GTweener_removeTweens(Any param1)
 	_loc3_ = AS3_NN(As3List *, _loc2_)->length;
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		dyn_delete(dyn_get_site(&_ds1, NULL, List_get(_loc2_, (int32_t)(_loc4_)), "pluginData"), any_str("GTweener"));
+		dyn_delete(dyn_get_site(&_dx2, NULL, List_get(_loc2_, (int32_t)(_loc4_)), "pluginData"), any_str("GTweener"));
 		_loc4_++;
 	}
 	dyn_delete(any_obj(GTweener_tweens), param1);
@@ -181,7 +184,6 @@ GTween *GTweener_getTween(Any param1, const char *param2)
 
 void GTweener_pauseTweens(Any param1, bool param2)
 {
-	static As3DynSite _ds1;
 	As3List *_loc3_ = NULL;
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
@@ -192,7 +194,7 @@ void GTweener_pauseTweens(Any param1, bool param2)
 	_loc4_ = AS3_NN(As3List *, _loc3_)->length;
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		dyn_set_site(&_ds1, NULL, List_get(_loc3_, (int32_t)(_loc5_)), "paused", any_bool(param2));
+		dyn_set_site(&_dx3, NULL, List_get(_loc3_, (int32_t)(_loc5_)), "paused", any_bool(param2));
 		_loc5_++;
 	}
 }
@@ -206,9 +208,8 @@ Number GTweener_init(GTweener *self, GTween *param1, const char *param2, Number 
 
 Number GTweener_tween(GTweener *self, GTween *param1, const char *param2, Number param3, Number param4, Number param5, Number param6, bool param7)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	if (param7 && dyn_bool_site(&_ds1, NULL, AS3_NN(GTween *, param1)->pluginData, "GTweener")) {
+	if (param7 && dyn_bool_site(&_dx4, NULL, AS3_NN(GTween *, param1)->pluginData, "GTweener")) {
 		GTweener_remove(param1);
 	}
 	return param3;

@@ -1,6 +1,17 @@
 /* halfbot/game/gameScreen/BlocksGameScreen.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+
 static const GameVT BlocksGameScreen_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -408,9 +419,6 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 
 Any BlocksGameScreen_showGameOver(BlocksGameScreen *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	int32_t _loc1_ = 0;
 	Any _t1;
 	AS3_SELF(self);
@@ -445,11 +453,11 @@ Any BlocksGameScreen_showGameOver(BlocksGameScreen *self)
 		AS3_NN(FlxText *, self->enterNameShadow)->visible = true;
 		if (HB_KONG) {
 			if (FlxG_kong != NULL) {
-				dyn_callv_site(&_ds1, &BlocksGameScreen_class, dyn_get_site(&_ds2, &BlocksGameScreen_class, AS3_NN(FlxKong *, FlxG_kong)->API, "stats"), "submitArray", 1, (Any[]){any_obj((_t1 = any_obj(Dict_of(2, "name", any_str("Best Height"), "value", any_num(HB_Data_Engine_bestHeight))), LIST(_t1, any_obj(Dict_of(2, "name", any_str("Total Distance"), "value", any_num(AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8)))))))))});
+				dyn_callv_site(&_dx2, &BlocksGameScreen_class, dyn_get_site(&_dx1, &BlocksGameScreen_class, AS3_NN(FlxKong *, FlxG_kong)->API, "stats"), "submitArray", 1, (Any[]){any_obj((_t1 = any_obj(Dict_of(2, "name", any_str("Best Height"), "value", any_num(HB_Data_Engine_bestHeight))), LIST(_t1, any_obj(Dict_of(2, "name", any_str("Total Distance"), "value", any_num(AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8)))))))))});
 			}
 		}
 	} else if (((HB_IS_GAME_BUTLER && !HB_KONG) && !(any_to_bool((*((HB_inited ? (void)0 : HB_static_init()), &HB_IS_VIRAL))))) && !HB_NEWGROUNDS) {
-		dyn_callv_site(&_ds3, &BlocksGameScreen_class, self->HighScoreModule, "showSubmitScore", 2, (Any[]){any_num(AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8)))), any_fn(self, (void *)BlocksGameScreen_submitComplete)});
+		dyn_callv_site(&_dx3, &BlocksGameScreen_class, self->HighScoreModule, "showSubmitScore", 2, (Any[]){any_num(AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8)))), any_fn(self, (void *)BlocksGameScreen_submitComplete)});
 	}
 	AS3_NN(FlxText *, self->gameOver)->visible = true;
 	AS3_NN(FlxText *, self->highScore)->visible = true;
@@ -473,11 +481,10 @@ Any BlocksGameScreen_showGameOver(BlocksGameScreen *self)
 
 Any BlocksGameScreen_HighScoreModuleInitHandler(BlocksGameScreen *self, Any param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	if (!self->HighScoreModuleLoadingComplete) {
 		AS3_STORE_WB_ANY(self->HighScoreModule, any_obj(Loader_get_content(self->HighScoreModuleLoader)));
-		dyn_callv_site(&_ds1, &BlocksGameScreen_class, self->HighScoreModule, "init", 2, (Any[]){any_str("4346"), any_str("Blocks Cometh")});
+		dyn_callv_site(&_dx4, &BlocksGameScreen_class, self->HighScoreModule, "init", 2, (Any[]){any_str("4346"), any_str("Blocks Cometh")});
 		self->HighScoreModuleLoadingComplete = true;
 	}
 	return ANY_UNDEF;
@@ -486,7 +493,7 @@ Any BlocksGameScreen_HighScoreModuleInitHandler(BlocksGameScreen *self, Any para
 Number BlocksGameScreen_randRange(BlocksGameScreen *self, Number param1, Number param2)
 {
 	AS3_SELF(self);
-	return (floor((Math_random() * (((param2 - param1) + 1)))) + param1);
+	return (as3_floor((Math_random() * (((param2 - param1) + 1)))) + param1);
 	return NAN;
 }
 
@@ -598,10 +605,6 @@ void BlocksGameScreen_onComplete(BlocksGameScreen *self, Event *param1)
 
 void BlocksGameScreen_DisplayScores(BlocksGameScreen *self, As3List *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Any _loc3_ = ANY_NULL;
 	Number _loc2_ = NAN;
 	AS3_SELF(self);
@@ -610,9 +613,9 @@ void BlocksGameScreen_DisplayScores(BlocksGameScreen *self, As3List *param1)
 	while (_loc2_ < 10) {
 		if ((param1 != NULL) && (_loc2_ < AS3_NN(As3List *, param1)->length)) {
 			_loc3_ = List_get(param1, AS3_INT(_loc2_));
-			As3_traceOn ? as3_trace(AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_ds1, &BlocksGameScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_ds2, &BlocksGameScreen_class, _loc3_, "Points")))) : (void)0;
-			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_ds3, &BlocksGameScreen_class, _loc3_, "Name"));
-			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_ds4, &BlocksGameScreen_class, _loc3_, "Points"));
+			As3_traceOn ? as3_trace(AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_dx5, &BlocksGameScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_dx6, &BlocksGameScreen_class, _loc3_, "Points")))) : (void)0;
+			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_dx7, &BlocksGameScreen_class, _loc3_, "Name"));
+			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_dx8, &BlocksGameScreen_class, _loc3_, "Points"));
 		} else {
 			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), any_num(0));
 			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), any_str("Empty"));
@@ -701,8 +704,6 @@ void BlocksGameScreen_twitterButtonPress(BlocksGameScreen *self)
 
 void BlocksGameScreen_update(BlocksGameScreen *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	int32_t _loc12_ = 0;
 	crate *_loc13_ = NULL;
 	int32_t _loc14_ = 0;
@@ -840,9 +841,9 @@ void BlocksGameScreen_update(BlocksGameScreen *self)
 	_loc8_ = 450;
 	if (((HB_IS_GAME_BUTLER && !HB_KONG) && !(any_to_bool((*((HB_inited ? (void)0 : HB_static_init()), &HB_IS_VIRAL))))) && !HB_NEWGROUNDS) {
 		if ((AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8))) > _loc5_) && (AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8))) < (_loc5_ + 10))) {
-			dyn_callv_site(&_ds1, &BlocksGameScreen_class, self->HighScoreModule, "submitAchievement", 2, (Any[]){any_str("comethapi001"), any_str("Got To 100m")});
+			dyn_callv_site(&_dx9, &BlocksGameScreen_class, self->HighScoreModule, "submitAchievement", 2, (Any[]){any_str("comethapi001"), any_str("Got To 100m")});
 		} else if ((AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8))) > _loc6_) && (AS3_UINT((self->startingMeters + ((Number)self->distanceHeight / 8))) < (_loc6_ + 10))) {
-			dyn_callv_site(&_ds2, &BlocksGameScreen_class, self->HighScoreModule, "submitAchievement", 2, (Any[]){any_str("comethapi002"), any_str("Got To 500m")});
+			dyn_callv_site(&_dx10, &BlocksGameScreen_class, self->HighScoreModule, "submitAchievement", 2, (Any[]){any_str("comethapi002"), any_str("Got To 500m")});
 		}
 	}
 	if (HB_NEWGROUNDS) {

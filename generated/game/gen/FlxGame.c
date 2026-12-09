@@ -1,6 +1,18 @@
 /* org/flixel/FlxGame.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+
 static const GameVT FlxGame_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
 	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
@@ -167,10 +179,6 @@ void FlxGame_switchState(FlxGame *self, FlxState *param1)
 
 void FlxGame_update(FlxGame *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	uint32_t _loc3_ = 0;
 	FlxSave *_loc4_ = NULL;
 	uint32_t _loc2_ = 0;
@@ -198,11 +206,11 @@ void FlxGame_update(FlxGame *self, Event *param1)
 				AS3_NN(Sprite *, self->_soundTray)->visible = false;
 				_loc4_ = FlxSave_new();
 				if (FlxSave_bind((FlxSave *)_loc4_, "flixel")) {
-					if (any_is_null(dyn_get_site(&_ds1, NULL, AS3_NN(FlxSave *, _loc4_)->data, "sound"))) {
-						dyn_set_site(&_ds2, NULL, AS3_NN(FlxSave *, _loc4_)->data, "sound", any_obj(Dict_new()));
+					if (any_is_null(dyn_get_site(&_dx1, NULL, AS3_NN(FlxSave *, _loc4_)->data, "sound"))) {
+						dyn_set_site(&_dx2, NULL, AS3_NN(FlxSave *, _loc4_)->data, "sound", any_obj(Dict_new()));
 					}
-					dyn_set_site(&_ds3, NULL, AS3_NN(FlxSave *, _loc4_)->data, "mute", any_bool(FlxG_get_mute()));
-					dyn_set_site(&_ds4, NULL, AS3_NN(FlxSave *, _loc4_)->data, "volume", any_num(FlxG_get_volume()));
+					dyn_set_site(&_dx3, NULL, AS3_NN(FlxSave *, _loc4_)->data, "mute", any_bool(FlxG_get_mute()));
+					dyn_set_site(&_dx4, NULL, AS3_NN(FlxSave *, _loc4_)->data, "volume", any_num(FlxG_get_volume()));
 					FlxSave_forceSave((FlxSave *)_loc4_, 0);
 				}
 			}
@@ -272,8 +280,6 @@ FlxGame *FlxGame_addFrame(FlxGame *self, const void *param1, uint32_t param2, ui
 
 void FlxGame_showSoundTray(FlxGame *self, bool param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
@@ -290,9 +296,9 @@ void FlxGame_showSoundTray(FlxGame *self, bool param1)
 	_loc3_ = 0;
 	while (_loc3_ < AS3_NN(As3List *, self->_soundTrayBars)->length) {
 		if (_loc3_ < _loc2_) {
-			dyn_set_site(&_ds1, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(1));
+			dyn_set_site(&_dx5, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(1));
 		} else {
-			dyn_set_site(&_ds2, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(0.5));
+			dyn_set_site(&_dx6, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(0.5));
 		}
 		_loc3_++;
 	}
@@ -300,11 +306,6 @@ void FlxGame_showSoundTray(FlxGame *self, bool param1)
 
 void FlxGame_create(FlxGame *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	uint32_t _loc2_ = 0;
 	FlxSave *_loc3_ = NULL;
 	Bitmap *_loc10_ = NULL;
@@ -398,12 +399,12 @@ void FlxGame_create(FlxGame *self, Event *param1)
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)_loc10_);
 	}
 	_loc3_ = FlxSave_new();
-	if (FlxSave_bind((FlxSave *)_loc3_, "flixel") && !any_is_null(dyn_get_site(&_ds1, NULL, AS3_NN(FlxSave *, _loc3_)->data, "sound"))) {
-		if (!any_is_null(dyn_get_site(&_ds2, NULL, AS3_NN(FlxSave *, _loc3_)->data, "volume"))) {
-			FlxG_set_volume(any_to_num(dyn_get_site(&_ds3, NULL, AS3_NN(FlxSave *, _loc3_)->data, "volume")));
+	if (FlxSave_bind((FlxSave *)_loc3_, "flixel") && !any_is_null(dyn_get_site(&_dx7, NULL, AS3_NN(FlxSave *, _loc3_)->data, "sound"))) {
+		if (!any_is_null(dyn_get_site(&_dx8, NULL, AS3_NN(FlxSave *, _loc3_)->data, "volume"))) {
+			FlxG_set_volume(any_to_num(dyn_get_site(&_dx9, NULL, AS3_NN(FlxSave *, _loc3_)->data, "volume")));
 		}
-		if (!any_is_null(dyn_get_site(&_ds4, NULL, AS3_NN(FlxSave *, _loc3_)->data, "mute"))) {
-			FlxG_set_mute(dyn_bool_site(&_ds5, NULL, AS3_NN(FlxSave *, _loc3_)->data, "mute"));
+		if (!any_is_null(dyn_get_site(&_dx10, NULL, AS3_NN(FlxSave *, _loc3_)->data, "mute"))) {
+			FlxG_set_mute(dyn_bool_site(&_dx11, NULL, AS3_NN(FlxSave *, _loc3_)->data, "mute"));
 		}
 		FlxGame_showSoundTray((FlxGame *)self, true);
 	}

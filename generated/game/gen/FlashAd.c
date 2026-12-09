@@ -1,6 +1,36 @@
 /* com/newgrounds/components/FlashAd.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+static As3DynSite _dx9; /* a dynamic access's site */
+static As3DynSite _dx10; /* a dynamic access's site */
+static As3DynSite _dx11; /* a dynamic access's site */
+static As3DynSite _dx12; /* a dynamic access's site */
+static As3DynSite _dx13; /* a dynamic access's site */
+static As3DynSite _dx14; /* a dynamic access's site */
+static As3DynSite _dx15; /* a dynamic access's site */
+static As3DynSite _dx16; /* a dynamic access's site */
+static As3DynSite _dx17; /* a dynamic access's site */
+static As3DynSite _dx18; /* a dynamic access's site */
+static As3DynSite _dx19; /* a dynamic access's site */
+static As3DynSite _dx20; /* a dynamic access's site */
+static As3DynSite _dx21; /* a dynamic access's site */
+static As3DynSite _dx22; /* a dynamic access's site */
+static As3DynSite _dx23; /* a dynamic access's site */
+static As3DynSite _dx24; /* a dynamic access's site */
+static As3DynSite _dx25; /* a dynamic access's site */
+static As3DynSite _dx26; /* a dynamic access's site */
+static As3DynSite _dx27; /* a dynamic access's site */
+static As3DynSite _dx28; /* a dynamic access's site */
+static As3DynSite _dx29; /* a dynamic access's site */
+
 typedef struct FlashAd_loadAd_env FlashAd_loadAd_env;
 struct FlashAd_loadAd_env {
 	void *up;
@@ -59,12 +89,6 @@ FlashAd *FlashAd_new(bool param1)
 
 void FlashAd_ctor(FlashAd *self, bool param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
-	static As3DynSite _ds6;
 	SUPER(Sprite_ctor((Sprite *)self));
 	if ((DisplayObject_get_parent((DisplayObject *)self) != NULL) && as3_streq(any_className(any_obj(DisplayObject_get_parent((DisplayObject *)self))), "fl.livepreview::LivePreviewParent")) {
 		return;
@@ -94,11 +118,11 @@ void FlashAd_ctor(FlashAd *self, bool param1)
 	self->scaleX = 1;
 	self->scaleY = 1;
 	if (self->background != NULL) {
-		if (dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "ngLinkButton")) {
-			dyn_callv_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "ngLinkButton"), "addEventListener", 2, (Any[]){any_str(MouseEvent_CLICK), any_fn(self, (void *)FlashAd_linkClickHandler)});
+		if (dyn_bool_site(&_dx1, &FlashAd_class, any_obj(self->background), "ngLinkButton")) {
+			dyn_callv_site(&_dx3, &FlashAd_class, dyn_get_site(&_dx2, &FlashAd_class, any_obj(self->background), "ngLinkButton"), "addEventListener", 2, (Any[]){any_str(MouseEvent_CLICK), any_fn(self, (void *)FlashAd_linkClickHandler)});
 		}
-		if (dyn_bool_site(&_ds4, &FlashAd_class, any_obj(self->background), "loadingClip")) {
-			dyn_set_site(&_ds5, &FlashAd_class, dyn_get_site(&_ds6, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+		if (dyn_bool_site(&_dx4, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+			dyn_set_site(&_dx6, &FlashAd_class, dyn_get_site(&_dx5, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
 		}
 	}
 	if (as3_argc = 3, ((API_inited ? (void)0 : API_static_init()), API_isFlashVersion(9, 0, 28, 0))) {
@@ -122,25 +146,20 @@ bool FlashAd_get_showBackground(FlashAd *self)
 
 void FlashAd_set_showBackground(FlashAd *self, bool param1)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
 	self->_showBackground = param1;
 	if (self->background != NULL) {
 		AS3_NN(MovieClip *, self->background)->visible = param1;
-		DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj((param1 ? dyn_get_site(&_ds1, &FlashAd_class, any_obj(self->background), "adMask") : any_obj(NULL)))));
+		DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj((param1 ? dyn_get_site(&_dx7, &FlashAd_class, any_obj(self->background), "adMask") : any_obj(NULL)))));
 	}
 }
 
 void FlashAd_removeAd(FlashAd *self)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	V_EventDispatcher_removeEventListener(self, FlashAd_REMOVED_FROM_STAGE, any_fn(self, (void *)FlashAd_onRemovedFromStage), false);
-	if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
-		dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+	if ((self->background != NULL) && dyn_bool_site(&_dx8, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_dx10, &FlashAd_class, dyn_get_site(&_dx9, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
 	}
 	if (self->_adURLLoader != NULL) {
 		{
@@ -188,7 +207,7 @@ void FlashAd_removeAd(FlashAd *self)
 			bool _try3_pass = false;
 			as3_try_enter(&_try3);
 			if (setjmp(_try3.jb) == 0) {
-				dyn_callv_site(&_ds4, &FlashAd_class, any_obj(self->_ad), "unloadAndStop", 1, (Any[]){any_bool(true)});
+				dyn_callv_site(&_dx11, &FlashAd_class, any_obj(self->_ad), "unloadAndStop", 1, (Any[]){any_bool(true)});
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
@@ -221,9 +240,6 @@ void FlashAd_onAdsApproved(FlashAd *self, APIEvent *param1)
 
 void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	const char *volatile adFeedURL = NULL;
 	AS3_SELF(self);
 	adFeedURL = param1;
@@ -260,18 +276,13 @@ void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
 		if (_try1_pass)
 			as3_throw(_try1.error);
 	}
-	if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
-		dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
+	if ((self->background != NULL) && dyn_bool_site(&_dx12, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_dx14, &FlashAd_class, dyn_get_site(&_dx13, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
 	}
 }
 
 void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
-	static As3DynSite _ds5;
 	const char *volatile url = NULL;
 	URLRequest *_t2;
 	AS3_SELF(self);
@@ -290,7 +301,7 @@ void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			dyn_callv_site(&_ds1, &FlashAd_class, dyn_get_site(&_ds2, &FlashAd_class, any_obj(Loader_get_contentLoaderInfo(self->_ad)), "uncaughtErrorEvents"), "addEventListener", 2, (Any[]){any_str("uncaughtError"), any_fn4(_env, (void *)FlashAd_fn1, FlashAd_fn1_thunk, 1)});
+			dyn_callv_site(&_dx16, &FlashAd_class, dyn_get_site(&_dx15, &FlashAd_class, any_obj(Loader_get_contentLoaderInfo(self->_ad)), "uncaughtErrorEvents"), "addEventListener", 2, (Any[]){any_str("uncaughtError"), any_fn4(_env, (void *)FlashAd_fn1, FlashAd_fn1_thunk, 1)});
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
@@ -303,16 +314,13 @@ void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 			as3_throw(_try1.error);
 	}
 	_t2 = URLRequest_new(url), Loader_load((Loader *)self->_ad, _t2, any_obj(LoaderContext_new(false, ApplicationDomain_new(NULL), any_obj(NULL))));
-	if ((self->background != NULL) && dyn_bool_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip")) {
-		dyn_set_site(&_ds4, &FlashAd_class, dyn_get_site(&_ds5, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
+	if ((self->background != NULL) && dyn_bool_site(&_dx17, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_dx19, &FlashAd_class, dyn_get_site(&_dx18, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
 	}
 }
 
 void FlashAd_onAdFeedLoaded(FlashAd *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	URLLoader *_loc2_ = NULL;
 	const char *_t1;
 	AS3_SELF(self);
@@ -321,21 +329,18 @@ void FlashAd_onAdFeedLoaded(FlashAd *self, Event *param1)
 		FlashAd_loadAd((FlashAd *)self, any_coerce_str(any_as_prim(AS3_NN(URLLoader *, _loc2_)->data, 's')));
 	} else {
 		EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)(_t1 = APIEvent_AD_ATTACHED, APIEvent_new(_t1, false, any_obj(APIError_new(any_str("FLASH_ADS_NOT_APPROVED"), "Unable to render ad")))));
-		if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
-			dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+		if ((self->background != NULL) && dyn_bool_site(&_dx20, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+			dyn_set_site(&_dx22, &FlashAd_class, dyn_get_site(&_dx21, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
 		}
 	}
 }
 
 void FlashAd_onAdFeedError(FlashAd *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
 	AS3_SELF(self);
 	As3_traceOn ? as3_trace("[NewgroundsAPI] :: Unable to load ad feed!") : (void)0;
-	if ((self->background != NULL) && dyn_bool_site(&_ds1, &FlashAd_class, any_obj(self->background), "loadingClip")) {
-		dyn_set_site(&_ds2, &FlashAd_class, dyn_get_site(&_ds3, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+	if ((self->background != NULL) && dyn_bool_site(&_dx23, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+		dyn_set_site(&_dx25, &FlashAd_class, dyn_get_site(&_dx24, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
 	}
 }
 
@@ -349,20 +354,16 @@ void FlashAd_onAdError(FlashAd *self, Event *param1)
 
 void FlashAd_onAdLoaded(FlashAd *self, Event *param1)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	AS3_SELF(self);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_adRect, (DisplayObject *)self->_ad);
 	DisplayObject_set_mask((DisplayObject *)self->_ad, (DisplayObject *)self->FlashAd___mask);
 	AS3_NN(Sprite *, self->_adRect)->visible = true;
 	if (self->background != NULL) {
 		if (self->_showBackground) {
-			DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj(dyn_get_site(&_ds1, &FlashAd_class, any_obj(self->background), "adMask"))));
+			DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj(dyn_get_site(&_dx26, &FlashAd_class, any_obj(self->background), "adMask"))));
 		}
-		if (dyn_bool_site(&_ds2, &FlashAd_class, any_obj(self->background), "loadingClip")) {
-			dyn_set_site(&_ds3, &FlashAd_class, dyn_get_site(&_ds4, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
+		if (dyn_bool_site(&_dx27, &FlashAd_class, any_obj(self->background), "loadingClip")) {
+			dyn_set_site(&_dx29, &FlashAd_class, dyn_get_site(&_dx28, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
 		}
 	}
 	As3_traceOn ? as3_trace("[NewgroundsAPI] :: Ad loaded!") : (void)0;

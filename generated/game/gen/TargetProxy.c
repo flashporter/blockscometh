@@ -1,6 +1,8 @@
 /* com/gskinner/motion/GTween.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+
 const As3Class TargetProxy_class = {
 	"TargetProxy", NULL, NULL,
 };
@@ -40,9 +42,8 @@ void TargetProxy_setProperty(TargetProxy *self, Any param1, Any param2)
 
 Any TargetProxy_callProperty(TargetProxy *self, Any param1, As3List *rest)
 {
-	static As3DynSite _ds1;
 	AS3_SELF(self);
-	return dyn_callv_site(&_ds1, &TargetProxy_class, dyn_index_in(&TargetProxy_class, AS3_NN(GTween *, self->tween)->target, param1), "apply", 2, (Any[]){any_obj(NULL), any_obj(rest)});
+	return dyn_callv_site(&_dx1, &TargetProxy_class, dyn_index_in(&TargetProxy_class, AS3_NN(GTween *, self->tween)->target, param1), "apply", 2, (Any[]){any_obj(NULL), any_obj(rest)});
 	return ANY_UNDEF;
 }
 

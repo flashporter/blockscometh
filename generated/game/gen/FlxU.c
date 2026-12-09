@@ -1,6 +1,15 @@
 /* org/flixel/FlxU.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static As3DynSite _dx1; /* a dynamic access's site */
+static As3DynSite _dx2; /* a dynamic access's site */
+static As3DynSite _dx3; /* a dynamic access's site */
+static As3DynSite _dx4; /* a dynamic access's site */
+static As3DynSite _dx5; /* a dynamic access's site */
+static As3DynSite _dx6; /* a dynamic access's site */
+static As3DynSite _dx7; /* a dynamic access's site */
+static As3DynSite _dx8; /* a dynamic access's site */
+
 Number FlxU__originalSeed = NAN;
 FlxQuadTree *FlxU_quadTree;
 Number FlxU__seed = NAN;
@@ -98,10 +107,6 @@ Number FlxU_floor(Number param1)
 
 bool FlxU_solveYCollision(FlxObject *param1, FlxObject *param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	Number _loc5_ = NAN;
 	bool _loc7_ = false;
 	uint32_t _loc14_ = 0;
@@ -167,14 +172,14 @@ bool FlxU_solveYCollision(FlxObject *param1, FlxObject *param2)
 	}
 	_loc14_ = 0;
 	while (_loc14_ < _loc20_) {
-		_loc22_ = any_to_num(dyn_get_site(&_ds1, NULL, List_get(_loc18_, (int32_t)(_loc14_)), "x"));
-		_loc23_ = any_to_num(dyn_get_site(&_ds2, NULL, List_get(_loc18_, (int32_t)(_loc14_)), "y"));
+		_loc22_ = any_to_num(dyn_get_site(&_dx1, NULL, List_get(_loc18_, (int32_t)(_loc14_)), "x"));
+		_loc23_ = any_to_num(dyn_get_site(&_dx2, NULL, List_get(_loc18_, (int32_t)(_loc14_)), "y"));
 		AS3_NN(FlxRect *, _loc16_)->x += _loc22_;
 		AS3_NN(FlxRect *, _loc16_)->y += _loc23_;
 		_loc15_ = 0;
 		while (_loc15_ < _loc21_) {
-			_loc24_ = any_to_num(dyn_get_site(&_ds3, NULL, List_get(_loc19_, (int32_t)(_loc15_)), "x"));
-			_loc25_ = any_to_num(dyn_get_site(&_ds4, NULL, List_get(_loc19_, (int32_t)(_loc15_)), "y"));
+			_loc24_ = any_to_num(dyn_get_site(&_dx3, NULL, List_get(_loc19_, (int32_t)(_loc15_)), "x"));
+			_loc25_ = any_to_num(dyn_get_site(&_dx4, NULL, List_get(_loc19_, (int32_t)(_loc15_)), "y"));
 			AS3_NN(FlxRect *, _loc17_)->x += _loc24_;
 			AS3_NN(FlxRect *, _loc17_)->y += _loc25_;
 			if (((((AS3_NN(FlxRect *, _loc16_)->x + AS3_NN(FlxRect *, _loc16_)->width) < (AS3_NN(FlxRect *, _loc17_)->x + FlxU_roundingError)) || ((AS3_NN(FlxRect *, _loc16_)->x + FlxU_roundingError) > (AS3_NN(FlxRect *, _loc17_)->x + AS3_NN(FlxRect *, _loc17_)->width))) || ((AS3_NN(FlxRect *, _loc16_)->y + AS3_NN(FlxRect *, _loc16_)->height) < (AS3_NN(FlxRect *, _loc17_)->y + FlxU_roundingError))) || ((AS3_NN(FlxRect *, _loc16_)->y + FlxU_roundingError) > (AS3_NN(FlxRect *, _loc17_)->y + AS3_NN(FlxRect *, _loc17_)->height))) {
@@ -385,10 +390,6 @@ Number FlxU_get_seed(void)
 
 bool FlxU_solveXCollision(FlxObject *param1, FlxObject *param2)
 {
-	static As3DynSite _ds1;
-	static As3DynSite _ds2;
-	static As3DynSite _ds3;
-	static As3DynSite _ds4;
 	bool _loc5_ = false;
 	bool _loc6_ = false;
 	Number _loc7_ = NAN;
@@ -459,14 +460,14 @@ bool FlxU_solveXCollision(FlxObject *param1, FlxObject *param2)
 	}
 	_loc16_ = 0;
 	while (_loc16_ < _loc22_) {
-		_loc24_ = any_to_num(dyn_get_site(&_ds1, NULL, List_get(_loc20_, (int32_t)(_loc16_)), "x"));
-		_loc25_ = any_to_num(dyn_get_site(&_ds2, NULL, List_get(_loc20_, (int32_t)(_loc16_)), "y"));
+		_loc24_ = any_to_num(dyn_get_site(&_dx5, NULL, List_get(_loc20_, (int32_t)(_loc16_)), "x"));
+		_loc25_ = any_to_num(dyn_get_site(&_dx6, NULL, List_get(_loc20_, (int32_t)(_loc16_)), "y"));
 		AS3_NN(FlxRect *, _loc18_)->x += _loc24_;
 		AS3_NN(FlxRect *, _loc18_)->y += _loc25_;
 		_loc17_ = 0;
 		while (_loc17_ < _loc23_) {
-			_loc26_ = any_to_num(dyn_get_site(&_ds3, NULL, List_get(_loc21_, (int32_t)(_loc17_)), "x"));
-			_loc27_ = any_to_num(dyn_get_site(&_ds4, NULL, List_get(_loc21_, (int32_t)(_loc17_)), "y"));
+			_loc26_ = any_to_num(dyn_get_site(&_dx7, NULL, List_get(_loc21_, (int32_t)(_loc17_)), "x"));
+			_loc27_ = any_to_num(dyn_get_site(&_dx8, NULL, List_get(_loc21_, (int32_t)(_loc17_)), "y"));
 			AS3_NN(FlxRect *, _loc19_)->x += _loc26_;
 			AS3_NN(FlxRect *, _loc19_)->y += _loc27_;
 			if (((((AS3_NN(FlxRect *, _loc18_)->x + AS3_NN(FlxRect *, _loc18_)->width) < (AS3_NN(FlxRect *, _loc19_)->x + FlxU_roundingError)) || ((AS3_NN(FlxRect *, _loc18_)->x + FlxU_roundingError) > (AS3_NN(FlxRect *, _loc19_)->x + AS3_NN(FlxRect *, _loc19_)->width))) || ((AS3_NN(FlxRect *, _loc18_)->y + AS3_NN(FlxRect *, _loc18_)->height) < (AS3_NN(FlxRect *, _loc19_)->y + FlxU_roundingError))) || ((AS3_NN(FlxRect *, _loc18_)->y + FlxU_roundingError) > (AS3_NN(FlxRect *, _loc19_)->y + AS3_NN(FlxRect *, _loc19_)->height))) {

@@ -197,7 +197,7 @@ void crate_render(crate *self)
 Number crate_randRange(crate *self, Number param1, Number param2)
 {
 	AS3_SELF(self);
-	return (floor((Math_random() * (((param2 - param1) + 1)))) + param1);
+	return (as3_floor((Math_random() * (((param2 - param1) + 1)))) + param1);
 	return NAN;
 }
 
