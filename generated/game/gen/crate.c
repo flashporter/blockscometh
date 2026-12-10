@@ -64,19 +64,19 @@ void crate_ctor(crate *self, Number param1, Number param2, As3List *param3)
 	As3List *_t2;
 	As3List *_t3;
 	As3List *_t4;
-	AS3_STORE_WB(const void *, self->ImgCrate16, &crate_ImgCrate16_class);
-	AS3_STORE_WB(const void *, self->ImgCrate32x16, &crate_ImgCrate32x16_class);
-	AS3_STORE_WB(const void *, self->SoundEffect1, &crate_SoundEffect1_class);
-	AS3_STORE_WB(const void *, self->SoundEffect2, &crate_SoundEffect2_class);
-	AS3_STORE_WB(const void *, self->ImgBigDust, &crate_ImgBigDust_class);
-	AS3_STORE_WB(const void *, self->ImgCrate16x32, &crate_ImgCrate16x32_class);
-	AS3_STORE_WB(const void *, self->ImgSmallDust, &crate_ImgSmallDust_class);
-	AS3_STORE_WB(const void *, self->ImgCrate32, &crate_ImgCrate32_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgCrate16, &crate_ImgCrate16_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgCrate32x16, &crate_ImgCrate32x16_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundEffect1, &crate_SoundEffect1_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundEffect2, &crate_SoundEffect2_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBigDust, &crate_ImgBigDust_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgCrate16x32, &crate_ImgCrate16x32_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgSmallDust, &crate_ImgSmallDust_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgCrate32, &crate_ImgCrate32_class);
 	_loc5_ = 0;
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
-	AS3_STORE_WB(As3List *, self->_others, param3);
+	AS3_STORE_FIELD(As3List *, self, self->_others, param3);
 	_loc4_ = AS3_INT(crate_randRange((crate *)self, 0, 5));
-	AS3_STORE_WB(FlxEmitter *, self->gibs, FlxEmitter_new(0, 0));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->gibs, FlxEmitter_new(0, 0));
 	AS3_NN(FlxEmitter *, self->gibs)->delay = (-2);
 	AS3_NN(FlxEmitter *, self->gibs)->gravity = 500;
 	FlxEmitter_setYSpeed((FlxEmitter *)self->gibs, (-300), 100);
@@ -91,7 +91,7 @@ void crate_ctor(crate *self, Number param1, Number param2, As3List *param3)
 		}
 		self->width = 32;
 		self->height = 32;
-		AS3_STORE_WB(FlxSprite *, self->dust, FlxSprite_new(0, self->height, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->dust, FlxSprite_new(0, self->height, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->dust, self->ImgBigDust, true, false, 64, 16, false);
 		FlxSprite_addAnimation((FlxSprite *)self->dust, "dust", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 8, false);
 	} else if (_loc4_ == 1) {
@@ -104,7 +104,7 @@ void crate_ctor(crate *self, Number param1, Number param2, As3List *param3)
 		}
 		self->width = 16;
 		self->height = 16;
-		AS3_STORE_WB(FlxSprite *, self->dust, FlxSprite_new(0, self->height, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->dust, FlxSprite_new(0, self->height, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->dust, self->ImgSmallDust, true, false, 32, 8, false);
 		FlxSprite_addAnimation((FlxSprite *)self->dust, "dust", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 8, false);
 	} else if (_loc4_ == 2) {
@@ -119,7 +119,7 @@ void crate_ctor(crate *self, Number param1, Number param2, As3List *param3)
 		self->height = 32;
 		self->offsetDustX = 0;
 		self->offsetDustY = 8;
-		AS3_STORE_WB(FlxSprite *, self->dust, FlxSprite_new(0, self->height, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->dust, FlxSprite_new(0, self->height, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->dust, self->ImgSmallDust, true, false, 32, 8, false);
 		FlxSprite_addAnimation((FlxSprite *)self->dust, "dust", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 8, false);
 	} else if (_loc4_ == 3) {
@@ -134,7 +134,7 @@ void crate_ctor(crate *self, Number param1, Number param2, As3List *param3)
 		self->height = 16;
 		self->offsetDustX = 0;
 		self->offsetDustY = (-8);
-		AS3_STORE_WB(FlxSprite *, self->dust, FlxSprite_new(0, self->height, NULL));
+		AS3_STORE_FIELD(FlxSprite *, self, self->dust, FlxSprite_new(0, self->height, NULL));
 		FlxSprite_loadGraphic((FlxSprite *)self->dust, self->ImgBigDust, true, false, 64, 16, false);
 		FlxSprite_addAnimation((FlxSprite *)self->dust, "dust", LIST(any_num(0), any_num(1), any_num(2), any_num(3), any_num(4)), 8, false);
 	}

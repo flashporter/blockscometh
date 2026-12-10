@@ -64,15 +64,15 @@ void Panel_ctor(Panel *self, DisplayObjectContainer *param1, Number param2, Numb
 void Panel_addChildren(Panel *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Sprite *, self->_background, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_background, Sprite_new());
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_background);
-	AS3_STORE_WB(Sprite *, self->Panel___mask, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->Panel___mask, Sprite_new());
 	AS3_NN(Sprite *, self->Panel___mask)->mouseEnabled = false;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->Panel___mask);
-	AS3_STORE_WB(Sprite *, self->content, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->content, Sprite_new());
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->content);
 	DisplayObject_set_mask((DisplayObject *)self->content, (DisplayObject *)self->Panel___mask);
-	AS3_STORE_WB(As3List *, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 2, true))));
+	AS3_STORE_FIELD(As3List *, self, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 2, true))));
 }
 
 void Panel_set_shadow(Panel *self, bool param1)
@@ -80,9 +80,9 @@ void Panel_set_shadow(Panel *self, bool param1)
 	AS3_SELF(self);
 	self->_shadow = param1;
 	if (self->_shadow) {
-		AS3_STORE_WB(As3List *, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 2, true))));
+		AS3_STORE_FIELD(As3List *, self, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 2, true))));
 	} else {
-		AS3_STORE_WB(As3List *, self->filters, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->filters, List_new());
 	}
 }
 

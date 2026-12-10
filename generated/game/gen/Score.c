@@ -16,12 +16,12 @@ Score *Score_new(ScoreBoard *param1, Number param2, const char *param3, const ch
 void Score_ctor(Score *self, ScoreBoard *param1, Number param2, const char *param3, const char *param4, uint32_t param5, const char *param6)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(ScoreBoard *, self->_board, param1);
+	AS3_STORE_FIELD(ScoreBoard *, self, self->_board, param1);
 	self->_position = AS3_UINT(param2);
-	AS3_STORE_WB(const char *, self->_username, param3);
-	AS3_STORE_WB(const char *, self->_value, param4);
+	AS3_STORE_FIELD(const char *, self, self->_username, param3);
+	AS3_STORE_FIELD(const char *, self, self->_value, param4);
 	self->_numeric_value = param5;
-	AS3_STORE_WB(const char *, self->_tag, param6);
+	AS3_STORE_FIELD(const char *, self, self->_tag, param6);
 }
 
 ScoreBoard *Score_get_board(Score *self)

@@ -48,7 +48,7 @@ PushButton *PushButton_new(DisplayObjectContainer *param1, Number param2, Number
 	self->_width = 0;
 	self->_tag = (-1);
 	self->_down = false;
-	AS3_STORE_WB(const char *, self->_labelText, "");
+	AS3_STORE_FIELD(const char *, self, self->_labelText, "");
 	self->_over = false;
 	self->_selected = false;
 	self->_toggle = false;
@@ -68,17 +68,17 @@ void PushButton_ctor(PushButton *self, DisplayObjectContainer *param1, Number pa
 void PushButton_addChildren(PushButton *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Sprite *, self->_back, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_back, Sprite_new());
 	AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_back)->filters, LIST(any_obj(Component_getShadow((Component *)self, 2, true))));
 	AS3_NN(Sprite *, self->_back)->mouseEnabled = false;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_back);
-	AS3_STORE_WB(Sprite *, self->_face, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_face, Sprite_new());
 	AS3_NN(Sprite *, self->_face)->mouseEnabled = false;
 	AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_face)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, false))));
 	AS3_NN(Sprite *, self->_face)->x = 1;
 	AS3_NN(Sprite *, self->_face)->y = 1;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_face);
-	AS3_STORE_WB(Label *, self->_label, Label_new(NULL, 0, 0, ""));
+	AS3_STORE_FIELD(Label *, self, self->_label, Label_new(NULL, 0, 0, ""));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_label);
 	V_EventDispatcher_addEventListener(self, MouseEvent_MOUSE_DOWN, any_fn(self, (void *)PushButton_onMouseDown), false, 0, false);
 	V_EventDispatcher_addEventListener(self, MouseEvent_ROLL_OVER, any_fn(self, (void *)PushButton_onMouseOver), false, 0, false);
@@ -170,7 +170,7 @@ void PushButton_onMouseOut(PushButton *self, MouseEvent *param1)
 void PushButton_set_label(PushButton *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_labelText, param1);
+	AS3_STORE_FIELD(const char *, self, self->_labelText, param1);
 	V_Component_draw(self);
 }
 

@@ -9,11 +9,11 @@ HB_Node *HB_Node_new(void)
 {
 	HB_Node *self = as3_alloc_obj(sizeof *self);
 	self->klass = &HB_Node_class;
-	AS3_STORE_WB(HB_Node *, self->east_Node, NULL);
+	AS3_STORE_FIELD(HB_Node *, self, self->east_Node, NULL);
 	self->size = 0;
-	AS3_STORE_WB(HB_Node *, self->west_Node, NULL);
-	AS3_STORE_WB(HB_Node *, self->south_Node, NULL);
-	AS3_STORE_WB(HB_Node *, self->north_Node, NULL);
+	AS3_STORE_FIELD(HB_Node *, self, self->west_Node, NULL);
+	AS3_STORE_FIELD(HB_Node *, self, self->south_Node, NULL);
+	AS3_STORE_FIELD(HB_Node *, self, self->north_Node, NULL);
 	self->active = false;
 	HB_Node_ctor(self);
 	return self;
@@ -21,14 +21,14 @@ HB_Node *HB_Node_new(void)
 
 void HB_Node_ctor(HB_Node *self)
 {
-	AS3_STORE_WB(Point *, self->location, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->location, Point_alloc(0, 0));
 	/* super() */ (void)0;
 }
 
 void HB_Node_set_south(HB_Node *self, HB_Node *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(HB_Node *, self->south_Node, param1);
+	AS3_STORE_FIELD(HB_Node *, self, self->south_Node, param1);
 }
 
 void HB_Node_draw(HB_Node *self, BitmapData *param1)
@@ -56,7 +56,7 @@ HB_Node *HB_Node_get_north(HB_Node *self)
 void HB_Node_set_north(HB_Node *self, HB_Node *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(HB_Node *, self->north_Node, param1);
+	AS3_STORE_FIELD(HB_Node *, self, self->north_Node, param1);
 }
 
 HB_Node *HB_Node_get_south(HB_Node *self)
@@ -76,7 +76,7 @@ HB_Node *HB_Node_get_west(HB_Node *self)
 void HB_Node_set_east(HB_Node *self, HB_Node *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(HB_Node *, self->east_Node, param1);
+	AS3_STORE_FIELD(HB_Node *, self, self->east_Node, param1);
 }
 
 HB_Node *HB_Node_get_east(HB_Node *self)
@@ -89,7 +89,7 @@ HB_Node *HB_Node_get_east(HB_Node *self)
 void HB_Node_set_west(HB_Node *self, HB_Node *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(HB_Node *, self->west_Node, param1);
+	AS3_STORE_FIELD(HB_Node *, self, self->west_Node, param1);
 }
 
 void HB_Node_static_init(void)

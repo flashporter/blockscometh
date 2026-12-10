@@ -22,7 +22,7 @@ void FlxMonitor_ctor(FlxMonitor *self, uint32_t param1, Number param2)
 		self->_size = 1;
 	}
 	self->_itr = 0;
-	AS3_STORE_WB(As3List *, self->_data, List_newLength((Number)(self->_size)));
+	AS3_STORE_FIELD(As3List *, self, self->_data, List_newLength((Number)(self->_size)));
 	_loc3_ = 0;
 	while (_loc3_ < self->_size) {
 		List_set(self->_data, (int32_t)(_loc3_), any_num(param2));

@@ -52,10 +52,10 @@ SaveFile *SaveFile_new(SaveGroup *param1)
 void SaveFile_ctor(SaveFile *self, SaveGroup *param1)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(As3Dict *, self->_keys, Dict_new());
-	AS3_STORE_WB(As3Dict *, self->_ratings, Dict_new());
-	AS3_STORE_WB(SaveGroup *, self->_group, param1);
-	AS3_STORE_WB(const char *, self->_description, "");
+	AS3_STORE_FIELD(As3Dict *, self, self->_keys, Dict_new());
+	AS3_STORE_FIELD(As3Dict *, self, self->_ratings, Dict_new());
+	AS3_STORE_FIELD(SaveGroup *, self, self->_group, param1);
+	AS3_STORE_FIELD(const char *, self, self->_description, "");
 }
 
 const char *SaveFile_get_name(SaveFile *self)
@@ -68,7 +68,7 @@ const char *SaveFile_get_name(SaveFile *self)
 void SaveFile_set_name(SaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_filename, param1);
+	AS3_STORE_FIELD(const char *, self, self->_filename, param1);
 }
 
 uint32_t SaveFile_get_id(SaveFile *self)
@@ -94,7 +94,7 @@ const char *SaveFile_get_description(SaveFile *self)
 void SaveFile_set_description(SaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_description, param1);
+	AS3_STORE_FIELD(const char *, self, self->_description, param1);
 }
 
 Any SaveFile_get_contents(SaveFile *self)
@@ -121,7 +121,7 @@ const char *SaveFile_get_thumbnailUrl(SaveFile *self)
 void SaveFile_set_thumbnailUrl(SaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_thumbnailUrl, param1);
+	AS3_STORE_FIELD(const char *, self, self->_thumbnailUrl, param1);
 }
 
 const char *SaveFile_get_fileUrl(SaveFile *self)
@@ -134,7 +134,7 @@ const char *SaveFile_get_fileUrl(SaveFile *self)
 void SaveFile_set_fileUrl(SaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_fileUrl, param1);
+	AS3_STORE_FIELD(const char *, self, self->_fileUrl, param1);
 }
 
 BitmapData *SaveFile_get_thumbnail(SaveFile *self)
@@ -150,7 +150,7 @@ void SaveFile_set_thumbnail(SaveFile *self, BitmapData *param1)
 	if (self->_thumbnail != NULL) {
 		BitmapData_dispose((BitmapData *)self->_thumbnail);
 	}
-	AS3_STORE_WB(BitmapData *, self->_thumbnail, BitmapData_clone((BitmapData *)param1));
+	AS3_STORE_FIELD(BitmapData *, self, self->_thumbnail, BitmapData_clone((BitmapData *)param1));
 }
 
 Loader *SaveFile_loadThumbnail(SaveFile *self)
@@ -223,7 +223,7 @@ const char *SaveFile_get_authorName(SaveFile *self)
 void SaveFile_set_authorName(SaveFile *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_authorName, param1);
+	AS3_STORE_FIELD(const char *, self, self->_authorName, param1);
 }
 
 uint32_t SaveFile_get_authorId(SaveFile *self)
@@ -544,7 +544,7 @@ void SaveFile_loadContents(SaveFile *self)
 {
 	AS3_SELF(self);
 	if (as3_str_truthy(self->_fileUrl)) {
-		AS3_STORE_WB(SmartURLLoader *, self->_loader, SmartURLLoader_new());
+		AS3_STORE_FIELD(SmartURLLoader *, self, self->_loader, SmartURLLoader_new());
 		SmartURLLoader_set_responseFormat(self->_loader, URLLoaderDataFormat_BINARY);
 		V_EventDispatcher_addEventListener(self->_loader, Event_COMPLETE, any_fn(self, (void *)SaveFile_onContentsLoaded), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_loader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)SaveFile_onContentsError), false, 0, false);
@@ -556,7 +556,7 @@ void SaveFile_loadContents(SaveFile *self)
 void SaveFile_onContentsError(SaveFile *self, Event *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(SmartURLLoader *, self->_loader, NULL);
+	AS3_STORE_FIELD(SmartURLLoader *, self, self->_loader, NULL);
 	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)APIEvent_new(APIEvent_FILE_LOADED, false, ANY_UNDEF));
 	(API_inited ? (void)0 : API_static_init()), API_callListener(APIEvent_FILE_LOADED, false, ANY_UNDEF);
 }
@@ -576,7 +576,7 @@ void SaveFile_onContentsLoaded(SaveFile *self, Event *param1)
 	} else {
 		AS3_STORE_WB_ANY(self->_contents, As3Bytes_readObject(_loc2_));
 	}
-	AS3_STORE_WB(SmartURLLoader *, self->_loader, NULL);
+	AS3_STORE_FIELD(SmartURLLoader *, self, self->_loader, NULL);
 	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)APIEvent_new(APIEvent_FILE_LOADED, true, any_obj(Dict_of(1, "file", any_obj(self)))));
 	(API_inited ? (void)0 : API_static_init()), API_callListener(APIEvent_FILE_LOADED, true, any_obj(Dict_of(1, "file", any_obj(self))));
 }
@@ -592,8 +592,8 @@ void SaveFile_fileSaved(SaveFile *self, Any param1)
 {
 	AS3_SELF(self);
 	self->_id = AS3_UINT(any_to_num(dyn_get_site(&_dx13, &SaveFile_class, param1, "save_id")));
-	AS3_STORE_WB(const char *, self->_thumbnailUrl, any_coerce_str(dyn_get_site(&_dx14, &SaveFile_class, param1, "thumbnail")));
-	AS3_STORE_WB(const char *, self->_fileUrl, any_coerce_str(dyn_get_site(&_dx15, &SaveFile_class, param1, "file_url")));
+	AS3_STORE_FIELD(const char *, self, self->_thumbnailUrl, any_coerce_str(dyn_get_site(&_dx14, &SaveFile_class, param1, "thumbnail")));
+	AS3_STORE_FIELD(const char *, self, self->_fileUrl, any_coerce_str(dyn_get_site(&_dx15, &SaveFile_class, param1, "file_url")));
 }
 
 bool SaveFile_inited;

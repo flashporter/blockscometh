@@ -11,7 +11,7 @@ LogRequest *LogRequest_new(void)
 {
 	LogRequest *self = as3_alloc_obj(sizeof *self);
 	self->klass = &LogRequest_class;
-	AS3_STORE_WB(const char *, self->Data, "");
+	AS3_STORE_FIELD(const char *, self, self->Data, "");
 	self->Ready = false;
 	LogRequest_ctor(self);
 	return self;
@@ -35,7 +35,7 @@ void LogRequest_Queue(LogRequest *self, const char *param1)
 		return;
 	}
 	++self->Pieces;
-	AS3_STORE_WB(const char *, self->Data, AS3_CAT(self->Data, AS3_CAT(((as3_streq(self->Data, "") ? "" : "~")), param1)));
+	AS3_STORE_FIELD(const char *, self, self->Data, AS3_CAT(self->Data, AS3_CAT(((as3_streq(self->Data, "") ? "" : "~")), param1)));
 	if ((self->Pieces == 8) || (as3_strlen(AS3_NN(const char *, self->Data)) > 300)) {
 		self->Ready = true;
 	}

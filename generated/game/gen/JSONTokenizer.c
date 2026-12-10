@@ -17,7 +17,7 @@ JSONTokenizer *JSONTokenizer_new(const char *param1)
 void JSONTokenizer_ctor(JSONTokenizer *self, const char *param1)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->jsonString, param1);
+	AS3_STORE_FIELD(const char *, self, self->jsonString, param1);
 	self->loc = 0;
 	JSONTokenizer_nextChar((JSONTokenizer *)self);
 }
@@ -259,7 +259,7 @@ JSONToken *JSONTokenizer_readNumber(JSONTokenizer *self)
 const char *JSONTokenizer_nextChar(JSONTokenizer *self)
 {
 	AS3_SELF(self);
-	return (AS3_STORE_WB(const char *, self->ch, as3_str_charAt(AS3_NN(const char *, self->jsonString), self->loc++)));
+	return (AS3_STORE_FIELD(const char *, self, self->ch, as3_str_charAt(AS3_NN(const char *, self->jsonString), self->loc++)));
 	return NULL;
 }
 

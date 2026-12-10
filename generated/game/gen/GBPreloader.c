@@ -47,12 +47,12 @@ GBPreloader *GBPreloader_new(void)
 	self->minDisplayTime = NAN;
 	self->failed1 = false;
 	self->calledNextView = false;
-	AS3_STORE_WB(MovieClip *, self->mc, NULL);
+	AS3_STORE_FIELD(MovieClip *, self, self->mc, NULL);
 	self->failed2 = false;
-	AS3_STORE_WB(const char *, self->myURL2, "http://www.gamesbutler.com");
-	AS3_STORE_WB(MovieClip *, self->m_swf, NULL);
+	AS3_STORE_FIELD(const char *, self, self->myURL2, "http://www.gamesbutler.com");
+	AS3_STORE_FIELD(MovieClip *, self, self->m_swf, NULL);
 	self->alreadyShowedFailed = false;
-	AS3_STORE_WB(const void *, self->mainClass, NULL);
+	AS3_STORE_FIELD(const void *, self, self->mainClass, NULL);
 	GBPreloader_ctor(self);
 	return self;
 }
@@ -61,24 +61,24 @@ void GBPreloader_ctor(GBPreloader *self)
 {
 	RegExp *volatile re = NULL;
 	re = NULL;
-	AS3_STORE_WB(const void *, self->Swf, &GBPreloader_Swf_class);
-	AS3_STORE_WB(const void *, self->bg, &GBPreloader_bg_class);
+	AS3_STORE_FIELD(const void *, self, self->Swf, &GBPreloader_Swf_class);
+	AS3_STORE_FIELD(const void *, self, self->bg, &GBPreloader_bg_class);
 	SUPER(FlxPreloader_ctor((FlxPreloader *)self));
-	AS3_STORE_WB(const char *, self->className, "Blocks");
+	AS3_STORE_FIELD(const char *, self, self->className, "Blocks");
 	(Log_inited ? (void)0 : Log_static_init()), Log_View(992, "531f34829002", AS3_NN(LoaderInfo *, DisplayObject_get_loaderInfo(DisplayObject_get_root((DisplayObject *)self)))->loaderURL);
 	if (HB_KONG) {
-		AS3_STORE_WB(const char *, self->myURL, "kongregate.com");
-		AS3_STORE_WB(const char *, self->myURL2, "kongregate.com");
+		AS3_STORE_FIELD(const char *, self, self->myURL, "kongregate.com");
+		AS3_STORE_FIELD(const char *, self, self->myURL2, "kongregate.com");
 	} else if (HB_IS_GENERIC) {
-		AS3_STORE_WB(const char *, self->myURL, "http://www.halfbot.com");
-		AS3_STORE_WB(const char *, self->myURL2, "http://www.halfbot.com");
+		AS3_STORE_FIELD(const char *, self, self->myURL, "http://www.halfbot.com");
+		AS3_STORE_FIELD(const char *, self, self->myURL2, "http://www.halfbot.com");
 	} else if (HB_NEWGROUNDS || any_to_bool((*((HB_inited ? (void)0 : HB_static_init()), &HB_IS_VIRAL)))) {
 		self->minDisplayTime = 5;
-		AS3_STORE_WB(const char *, self->myURL, "");
-		AS3_STORE_WB(const char *, self->myURL2, "");
+		AS3_STORE_FIELD(const char *, self, self->myURL, "");
+		AS3_STORE_FIELD(const char *, self, self->myURL2, "");
 	} else if (HB_IS_GAME_BUTLER) {
-		AS3_STORE_WB(const char *, self->myURL, "http://www.gamesbutler.com");
-		AS3_STORE_WB(const char *, self->myURL2, "http://www.gamesbutler.com");
+		AS3_STORE_FIELD(const char *, self, self->myURL, "http://www.gamesbutler.com");
+		AS3_STORE_FIELD(const char *, self, self->myURL2, "http://www.gamesbutler.com");
 	}
 	MovieClip_stop((MovieClip *)self);
 	AS3_STORE_WB(const char *, AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->scaleMode, StageScaleMode_NO_SCALE);
@@ -156,7 +156,7 @@ void GBPreloader_onEnterFrame(GBPreloader *self, Event *param1)
 	_loc3_ = AS3_UINT(as3_getTimer());
 	if (((((MovieClip_get_framesLoaded((MovieClip *)self) >= MovieClip_get_totalFrames((MovieClip *)self)) && (_loc3_ > self->_min)) && (self->mc != NULL)) && (MovieClip_get_currentFrame(self->mc) >= 24)) && !(self->mainClass != NULL)) {
 		MovieClip_nextFrame((MovieClip *)self);
-		AS3_STORE_WB(const void *, self->mainClass, (const void *)as3_getDefinitionByName(self->className));
+		AS3_STORE_FIELD(const void *, self, self->mainClass, (const void *)as3_getDefinitionByName(self->className));
 		if ((MovieClip_get_currentFrame(self->mc) >= 24) && (MovieClip_get_currentFrame(self->mc) < 25)) {
 			MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(25), NULL);
 		}
@@ -182,9 +182,9 @@ void GBPreloader_onEnterFrame(GBPreloader *self, Event *param1)
 		_loc7_ = TextFormat_new(NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc7_)->color, any_num(0));
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc7_)->size, any_num(16));
-		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc7_)->align, "center");
+		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc7_), AS3_NN(TextFormat *, _loc7_)->align, "center");
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, _loc7_)->bold, any_bool(true));
-		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc7_)->font, "system");
+		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc7_), AS3_NN(TextFormat *, _loc7_)->font, "system");
 		_loc8_ = TextField_new();
 		V_DisplayObject_set_width(_loc8_, (V_DisplayObject_get_width(_loc6_) - 16));
 		V_DisplayObject_set_height(_loc8_, (V_DisplayObject_get_height(_loc6_) - 16));
@@ -208,8 +208,8 @@ void GBPreloader_onEnterFrame(GBPreloader *self, Event *param1)
 void GBPreloader_onComplete(GBPreloader *self, Event *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Loader *, self->l, AS3_AS((void *)DisplayObjectContainer_getChildAt((DisplayObjectContainer *)self->m_swf, 0), Loader));
-	AS3_STORE_WB(MovieClip *, self->mc, AS3_AS((void *)Loader_get_content(self->l), MovieClip));
+	AS3_STORE_FIELD(Loader *, self, self->l, AS3_AS((void *)DisplayObjectContainer_getChildAt((DisplayObjectContainer *)self->m_swf, 0), Loader));
+	AS3_STORE_FIELD(MovieClip *, self, self->mc, AS3_AS((void *)Loader_get_content(self->l), MovieClip));
 	MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
 }
 
@@ -219,7 +219,7 @@ void GBPreloader_create(GBPreloader *self)
 	const char *_loc2_ = NULL;
 	AS3_SELF(self);
 	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->bg, 0, NULL)));
-	AS3_STORE_WB(MovieClip *, self->m_swf, ((MovieClip *)any_to_obj(as3_newv(self->Swf, 0, NULL))));
+	AS3_STORE_FIELD(MovieClip *, self, self->m_swf, ((MovieClip *)any_to_obj(as3_newv(self->Swf, 0, NULL))));
 	AS3_NN(MovieClip *, self->m_swf)->x = 0;
 	if (HB_CPM_ENABLED) {
 		AS3_NN(MovieClip *, self->m_swf)->y = (-135);
@@ -230,7 +230,7 @@ void GBPreloader_create(GBPreloader *self)
 	if (!FlxG_debug) {
 		self->_min = AS3_UINT((self->minDisplayTime * 1000));
 	}
-	AS3_STORE_WB(Sprite *, self->_buffer, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_buffer, Sprite_new());
 	AS3_NN(Sprite *, self->_buffer)->scaleX = 1;
 	AS3_NN(Sprite *, self->_buffer)->scaleY = 1;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_buffer);
@@ -241,7 +241,7 @@ void GBPreloader_create(GBPreloader *self)
 	V_EventDispatcher_addEventListener(self->m_swf, Event_COMPLETE, any_fn(self, (void *)GBPreloader_onComplete), false, 0, false);
 	_loc2_ = "3174Q0BF8C32B";
 	if (HB_CPM_ENABLED) {
-		AS3_STORE_WB(AdLoader *, self->ad, AdLoader_new(_loc2_));
+		AS3_STORE_FIELD(AdLoader *, self, self->ad, AdLoader_new(_loc2_));
 		AS3_NN(AdLoader *, self->ad)->x = (((Number)320 / 2) - 150);
 		AS3_NN(AdLoader *, self->ad)->y = 200;
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->ad);

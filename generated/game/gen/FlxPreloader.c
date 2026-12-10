@@ -59,9 +59,9 @@ void FlxPreloader_ctor(FlxPreloader *self)
 	re = NULL;
 	fmt = NULL;
 	txt = NULL;
-	AS3_STORE_WB(const void *, self->ImgLogo, &FlxPreloader_ImgLogo_class);
-	AS3_STORE_WB(const void *, self->ImgLogoCorners, &FlxPreloader_ImgLogoCorners_class);
-	AS3_STORE_WB(const void *, self->ImgLogoLight, &FlxPreloader_ImgLogoLight_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgLogo, &FlxPreloader_ImgLogo_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgLogoCorners, &FlxPreloader_ImgLogoCorners_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgLogoLight, &FlxPreloader_ImgLogoLight_class);
 	SUPER(MovieClip_ctor((MovieClip *)self));
 	self->minDisplayTime = 0;
 	MovieClip_stop((MovieClip *)self);
@@ -92,9 +92,9 @@ void FlxPreloader_ctor(FlxPreloader *self)
 		fmt = TextFormat_new(NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, fmt)->color, any_num(0));
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, fmt)->size, any_num(16));
-		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, fmt)->align, "center");
+		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, fmt), AS3_NN(TextFormat *, fmt)->align, "center");
 		AS3_STORE_WB_ANY(AS3_NN(TextFormat *, fmt)->bold, any_bool(true));
-		AS3_STORE_WB(const char *, AS3_NN(TextFormat *, fmt)->font, "system");
+		AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, fmt), AS3_NN(TextFormat *, fmt)->font, "system");
 		txt = TextField_new();
 		V_DisplayObject_set_width(txt, (V_DisplayObject_get_width(tmp) - 16));
 		V_DisplayObject_set_height(txt, (V_DisplayObject_get_height(tmp) - 16));
@@ -199,7 +199,7 @@ void FlxPreloader_create(FlxPreloader *self)
 	if (!FlxG_debug) {
 		self->_min = AS3_UINT((self->minDisplayTime * 1000));
 	}
-	AS3_STORE_WB(Sprite *, self->_buffer, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_buffer, Sprite_new());
 	AS3_NN(Sprite *, self->_buffer)->scaleX = 2;
 	AS3_NN(Sprite *, self->_buffer)->scaleY = 2;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_buffer);
@@ -211,11 +211,11 @@ void FlxPreloader_create(FlxPreloader *self)
 	V_DisplayObject_set_width((DisplayObject *)_loc1_, (V_DisplayObject_set_height((DisplayObject *)_loc1_, (Number)(self->_height)), (Number)(self->_height)));
 	AS3_NN(Bitmap *, _loc1_)->x = ((Number)((self->_width - V_DisplayObject_get_width(_loc1_))) / 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc1_);
-	AS3_STORE_WB(Bitmap *, self->_bmpBar, Bitmap_new(BitmapData_new(1, 7, false, 6253311), "auto", false));
+	AS3_STORE_FIELD(Bitmap *, self, self->_bmpBar, Bitmap_new(BitmapData_new(1, 7, false, 6253311), "auto", false));
 	AS3_NN(Bitmap *, self->_bmpBar)->x = 4;
 	AS3_NN(Bitmap *, self->_bmpBar)->y = (Number)(((int64_t)self->_height - 11));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_bmpBar);
-	AS3_STORE_WB(TextField *, self->_text, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_text, TextField_new());
 	TextField_set_defaultTextFormat(self->_text, TextFormat_new("system", any_num(8), any_num(6253311), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	AS3_NN(TextField *, self->_text)->embedFonts = true;
 	AS3_NN(TextField *, self->_text)->selectable = false;
@@ -224,12 +224,12 @@ void FlxPreloader_create(FlxPreloader *self)
 	AS3_NN(TextField *, self->_text)->y = (AS3_NN(Bitmap *, self->_bmpBar)->y - 11);
 	V_DisplayObject_set_width(self->_text, 80);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_text);
-	AS3_STORE_WB(Bitmap *, self->_logo, ((Bitmap *)any_to_obj(as3_newv(self->ImgLogo, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_logo, ((Bitmap *)any_to_obj(as3_newv(self->ImgLogo, 0, NULL))));
 	AS3_NN(Bitmap *, self->_logo)->scaleX = (AS3_NN(Bitmap *, self->_logo)->scaleY = ((Number)self->_height / 8));
 	AS3_NN(Bitmap *, self->_logo)->x = ((Number)((self->_width - V_DisplayObject_get_width(self->_logo))) / 2);
 	AS3_NN(Bitmap *, self->_logo)->y = ((Number)((self->_height - V_DisplayObject_get_height(self->_logo))) / 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_logo);
-	AS3_STORE_WB(Bitmap *, self->_logoGlow, ((Bitmap *)any_to_obj(as3_newv(self->ImgLogo, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_logoGlow, ((Bitmap *)any_to_obj(as3_newv(self->ImgLogo, 0, NULL))));
 	AS3_NN(Bitmap *, self->_logoGlow)->smoothing = true;
 	AS3_STORE_WB(const char *, AS3_NN(Bitmap *, self->_logoGlow)->blendMode, "screen");
 	AS3_NN(Bitmap *, self->_logoGlow)->scaleX = (AS3_NN(Bitmap *, self->_logoGlow)->scaleY = ((Number)self->_height / 8));
@@ -251,7 +251,7 @@ void FlxPreloader_create(FlxPreloader *self)
 		}
 		_t1 = ((int64_t)_loc2_ + 2), _loc2_ = AS3_UINT(_t1), _t1;
 	}
-	AS3_STORE_WB(const char *, AS3_NN(Bitmap *, _loc1_)->blendMode, "overlay");
+	AS3_STORE_FIELD(const char *, AS3_NN(Bitmap *, _loc1_), AS3_NN(Bitmap *, _loc1_)->blendMode, "overlay");
 	AS3_NN(Bitmap *, _loc1_)->alpha = 0.25;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)_loc1_);
 }

@@ -41,7 +41,7 @@ Blocks *Blocks_new(void)
 	DisplayObjectContainer_fields((DisplayObjectContainer *)self);
 	Sprite_fields((Sprite *)self);
 	self->_elapsed = NAN;
-	AS3_STORE_WB(const char *, self->junk, "FlxGame_junk");
+	AS3_STORE_FIELD(const char *, self, self->junk, "FlxGame_junk");
 	self->_soundTrayTimer = NAN;
 	Blocks_ctor(self);
 	return self;
@@ -51,7 +51,7 @@ void Blocks_ctor(Blocks *self)
 {
 	HB_GameData_GAME_RES = HB_GameResources_new();
 	SUPER(FlxGame_ctor((FlxGame *)self, AS3_UINT(HB_SCREEN_WIDTH), AS3_UINT(HB_SCREEN_HEIGHT), &titleScreen_class, 1));
-	AS3_STORE_WB(FlxGroup *, self->pause, (FlxGroup *)blockPause_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->pause, (FlxGroup *)blockPause_new());
 }
 
 bool Blocks_inited;

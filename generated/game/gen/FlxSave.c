@@ -17,8 +17,8 @@ FlxSave *FlxSave_new(void)
 void FlxSave_ctor(FlxSave *self)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(const char *, self->name, NULL);
-	AS3_STORE_WB(SharedObject *, self->_so, NULL);
+	AS3_STORE_FIELD(const char *, self, self->name, NULL);
+	AS3_STORE_FIELD(SharedObject *, self, self->_so, NULL);
 	AS3_STORE_WB_ANY(self->data, any_obj(NULL));
 }
 
@@ -72,24 +72,24 @@ bool FlxSave_bind(FlxSave *self, const char *volatile param1)
 	const char *volatile Name = NULL;
 	AS3_SELF(self);
 	Name = param1;
-	AS3_STORE_WB(const char *, self->name, NULL);
-	AS3_STORE_WB(SharedObject *, self->_so, NULL);
+	AS3_STORE_FIELD(const char *, self, self->name, NULL);
+	AS3_STORE_FIELD(SharedObject *, self, self->_so, NULL);
 	AS3_STORE_WB_ANY(self->data, any_obj(NULL));
-	AS3_STORE_WB(const char *, self->name, Name);
+	AS3_STORE_FIELD(const char *, self, self->name, Name);
 	{
 		As3Try _try1;
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			AS3_STORE_WB(SharedObject *, self->_so, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(self->name, NULL, false)));
+			AS3_STORE_FIELD(SharedObject *, self, self->_so, ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(self->name, NULL, false)));
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
 			Error *e = ((Error *)any_to_obj(_try1.error));
 			(void)e;
 			FlxG_log(any_str("WARNING: There was a problem binding to\nthe shared object data from FlxSave."));
-			AS3_STORE_WB(const char *, self->name, NULL);
-			AS3_STORE_WB(SharedObject *, self->_so, NULL);
+			AS3_STORE_FIELD(const char *, self, self->name, NULL);
+			AS3_STORE_FIELD(SharedObject *, self, self->_so, NULL);
 			AS3_STORE_WB_ANY(self->data, any_obj(NULL));
 			return false;
 		}

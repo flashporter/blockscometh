@@ -63,10 +63,10 @@ FlxInputText *FlxInputText_new(Number param1, Number param2, uint32_t param3, ui
 void FlxInputText_ctor(FlxInputText *self, Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10)
 {
 	TextFormat *_loc11_ = NULL;
-	AS3_STORE_WB(RegExp *, self->customFilterPattern, RegExp_new(any_str("[]*"), "g"));
+	AS3_STORE_FIELD(RegExp *, self, self->customFilterPattern, RegExp_new(any_str("[]*"), "g"));
 	SUPER(FlxText_ctor((FlxText *)self, param1, param2, param3, param5, true));
 	_loc11_ = TextFormat_new("system", any_num(param8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL));
-	AS3_STORE_WB(const char *, AS3_NN(TextFormat *, _loc11_)->align, "center");
+	AS3_STORE_FIELD(const char *, AS3_NN(TextFormat *, _loc11_), AS3_NN(TextFormat *, _loc11_)->align, "center");
 	TextField_set_defaultTextFormat(self->_tf, _loc11_);
 	AS3_NN(TextField *, self->_tf)->selectable = true;
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_tf)->type, TextFieldType_INPUT);

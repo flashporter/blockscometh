@@ -94,7 +94,7 @@ void FlashAd_ctor(FlashAd *self, bool param1)
 		return;
 	}
 	Security_allowDomain(LIST(any_str("server.cpmstar.com")));
-	AS3_STORE_WB(Sprite *, self->_adRect, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_adRect, Sprite_new());
 	Graphics_beginFill((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 1);
 	Graphics_moveTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 0);
 	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 300, 0);
@@ -102,7 +102,7 @@ void FlashAd_ctor(FlashAd *self, bool param1)
 	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 250);
 	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 0);
 	Graphics_endFill((Graphics *)(Sprite_get_graphics(self->_adRect)));
-	AS3_STORE_WB(Shape *, self->FlashAd___mask, Shape_new());
+	AS3_STORE_FIELD(Shape *, self, self->FlashAd___mask, Shape_new());
 	Graphics_beginFill((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 1);
 	Graphics_moveTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 0);
 	Graphics_lineTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 300, 0);
@@ -224,7 +224,7 @@ void FlashAd_removeAd(FlashAd *self)
 			DisplayObjectContainer_removeChild((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self->_ad)), (DisplayObject *)self->_ad);
 		}
 	}
-	AS3_STORE_WB(Loader *, self->_ad, NULL);
+	AS3_STORE_FIELD(Loader *, self, self->_ad, NULL);
 }
 
 void FlashAd_onAdsApproved(FlashAd *self, APIEvent *param1)
@@ -243,7 +243,7 @@ void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
 	const char *volatile adFeedURL = NULL;
 	AS3_SELF(self);
 	adFeedURL = param1;
-	AS3_STORE_WB(URLLoader *, self->_adURLLoader, URLLoader_new(NULL));
+	AS3_STORE_FIELD(URLLoader *, self, self->_adURLLoader, URLLoader_new(NULL));
 	V_EventDispatcher_addEventListener(self->_adURLLoader, Event_COMPLETE, any_fn(self, (void *)FlashAd_onAdFeedLoaded), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_adURLLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_adURLLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
@@ -293,7 +293,7 @@ void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 	if (self->_ad != NULL) {
 		FlashAd_removeAd((FlashAd *)self);
 	}
-	AS3_STORE_WB(Loader *, self->_ad, Loader_new());
+	AS3_STORE_FIELD(Loader *, self, self->_ad, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_ad), Event_COMPLETE, any_fn(self, (void *)FlashAd_onAdLoaded), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_ad), IOErrorEvent_IO_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
 	{

@@ -27,7 +27,7 @@ ScoreBoard *ScoreBoard_new(uint32_t param1, const char *param2, const char *para
 	ScoreBoard *self = as3_alloc_obj(sizeof *self);
 	self->klass = &ScoreBoard_class;
 	EventDispatcher_fields((EventDispatcher *)self);
-	AS3_STORE_WB(const char *, self->_period, "Today");
+	AS3_STORE_FIELD(const char *, self, self->_period, "Today");
 	self->_num_results = 10;
 	self->_page = 1;
 	ScoreBoard_ctor(self, param1, param2, param3);
@@ -37,10 +37,10 @@ ScoreBoard *ScoreBoard_new(uint32_t param1, const char *param2, const char *para
 void ScoreBoard_ctor(ScoreBoard *self, uint32_t param1, const char *param2, const char *param3)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(const char *, self->_name, param2);
+	AS3_STORE_FIELD(const char *, self, self->_name, param2);
 	self->_id = param1;
-	AS3_STORE_WB(As3List *, self->_scores, List_new());
-	AS3_STORE_WB(const char *, self->_tag, param3);
+	AS3_STORE_FIELD(As3List *, self, self->_scores, List_new());
+	AS3_STORE_FIELD(const char *, self, self->_tag, param3);
 }
 
 bool ScoreBoard_exists(ScoreBoard *self)
@@ -110,7 +110,7 @@ void ScoreBoard_postScore(ScoreBoard *self, uint32_t param1, const char *param2)
 {
 	AS3_SELF(self);
 	if (as3_str_truthy(param2)) {
-		AS3_STORE_WB(const char *, self->_tag, param2);
+		AS3_STORE_FIELD(const char *, self, self->_tag, param2);
 	}
 	(API_inited ? (void)0 : API_static_init()), API_postScore(self->_name, param1, "");
 }
@@ -118,9 +118,9 @@ void ScoreBoard_postScore(ScoreBoard *self, uint32_t param1, const char *param2)
 void ScoreBoard_loadScores(ScoreBoard *self, const char *param1, uint32_t param2, uint32_t param3)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_period, param1);
+	AS3_STORE_FIELD(const char *, self, self->_period, param1);
 	if (!(as3_str_truthy(self->_period)) || as3_streq(self->_period, "")) {
-		AS3_STORE_WB(const char *, self->_period, ScoreBoardPeriod_TODAY);
+		AS3_STORE_FIELD(const char *, self, self->_period, ScoreBoardPeriod_TODAY);
 	}
 	self->_page = param2;
 	self->_num_results = param3;
@@ -138,9 +138,9 @@ void ScoreBoard_loadScoresInRange(ScoreBoard *self, const char *param1, uint32_t
 	if (param3 < param2) {
 		param3 = param2;
 	}
-	AS3_STORE_WB(const char *, self->_period, param1);
+	AS3_STORE_FIELD(const char *, self, self->_period, param1);
 	if (!(as3_str_truthy(self->_period)) || as3_streq(self->_period, "")) {
-		AS3_STORE_WB(const char *, self->_period, ScoreBoardPeriod_TODAY);
+		AS3_STORE_FIELD(const char *, self, self->_period, ScoreBoardPeriod_TODAY);
 	}
 	self->_desiredNumResults = (uint32_t)(((int64_t)((int64_t)param3 - param2) + 1));
 	self->_num_results = self->_desiredNumResults;
@@ -160,11 +160,11 @@ void ScoreBoard_setScores(ScoreBoard *self, As3List *param1, const char *param2,
 	uint32_t _loc6_ = 0;
 	AS3_SELF(self);
 	_loc7_ = 0;
-	AS3_STORE_WB(const char *, self->_period, param2);
+	AS3_STORE_FIELD(const char *, self, self->_period, param2);
 	self->_page = AS3_UINT(param3);
 	self->_num_results = AS3_UINT(param4);
 	self->_numScores = param5;
-	AS3_STORE_WB(As3List *, self->_scores, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_scores, List_new());
 	_loc6_ = 0;
 	while (_loc6_ < AS3_NN(As3List *, param1)->length) {
 		_loc7_ = AS3_UINT(((((Number)self->_num_results * (((int64_t)self->_page - 1))) + 1) + _loc6_));

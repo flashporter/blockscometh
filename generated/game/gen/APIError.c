@@ -39,9 +39,9 @@ void APIError_ctor(APIError *self, Any param1, const char *param2)
 		param1 = any_num(0);
 	}
 	self->code = any_to_num(param1);
-	AS3_STORE_WB(const char *, self->message, param2);
-	AS3_STORE_WB(const char *, self->name, any_coerce_str(dyn_index_in(&APIError_class, APIError_error_names, param1)));
-	AS3_STORE_WB(const char *, self->alias, any_coerce_str(dyn_index_in(&APIError_class, any_obj(APIError_aliases), param1)));
+	AS3_STORE_FIELD(const char *, self, self->message, param2);
+	AS3_STORE_FIELD(const char *, self, self->name, any_coerce_str(dyn_index_in(&APIError_class, APIError_error_names, param1)));
+	AS3_STORE_FIELD(const char *, self, self->alias, any_coerce_str(dyn_index_in(&APIError_class, any_obj(APIError_aliases), param1)));
 }
 
 As3Dict *APIError_init_codes(void)

@@ -53,7 +53,7 @@ FlxState *FlxState_new(void)
 void FlxState_ctor(FlxState *self)
 {
 	SUPER(Sprite_ctor((Sprite *)self));
-	AS3_STORE_WB(FlxGroup *, self->defaultGroup, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->defaultGroup, FlxGroup_new());
 	if (FlxState_screen == NULL) {
 		FlxState_screen = FlxSprite_new(0, 0, NULL);
 		FlxSprite_createGraphic((FlxSprite *)FlxState_screen, FlxG_width, FlxG_height, 0, true, NULL);

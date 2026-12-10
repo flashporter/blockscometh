@@ -58,7 +58,7 @@ Window *Window_new(DisplayObjectContainer *param1, Number param2, Number param3,
 
 void Window_ctor(Window *self, DisplayObjectContainer *param1, Number param2, Number param3, const char *param4)
 {
-	AS3_STORE_WB(const char *, self->_title, param4);
+	AS3_STORE_FIELD(const char *, self, self->_title, param4);
 	SUPER(Component_ctor((Component *)self, param1, param2, param3));
 }
 
@@ -161,28 +161,28 @@ void Window_set_hasCloseButton(Window *self, bool param1)
 void Window_set_title(Window *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_title, param1);
+	AS3_STORE_FIELD(const char *, self, self->_title, param1);
 	Label_set_text(self->_titleLabel, self->_title);
 }
 
 void Window_set_titleBar(Window *self, Panel *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Panel *, self->_titleBar, param1);
+	AS3_STORE_FIELD(Panel *, self, self->_titleBar, param1);
 }
 
 void Window_addChildren(Window *self)
 {
 	int32_t _loc1_ = 0;
 	AS3_SELF(self);
-	AS3_STORE_WB(Panel *, self->_titleBar, Panel_new((DisplayObjectContainer *)self, 0, 0));
+	AS3_STORE_FIELD(Panel *, self, self->_titleBar, Panel_new((DisplayObjectContainer *)self, 0, 0));
 	AS3_STORE_WB(As3List *, AS3_NN(Panel *, self->_titleBar)->filters, List_new());
 	AS3_NN(Panel *, self->_titleBar)->buttonMode = true;
 	AS3_NN(Panel *, self->_titleBar)->useHandCursor = true;
 	V_EventDispatcher_addEventListener(self->_titleBar, MouseEvent_MOUSE_DOWN, any_fn(self, (void *)Window_onMouseDown), false, 0, false);
 	V_DisplayObject_set_height((Component *)self->_titleBar, 20);
-	AS3_STORE_WB(Label *, self->_titleLabel, Label_new((DisplayObjectContainer *)AS3_NN(Panel *, self->_titleBar)->content, 5, 1, self->_title));
-	AS3_STORE_WB(Shape *, self->_grips, Shape_new());
+	AS3_STORE_FIELD(Label *, self, self->_titleLabel, Label_new((DisplayObjectContainer *)AS3_NN(Panel *, self->_titleBar)->content, 5, 1, self->_title));
+	AS3_STORE_FIELD(Shape *, self, self->_grips, Shape_new());
 	_loc1_ = 0;
 	while (_loc1_ < 4) {
 		Graphics_lineStyle((Graphics *)(Shape_get_graphics(self->_grips)), 1, 16777215, 0.55, false, "normal", NULL, NULL, 3);
@@ -195,9 +195,9 @@ void Window_addChildren(Window *self)
 	}
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)(AS3_NN(Panel *, self->_titleBar)->content), (DisplayObject *)self->_grips);
 	AS3_NN(Shape *, self->_grips)->visible = false;
-	AS3_STORE_WB(Panel *, self->_panel, Panel_new((DisplayObjectContainer *)self, 0, 20));
+	AS3_STORE_FIELD(Panel *, self, self->_panel, Panel_new((DisplayObjectContainer *)self, 0, 20));
 	AS3_NN(Panel *, self->_panel)->visible = !self->_minimized;
-	AS3_STORE_WB(Sprite *, self->_minimizeButton, Sprite_new());
+	AS3_STORE_FIELD(Sprite *, self, self->_minimizeButton, Sprite_new());
 	Graphics_beginFill((Graphics *)(Sprite_get_graphics(self->_minimizeButton)), 0, 0);
 	Graphics_drawRect((Graphics *)(Sprite_get_graphics(self->_minimizeButton)), (-10), (-10), 20, 20);
 	Graphics_endFill((Graphics *)(Sprite_get_graphics(self->_minimizeButton)));
@@ -212,9 +212,9 @@ void Window_addChildren(Window *self)
 	AS3_NN(Sprite *, self->_minimizeButton)->useHandCursor = true;
 	AS3_NN(Sprite *, self->_minimizeButton)->buttonMode = true;
 	V_EventDispatcher_addEventListener(self->_minimizeButton, MouseEvent_CLICK, any_fn(self, (void *)Window_onMinimize), false, 0, false);
-	AS3_STORE_WB(PushButton *, self->_closeButton, PushButton_new(NULL, 86, 6, "", any_fn(self, (void *)Window_onClose)));
+	AS3_STORE_FIELD(PushButton *, self, self->_closeButton, PushButton_new(NULL, 86, 6, "", any_fn(self, (void *)Window_onClose)));
 	Component_setSize((Component *)self->_closeButton, 8, 8);
-	AS3_STORE_WB(As3List *, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 4, false))));
+	AS3_STORE_FIELD(As3List *, self, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 4, false))));
 }
 
 void Window_onMouseUp(Window *self, MouseEvent *param1)
@@ -236,9 +236,9 @@ void Window_set_shadow(Window *self, bool param1)
 	AS3_SELF(self);
 	self->_shadow = param1;
 	if (self->_shadow) {
-		AS3_STORE_WB(As3List *, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 4, false))));
+		AS3_STORE_FIELD(As3List *, self, self->filters, LIST(any_obj(Component_getShadow((Component *)self, 4, false))));
 	} else {
-		AS3_STORE_WB(As3List *, self->filters, List_new());
+		AS3_STORE_FIELD(As3List *, self, self->filters, List_new());
 	}
 }
 

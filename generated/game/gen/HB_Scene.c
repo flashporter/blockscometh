@@ -54,7 +54,7 @@ void HB_Scene_ctor(HB_Scene *self, Number param1, Number param2, Number param3, 
 	As3List *_loc7_ = NULL;
 	int32_t _loc5_ = 0;
 	int32_t _loc6_ = 0;
-	AS3_STORE_WB(As3List *, self->grid, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->grid, List_new());
 	_loc7_ = NULL;
 	SUPER(FlxObject_ctor((FlxObject *)self, param1, param2, param3, param4));
 	_loc5_ = 0;

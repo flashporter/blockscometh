@@ -53,8 +53,8 @@ bullet *bullet_new(void)
 
 void bullet_ctor(bullet *self)
 {
-	AS3_STORE_WB(const void *, self->SoundEffect1, &bullet_SoundEffect1_class);
-	AS3_STORE_WB(const void *, self->ImgBullet, &bullet_ImgBullet_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundEffect1, &bullet_SoundEffect1_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBullet, &bullet_ImgBullet_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, 0, 0, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, self->ImgBullet, true, false, 0, 0, false);
 	self->width = 6;

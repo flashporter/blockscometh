@@ -15,7 +15,7 @@ FlxMouse *FlxMouse_new(void)
 
 void FlxMouse_ctor(FlxMouse *self)
 {
-	AS3_STORE_WB(const void *, self->ImgDefaultCursor, &FlxMouse_ImgDefaultCursor_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgDefaultCursor, &FlxMouse_ImgDefaultCursor_class);
 	/* super() */ (void)0;
 	self->x = 0;
 	self->y = 0;
@@ -23,7 +23,7 @@ void FlxMouse_ctor(FlxMouse *self)
 	self->screenY = 0;
 	self->_current = 0;
 	self->_last = 0;
-	AS3_STORE_WB(FlxSprite *, self->cursor, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->cursor, NULL);
 	self->_out = false;
 }
 
@@ -109,7 +109,7 @@ void FlxMouse_load(FlxMouse *self, const void *param1, int32_t param2, int32_t p
 	if (param1 == NULL) {
 		param1 = self->ImgDefaultCursor;
 	}
-	AS3_STORE_WB(FlxSprite *, self->cursor, FlxSprite_new(self->screenX, self->screenY, param1));
+	AS3_STORE_FIELD(FlxSprite *, self, self->cursor, FlxSprite_new(self->screenX, self->screenY, param1));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->cursor)->offset)->x = param2;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->cursor)->offset)->y = param3;
 }
@@ -153,7 +153,7 @@ void FlxMouse_unload(FlxMouse *self)
 		if (AS3_NN(FlxSprite *, self->cursor)->visible) {
 			FlxMouse_load((FlxMouse *)self, NULL, 0, 0);
 		} else {
-			AS3_STORE_WB(FlxSprite *, self->cursor, NULL);
+			AS3_STORE_FIELD(FlxSprite *, self, self->cursor, NULL);
 		}
 	}
 }

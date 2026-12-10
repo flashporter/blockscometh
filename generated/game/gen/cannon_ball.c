@@ -55,29 +55,29 @@ cannon_ball *cannon_ball_new(int32_t param1, int32_t param2, FlxSprite *param3, 
 	self->lastTick = 0;
 	AS3_STORE_WB_ANY(self->startingHeight, any_num(0));
 	self->ticksTotal = 0;
-	AS3_STORE_WB(As3List *, self->smoke, NULL);
+	AS3_STORE_FIELD(As3List *, self, self->smoke, NULL);
 	self->gravity = 0;
 	self->curVSpd = 0;
 	self->depthOffset = 0;
-	AS3_STORE_WB(FlxSprite *, self->cannonShadow, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->cannonShadow, NULL);
 	cannon_ball_ctor(self, param1, param2, param3, param4);
 	return self;
 }
 
 void cannon_ball_ctor(cannon_ball *self, int32_t param1, int32_t param2, FlxSprite *param3, As3List *param4)
 {
-	AS3_STORE_WB(Point *, self->startPoint, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->currentHPos, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->endPoint, Point_alloc(0, 0));
-	AS3_STORE_WB(Point *, self->direction, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->startPoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->currentHPos, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->endPoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->direction, Point_alloc(0, 0));
 	SUPER(game_object_ctor((game_object *)self, param1, param2, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->image_cannon_ball, true, false, 0, 0, false);
 	FlxSprite_addAnimation((FlxSprite *)self, "idle", LIST(any_num(0)), 0, false);
 	FlxSprite_play((FlxSprite *)self, "idle", false);
-	AS3_STORE_WB(FlxSprite *, self->cannonShadow, param3);
+	AS3_STORE_FIELD(FlxSprite *, self, self->cannonShadow, param3);
 	AS3_NN(FlxSprite *, self->cannonShadow)->x = param1;
 	AS3_NN(FlxSprite *, self->cannonShadow)->y = param2;
-	AS3_STORE_WB(As3List *, self->smoke, param4);
+	AS3_STORE_FIELD(As3List *, self, self->smoke, param4);
 	(void)self->smoke;
 }
 
@@ -126,12 +126,12 @@ Any cannon_ball_fireCannon(cannon_ball *self, Point *param1, Point *param2, int3
 	Number _loc4_ = NAN;
 	AS3_SELF(self);
 	self->isDone = false;
-	AS3_STORE_WB(Point *, self->startPoint, param1);
-	AS3_STORE_WB(Point *, self->endPoint, param2);
+	AS3_STORE_FIELD(Point *, self, self->startPoint, param1);
+	AS3_STORE_FIELD(Point *, self, self->endPoint, param2);
 	self->startPoint->y += param3;
 	AS3_STORE_WB_ANY(self->curHeight, any_num(param3));
 	AS3_STORE_WB_ANY(self->startingHeight, any_num(param3));
-	AS3_STORE_WB(Point *, self->currentHPos, param1);
+	AS3_STORE_FIELD(Point *, self, self->currentHPos, param1);
 	self->ticksTotal = 0;
 	self->lastTick = as3_getTimer();
 	self->x = param1->x;
@@ -140,7 +140,7 @@ Any cannon_ball_fireCannon(cannon_ball *self, Point *param1, Point *param2, int3
 	AS3_NN(FlxSprite *, self->cannonShadow)->y = self->currentHPos->y;
 	AS3_NN(FlxSprite *, self->cannonShadow)->visible = true;
 	self->startPoint->y += param3;
-	AS3_STORE_WB(Point *, self->direction, Point_subtract((Point *)self->endPoint, (const Point *)self->startPoint));
+	AS3_STORE_FIELD(Point *, self, self->direction, Point_subtract((Point *)self->endPoint, (const Point *)self->startPoint));
 	_loc4_ = ((Number)(Point_get_length(self->direction)) / self->cannonBallSpeed);
 	self->gravity = ((Number)((Number)2 * param3) / ((_loc4_ * _loc4_)));
 	Point_normalize((Point *)self->direction, 1);

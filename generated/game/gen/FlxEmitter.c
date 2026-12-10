@@ -57,12 +57,12 @@ void FlxEmitter_ctor(FlxEmitter *self, Number param1, Number param2)
 	self->y = param2;
 	self->width = 0;
 	self->height = 0;
-	AS3_STORE_WB(FlxPoint *, self->minParticleSpeed, FlxPoint_new((-100), (-100)));
-	AS3_STORE_WB(FlxPoint *, self->maxParticleSpeed, FlxPoint_new(100, 100));
+	AS3_STORE_FIELD(FlxPoint *, self, self->minParticleSpeed, FlxPoint_new((-100), (-100)));
+	AS3_STORE_FIELD(FlxPoint *, self, self->maxParticleSpeed, FlxPoint_new(100, 100));
 	self->minRotation = (-360);
 	self->maxRotation = 360;
 	self->gravity = 400;
-	AS3_STORE_WB(FlxPoint *, self->particleDrag, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(FlxPoint *, self, self->particleDrag, FlxPoint_new(0, 0));
 	self->delay = 0;
 	self->quantity = 0;
 	self->_counter = 0;
@@ -239,7 +239,7 @@ FlxEmitter *FlxEmitter_createSprites(FlxEmitter *self, const void *param1, uint3
 	_loc7_ = NULL;
 	_loc9_ = NAN;
 	_loc10_ = NAN;
-	AS3_STORE_WB(As3List *, self->members, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->members, List_new());
 	_loc8_ = 1;
 	if (param4) {
 		_loc7_ = FlxSprite_new(0, 0, param1);
@@ -273,7 +273,7 @@ FlxEmitter *FlxEmitter_createSprites(FlxEmitter *self, const void *param1, uint3
 			V_FlxObject_set_solid(_loc7_, false);
 		}
 		AS3_NN(FlxSprite *, _loc7_)->exists = false;
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, _loc7_)->scrollFactor, self->scrollFactor);
+		AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _loc7_), AS3_NN(FlxSprite *, _loc7_)->scrollFactor, self->scrollFactor);
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)_loc7_, false);
 		_loc11_++;
 	}

@@ -52,7 +52,7 @@ void FlxTileblock_ctor(FlxTileblock *self, int32_t param1, int32_t param2, uint3
 	self->width = (Number)(param3);
 	self->height = (Number)(param4);
 	V_FlxObject_set_fixed((FlxObject *)self, true);
-	AS3_STORE_WB(Rectangle *, self->_bbRect, Rectangle_alloc(self->width, self->height, 0, 0));
+	AS3_STORE_FIELD(Rectangle *, self, self->_bbRect, Rectangle_alloc(self->width, self->height, 0, 0));
 	FlxObject_refreshHulls((FlxObject *)self);
 }
 
@@ -69,8 +69,8 @@ void FlxTileblock_loadGraphic(FlxTileblock *self, const void *param1, uint32_t p
 	if (param1 == NULL) {
 		return;
 	}
-	AS3_STORE_WB(BitmapData *, self->_pixels, FlxG_addBitmap(param1, false, false, NULL));
-	AS3_STORE_WB(As3List *, self->_rects, List_new());
+	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_addBitmap(param1, false, false, NULL));
+	AS3_STORE_FIELD(As3List *, self, self->_rects, List_new());
 	self->_tileSize = AS3_UINT(self->_pixels->height);
 	_loc3_ = AS3_UINT(ceil(((Number)self->width / self->_tileSize)));
 	_loc4_ = AS3_UINT(ceil(((Number)self->height / self->_tileSize)));
@@ -110,7 +110,7 @@ void FlxTileblock_renderBlock(FlxTileblock *self)
 	self->_flashPoint->y = AS3_NN(FlxPoint *, self->_point)->y;
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		AS3_STORE_WB(Rectangle *, self->_flashRect, ((Rectangle *)((void *)List_getObj(self->_rects, (int32_t)(_loc3_)))));
+		AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, ((Rectangle *)((void *)List_getObj(self->_rects, (int32_t)(_loc3_)))));
 		if (self->_flashRect != NULL) {
 			BitmapData_copyPixels((BitmapData *)FlxG_buffer, (const BitmapData *)self->_pixels, (*self->_flashRect), (*self->_flashPoint), true);
 		}

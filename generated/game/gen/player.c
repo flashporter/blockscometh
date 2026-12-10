@@ -61,11 +61,11 @@ player *player_new(Number param1, Number param2, As3List *param3)
 void player_ctor(player *self, Number param1, Number param2, As3List *param3)
 {
 	Number _loc4_ = NAN;
-	AS3_STORE_WB(const void *, self->ImgPlayer, &player_ImgPlayer_class);
-	AS3_STORE_WB(const void *, self->SoundEffect, &player_SoundEffect_class);
-	AS3_STORE_WB(const void *, self->SoundShoot, &player_SoundShoot_class);
-	AS3_STORE_WB(const void *, self->ImgGibs, &player_ImgGibs_class);
-	AS3_STORE_WB(const void *, self->SoundJump, &player_SoundJump_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgPlayer, &player_ImgPlayer_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundEffect, &player_SoundEffect_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundShoot, &player_SoundShoot_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgGibs, &player_ImgGibs_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundJump, &player_SoundJump_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, self->ImgPlayer, true, true, 0, 0, false);
 	self->playerHasMoved = false;
@@ -83,10 +83,10 @@ void player_ctor(player *self, Number param1, Number param2, As3List *param3)
 	FlxSprite_addAnimation((FlxSprite *)self, "shoot", LIST(any_num(7), any_num(8), any_num(9), any_num(10), any_num(11)), 30, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "scrape", LIST(any_num(13), any_num(14)), 15, true);
 	FlxSprite_addAnimation((FlxSprite *)self, "grab", LIST(any_num(12)), 30, true);
-	AS3_STORE_WB(As3List *, self->_bullets, param3);
+	AS3_STORE_FIELD(As3List *, self, self->_bullets, param3);
 	self->_curBullet = 0;
 	self->_bulletVel = 360;
-	AS3_STORE_WB(FlxEmitter *, self->gibs, FlxEmitter_new(0, 0));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->gibs, FlxEmitter_new(0, 0));
 	AS3_NN(FlxEmitter *, self->gibs)->delay = (-2);
 	AS3_NN(FlxEmitter *, self->gibs)->gravity = 500;
 	FlxEmitter_setYSpeed((FlxEmitter *)self->gibs, (-300), 100);

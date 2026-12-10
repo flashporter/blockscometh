@@ -67,7 +67,7 @@ BlocksGameScreen *BlocksGameScreen_new(void)
 	AS3_STORE_WB_ANY(self->HighScoreModule, any_obj(NULL));
 	self->ng1 = false;
 	self->ng2 = false;
-	AS3_STORE_WB(MovieClip *, self->mc, NULL);
+	AS3_STORE_FIELD(MovieClip *, self, self->mc, NULL);
 	self->gameIsOver = false;
 	self->waitingForVariable = false;
 	self->maxHeightNum = 0;
@@ -78,31 +78,31 @@ BlocksGameScreen *BlocksGameScreen_new(void)
 
 void BlocksGameScreen_ctor(BlocksGameScreen *self)
 {
-	AS3_STORE_WB(const void *, self->ImgDebris, &BlocksGameScreen_ImgDebris_class);
-	AS3_STORE_WB(const void *, self->background_image, &BlocksGameScreen_background_image_class);
-	AS3_STORE_WB(URLLoader *, self->loader, URLLoader_new(NULL));
-	AS3_STORE_WB(const void *, self->background_beam, &BlocksGameScreen_background_beam_class);
-	AS3_STORE_WB(const void *, self->ImgBG, &BlocksGameScreen_ImgBG_class);
-	AS3_STORE_WB(const void *, self->background_city_image, &BlocksGameScreen_background_city_image_class);
-	AS3_STORE_WB(const void *, self->background_overlay, &BlocksGameScreen_background_overlay_class);
-	AS3_STORE_WB(As3List *, self->bestScoresArray, List_new());
-	AS3_STORE_WB(const void *, self->ImgTwitter, &BlocksGameScreen_ImgTwitter_class);
-	AS3_STORE_WB(const void *, self->SoundEffectQuake, &BlocksGameScreen_SoundEffectQuake_class);
-	AS3_STORE_WB(const void *, self->theMusic, &BlocksGameScreen_theMusic_class);
-	AS3_STORE_WB(const void *, self->background_banner1, &BlocksGameScreen_background_banner1_class);
-	AS3_STORE_WB(URLLoader *, self->loader2, URLLoader_new(NULL));
-	AS3_STORE_WB(const void *, self->ImgHelp, &BlocksGameScreen_ImgHelp_class);
-	AS3_STORE_WB(const void *, self->background_banner2, &BlocksGameScreen_background_banner2_class);
-	AS3_STORE_WB(const void *, self->ImgTwitterBig, &BlocksGameScreen_ImgTwitterBig_class);
-	AS3_STORE_WB(const void *, self->ImgSubmit, &BlocksGameScreen_ImgSubmit_class);
-	AS3_STORE_WB(const void *, self->ImgTiles, &BlocksGameScreen_ImgTiles_class);
-	AS3_STORE_WB(const void *, self->ImgMap, &BlocksGameScreen_ImgMap_class);
-	AS3_STORE_WB(const void *, self->ImgBestLine, &BlocksGameScreen_ImgBestLine_class);
-	AS3_STORE_WB(Loader *, self->HighScoreModuleLoader, Loader_new());
-	AS3_STORE_WB(const void *, self->trans, &BlocksGameScreen_trans_class);
-	AS3_STORE_WB(const void *, self->SoundEffect1, &BlocksGameScreen_SoundEffect1_class);
-	AS3_STORE_WB(const void *, self->SoundEffect2, &BlocksGameScreen_SoundEffect2_class);
-	AS3_STORE_WB(const void *, self->ImgGibs, &BlocksGameScreen_ImgGibs_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgDebris, &BlocksGameScreen_ImgDebris_class);
+	AS3_STORE_FIELD(const void *, self, self->background_image, &BlocksGameScreen_background_image_class);
+	AS3_STORE_FIELD(URLLoader *, self, self->loader, URLLoader_new(NULL));
+	AS3_STORE_FIELD(const void *, self, self->background_beam, &BlocksGameScreen_background_beam_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBG, &BlocksGameScreen_ImgBG_class);
+	AS3_STORE_FIELD(const void *, self, self->background_city_image, &BlocksGameScreen_background_city_image_class);
+	AS3_STORE_FIELD(const void *, self, self->background_overlay, &BlocksGameScreen_background_overlay_class);
+	AS3_STORE_FIELD(As3List *, self, self->bestScoresArray, List_new());
+	AS3_STORE_FIELD(const void *, self, self->ImgTwitter, &BlocksGameScreen_ImgTwitter_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundEffectQuake, &BlocksGameScreen_SoundEffectQuake_class);
+	AS3_STORE_FIELD(const void *, self, self->theMusic, &BlocksGameScreen_theMusic_class);
+	AS3_STORE_FIELD(const void *, self, self->background_banner1, &BlocksGameScreen_background_banner1_class);
+	AS3_STORE_FIELD(URLLoader *, self, self->loader2, URLLoader_new(NULL));
+	AS3_STORE_FIELD(const void *, self, self->ImgHelp, &BlocksGameScreen_ImgHelp_class);
+	AS3_STORE_FIELD(const void *, self, self->background_banner2, &BlocksGameScreen_background_banner2_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgTwitterBig, &BlocksGameScreen_ImgTwitterBig_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgSubmit, &BlocksGameScreen_ImgSubmit_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgTiles, &BlocksGameScreen_ImgTiles_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgMap, &BlocksGameScreen_ImgMap_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgBestLine, &BlocksGameScreen_ImgBestLine_class);
+	AS3_STORE_FIELD(Loader *, self, self->HighScoreModuleLoader, Loader_new());
+	AS3_STORE_FIELD(const void *, self, self->trans, &BlocksGameScreen_trans_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundEffect1, &BlocksGameScreen_SoundEffect1_class);
+	AS3_STORE_FIELD(const void *, self, self->SoundEffect2, &BlocksGameScreen_SoundEffect2_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgGibs, &BlocksGameScreen_ImgGibs_class);
 	SUPER(FlxState_ctor((FlxState *)self));
 }
 
@@ -157,7 +157,7 @@ void BlocksGameScreen_create(BlocksGameScreen *self)
 	_loc2_ = FlxSprite_new(0, 100, self->background_city_image);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc2_)->scrollFactor)->y = 0.3;
 	FlxState_add((FlxState *)self, (FlxObject *)_loc2_);
-	AS3_STORE_WB(FlxEmitter *, self->gibs, FlxEmitter_new(0, 0));
+	AS3_STORE_FIELD(FlxEmitter *, self, self->gibs, FlxEmitter_new(0, 0));
 	AS3_NN(FlxEmitter *, self->gibs)->delay = (-10);
 	AS3_NN(FlxEmitter *, self->gibs)->gravity = 100;
 	FlxEmitter_setYSpeed((FlxEmitter *)self->gibs, (-100), 100);
@@ -174,7 +174,7 @@ void BlocksGameScreen_create(BlocksGameScreen *self)
 		BlocksGameScreen_setupEditor((BlocksGameScreen *)self);
 	}
 	BlocksGameScreen_restart((BlocksGameScreen *)self);
-	AS3_STORE_WB(MovieClip *, self->animations, ((MovieClip *)any_cast(as3_newv(self->trans, 0, NULL), &MovieClip_class)));
+	AS3_STORE_FIELD(MovieClip *, self, self->animations, ((MovieClip *)any_cast(as3_newv(self->trans, 0, NULL), &MovieClip_class)));
 	V_EventDispatcher_addEventListener(self->animations, Event_COMPLETE, any_fn(self, (void *)BlocksGameScreen_onComplete), false, 0, false);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->animations);
 	FlxG_play(self->theMusic, 0.5, true);
@@ -211,30 +211,30 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 			FlxNG_init((FlxNG *)(FlxG_newgrounds = AS3_AS((void *)DisplayObjectContainer_addChild((DisplayObjectContainer *)(DisplayObject_get_parent((DisplayObject *)self)), (DisplayObject *)FlxNG_new()), FlxNG)));
 		}
 	}
-	AS3_STORE_WB(FlxGroup *, self->_blocks, FlxGroup_new());
-	AS3_STORE_WB(FlxGroup *, self->_objects, FlxGroup_new());
-	AS3_STORE_WB(FlxGroup *, self->_forGround, FlxGroup_new());
-	AS3_STORE_WB(FlxGroup *, self->_background, FlxGroup_new());
-	AS3_STORE_WB(FlxGroup *, self->_bullets, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->_blocks, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->_objects, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->_forGround, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->_background, FlxGroup_new());
+	AS3_STORE_FIELD(FlxGroup *, self, self->_bullets, FlxGroup_new());
 	_loc1_ = FlxTileblock_new(0, (int32_t)(uint32_t)(((int64_t)480 - 16)), 320, 16);
 	FlxTileblock_loadGraphic((FlxTileblock *)_loc1_, self->ImgTiles, 0);
-	AS3_STORE_WB(FlxSprite *, self->beam1, (FlxSprite *)scrollingSprites_new(0, AS3_INT(((Number)(-(Number)FlxG_height) / 10)), self->background_beam, (-1)));
+	AS3_STORE_FIELD(FlxSprite *, self, self->beam1, (FlxSprite *)scrollingSprites_new(0, AS3_INT(((Number)(-(Number)FlxG_height) / 10)), self->background_beam, (-1)));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->beam1)->scrollFactor)->y = 0.8;
 	FlxGroup_add((FlxGroup *)self->_background, (FlxObject *)self->beam1, false);
 	if (HB_Data_Engine_bestHeight >= 10) {
-		AS3_STORE_WB(FlxSprite *, self->bestbar, FlxSprite_new(0, (((int64_t)FlxG_height - 95) - ((Number)HB_Data_Engine_bestHeight * 8)), self->ImgBestLine));
+		AS3_STORE_FIELD(FlxSprite *, self, self->bestbar, FlxSprite_new(0, (((int64_t)FlxG_height - 95) - ((Number)HB_Data_Engine_bestHeight * 8)), self->ImgBestLine));
 		FlxGroup_add((FlxGroup *)self->_background, (FlxObject *)self->bestbar, false);
 		FlxSprite_set_alpha(self->bestbar, 0.6);
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bestbar)->scrollFactor)->y = 1;
 		AS3_NN(FlxSprite *, self->bestbar)->visible = true;
-		AS3_STORE_WB(FlxText *, self->nameSmall, FlxText_new(20, ((((int64_t)FlxG_height - 95) - ((Number)HB_Data_Engine_bestHeight * 8)) - 6), (uint32_t)(((int64_t)FlxG_width - 20)), NULL, true));
+		AS3_STORE_FIELD(FlxText *, self, self->nameSmall, FlxText_new(20, ((((int64_t)FlxG_height - 95) - ((Number)HB_Data_Engine_bestHeight * 8)) - 6), (uint32_t)(((int64_t)FlxG_width - 20)), NULL, true));
 		AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->nameSmall)->scrollFactor)->y = 1;
 		FlxSprite_set_alpha((FlxSprite *)self->nameSmall, FlxSprite_get_alpha(self->bestbar));
 		FlxText_setFormat((FlxText *)self->nameSmall, "system", 8, 268435455, "left", 0);
 		FlxGroup_add((FlxGroup *)self->_background, (FlxObject *)self->nameSmall, false);
 		FlxText_set_text(self->nameSmall, "BEST");
 		AS3_NN(FlxText *, self->nameSmall)->visible = true;
-		AS3_STORE_WB(FlxText *, self->maxHeightSmall, FlxText_new((-20), ((((int64_t)FlxG_height - 95) - ((Number)HB_Data_Engine_bestHeight * 8)) - 6), FlxG_width, NULL, true));
+		AS3_STORE_FIELD(FlxText *, self, self->maxHeightSmall, FlxText_new((-20), ((((int64_t)FlxG_height - 95) - ((Number)HB_Data_Engine_bestHeight * 8)) - 6), FlxG_width, NULL, true));
 		AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->maxHeightSmall)->scrollFactor)->y = 1;
 		FlxSprite_set_alpha((FlxSprite *)self->maxHeightSmall, FlxSprite_get_alpha(self->bestbar));
 		FlxText_setFormat((FlxText *)self->maxHeightSmall, "system", 8, 268435455, "right", 0);
@@ -251,13 +251,13 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 		_loc7_ = any_coerce_str(dyn_index_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_)))));
 		if (((_loc6_ != 0) && (_loc7_ != NULL)) && (_loc6_ > 50)) {
 			As3_traceOn ? as3_trace(AS3_CAT("Loaded ", _loc7_, " with score ", as3_num_str(_loc6_))) : (void)0;
-			AS3_STORE_WB(FlxSprite *, self->bestbar, FlxSprite_new(0, (((int64_t)FlxG_height - 95) - ((Number)_loc6_ * 8)), self->ImgBestLine));
+			AS3_STORE_FIELD(FlxSprite *, self, self->bestbar, FlxSprite_new(0, (((int64_t)FlxG_height - 95) - ((Number)_loc6_ * 8)), self->ImgBestLine));
 			FlxGroup_add((FlxGroup *)self->_background, (FlxObject *)self->bestbar, false);
 			FlxSprite_set_alpha(self->bestbar, 0.6);
 			AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->bestbar)->scrollFactor)->y = 1;
 			AS3_NN(FlxSprite *, self->bestbar)->visible = false;
 			V_FlxSprite_set_color(self->bestbar, 16563018);
-			AS3_STORE_WB(FlxText *, self->nameSmall, FlxText_new(20, ((((int64_t)FlxG_height - 95) - ((Number)_loc6_ * 8)) - 6), (uint32_t)(((int64_t)FlxG_width - 20)), NULL, true));
+			AS3_STORE_FIELD(FlxText *, self, self->nameSmall, FlxText_new(20, ((((int64_t)FlxG_height - 95) - ((Number)_loc6_ * 8)) - 6), (uint32_t)(((int64_t)FlxG_width - 20)), NULL, true));
 			AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->nameSmall)->scrollFactor)->y = 1;
 			FlxSprite_set_alpha((FlxSprite *)self->nameSmall, FlxSprite_get_alpha(self->bestbar));
 			FlxText_setFormat((FlxText *)self->nameSmall, "system", 8, 268435455, "left", 0);
@@ -265,7 +265,7 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 			FlxText_set_text(self->nameSmall, as3_str_toUpperCase(AS3_NN(const char *, _loc7_)));
 			AS3_NN(FlxText *, self->nameSmall)->visible = false;
 			V_FlxSprite_set_color(self->nameSmall, 16563018);
-			AS3_STORE_WB(FlxText *, self->maxHeightSmall, FlxText_new((-20), ((((int64_t)FlxG_height - 95) - ((Number)_loc6_ * 8)) - 6), FlxG_width, NULL, true));
+			AS3_STORE_FIELD(FlxText *, self, self->maxHeightSmall, FlxText_new((-20), ((((int64_t)FlxG_height - 95) - ((Number)_loc6_ * 8)) - 6), FlxG_width, NULL, true));
 			AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->maxHeightSmall)->scrollFactor)->y = 1;
 			FlxSprite_set_alpha((FlxSprite *)self->maxHeightSmall, FlxSprite_get_alpha(self->bestbar));
 			FlxText_setFormat((FlxText *)self->maxHeightSmall, "system", 8, 268435455, "right", 0);
@@ -279,11 +279,11 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 		}
 		_loc2_++;
 	}
-	AS3_STORE_WB(FlxSprite *, self->banner1, FlxSprite_new(0, (Number)(((int64_t)((int64_t)FlxG_height - 95) - 113)), self->background_banner1));
+	AS3_STORE_FIELD(FlxSprite *, self, self->banner1, FlxSprite_new(0, (Number)(((int64_t)((int64_t)FlxG_height - 95) - 113)), self->background_banner1));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->banner1)->scrollFactor)->y = 1;
 	AS3_NN(FlxSprite *, self->banner1)->visible = true;
 	FlxGroup_add((FlxGroup *)self->_background, (FlxObject *)self->banner1, false);
-	AS3_STORE_WB(FlxSprite *, self->banner2, FlxSprite_new(0, (Number)(((int64_t)((int64_t)FlxG_height - 95) - 700)), self->background_banner2));
+	AS3_STORE_FIELD(FlxSprite *, self, self->banner2, FlxSprite_new(0, (Number)(((int64_t)((int64_t)FlxG_height - 95) - 700)), self->background_banner2));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->banner2)->scrollFactor)->y = 1;
 	AS3_NN(FlxSprite *, self->banner2)->visible = true;
 	FlxGroup_add((FlxGroup *)self->_background, (FlxObject *)self->banner2, false);
@@ -291,7 +291,7 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 	(void)self->background_banner1;
 	if (HB_Data_Engine_bestHeight < 10) {
 	}
-	AS3_STORE_WB(player *, self->thePlayer, player_new(170, (Number)(((int64_t)480 - 100)), AS3_NN(FlxGroup *, self->_bullets)->members));
+	AS3_STORE_FIELD(player *, self, self->thePlayer, player_new(170, (Number)(((int64_t)480 - 100)), AS3_NN(FlxGroup *, self->_bullets)->members));
 	FlxState_add((FlxState *)self, (FlxObject *)self->thePlayer);
 	_loc3_ = 0;
 	while (_loc3_ < 8) {
@@ -299,7 +299,7 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 		_loc3_++;
 	}
 	FlxGroup_add((FlxGroup *)self->_blocks, (FlxObject *)StartFloor_new(0, (Number)(((int64_t)480 - 95))), false);
-	AS3_STORE_WB(camera_block *, self->localCamera, camera_block_new(AS3_INT(AS3_NN(player *, self->thePlayer)->x), AS3_INT(AS3_NN(player *, self->thePlayer)->y), (FlxSprite *)self->thePlayer));
+	AS3_STORE_FIELD(camera_block *, self, self->localCamera, camera_block_new(AS3_INT(AS3_NN(player *, self->thePlayer)->x), AS3_INT(AS3_NN(player *, self->thePlayer)->y), (FlxSprite *)self->thePlayer));
 	AS3_NN(camera_block *, self->localCamera)->visible = false;
 	FlxState_add((FlxState *)self, (FlxObject *)self->localCamera);
 	FlxState_add((FlxState *)self, (FlxObject *)self->_objects);
@@ -317,74 +317,74 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 	FlxG_follow((FlxObject *)self->localCamera, 1);
 	FlxG_followAdjust(0, 0);
 	FlxG_followBounds(0, (-20000000), 320, 480, true);
-	AS3_STORE_WB(FlxSprite *, self->sideBar0, (FlxSprite *)scrollingSprites_new(0, 0, self->background_overlay, 753));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sideBar0, (FlxSprite *)scrollingSprites_new(0, 0, self->background_overlay, 753));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sideBar0)->scrollFactor)->y = 1.5;
 	FlxGroup_add((FlxGroup *)self->_forGround, (FlxObject *)self->sideBar0, false);
-	AS3_STORE_WB(FlxSprite *, self->sideBar1, (FlxSprite *)scrollingSprites_new(0, 251, self->background_overlay, 753));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sideBar1, (FlxSprite *)scrollingSprites_new(0, 251, self->background_overlay, 753));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sideBar1)->scrollFactor)->y = 1.5;
 	FlxGroup_add((FlxGroup *)self->_forGround, (FlxObject *)self->sideBar1, false);
-	AS3_STORE_WB(FlxSprite *, self->sideBar2, (FlxSprite *)scrollingSprites_new(0, (-251), self->background_overlay, 753));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sideBar2, (FlxSprite *)scrollingSprites_new(0, (-251), self->background_overlay, 753));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sideBar2)->scrollFactor)->y = 1.5;
 	FlxGroup_add((FlxGroup *)self->_forGround, (FlxObject *)self->sideBar2, false);
-	AS3_STORE_WB(FlxSprite *, self->sideBar2, (FlxSprite *)scrollingSprites_new(0, (-251), self->background_overlay, 753));
+	AS3_STORE_FIELD(FlxSprite *, self, self->sideBar2, (FlxSprite *)scrollingSprites_new(0, (-251), self->background_overlay, 753));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->sideBar2)->scrollFactor)->y = 1.5;
 	FlxGroup_add((FlxGroup *)self->_forGround, (FlxObject *)self->sideBar2, false);
 	FlxState_add((FlxState *)self, (FlxObject *)self->_forGround);
-	AS3_STORE_WB(FlxText *, self->scoreBox2, FlxText_new(((Number)FlxG_width / 2), 0, AS3_UINT(((Number)FlxG_width / 2)), NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->scoreBox2, FlxText_new(((Number)FlxG_width / 2), 0, AS3_UINT(((Number)FlxG_width / 2)), NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->scoreBox2)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->scoreBox2)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->scoreBox2, "system", 32, 0, "right", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->scoreBox2);
-	AS3_STORE_WB(FlxText *, self->scoreBox, FlxText_new((((Number)FlxG_width / 2) + 1), (Number)(((int64_t)0 + 1)), AS3_UINT(((Number)FlxG_width / 2)), NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->scoreBox, FlxText_new((((Number)FlxG_width / 2) + 1), (Number)(((int64_t)0 + 1)), AS3_UINT(((Number)FlxG_width / 2)), NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->scoreBox)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->scoreBox)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->scoreBox, "system", 32, 268435455, "right", 0);
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->scoreBox)->scale)->x = 1;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->scoreBox)->scale)->y = 1;
 	FlxState_add((FlxState *)self, (FlxObject *)self->scoreBox);
-	AS3_STORE_WB(FlxText *, self->gameOverShadow, FlxText_new(1, (((Number)FlxG_height / 4) + 1), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->gameOverShadow, FlxText_new(1, (((Number)FlxG_height / 4) + 1), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->gameOverShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->gameOverShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->gameOverShadow, "system", 32, 0, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->gameOverShadow);
 	FlxText_set_text(self->gameOverShadow, "GAME OVER");
 	AS3_NN(FlxText *, self->gameOverShadow)->visible = false;
-	AS3_STORE_WB(FlxText *, self->gameOver, FlxText_new(0, ((Number)FlxG_height / 4), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->gameOver, FlxText_new(0, ((Number)FlxG_height / 4), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->gameOver)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->gameOver)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->gameOver, "system", 32, 268435455, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->gameOver);
 	FlxText_set_text(self->gameOver, "GAME OVER");
 	AS3_NN(FlxText *, self->gameOver)->visible = false;
-	AS3_STORE_WB(FlxText *, self->highScoreShadow, FlxText_new(1, ((((Number)FlxG_height / 4) + 30) + 1), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->highScoreShadow, FlxText_new(1, ((((Number)FlxG_height / 4) + 30) + 1), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->highScoreShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->highScoreShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->highScoreShadow, "system", 32, 0, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->highScoreShadow);
 	FlxText_set_text(self->highScoreShadow, AS3_CAT("", as3_num_str(200), "m"));
 	AS3_NN(FlxText *, self->highScoreShadow)->visible = false;
-	AS3_STORE_WB(FlxText *, self->highScore, FlxText_new(0, (((Number)FlxG_height / 4) + 30), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->highScore, FlxText_new(0, (((Number)FlxG_height / 4) + 30), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->highScore)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->highScore)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->highScore, "system", 32, 268435455, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->highScore);
 	FlxText_set_text(self->highScore, AS3_CAT("", as3_num_str(200), "m"));
 	AS3_NN(FlxText *, self->highScore)->visible = false;
-	AS3_STORE_WB(FlxText *, self->enterNameShadow, FlxText_new(1, ((((Number)FlxG_height / 4) + 70) + 1), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->enterNameShadow, FlxText_new(1, ((((Number)FlxG_height / 4) + 70) + 1), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterNameShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterNameShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->enterNameShadow, "system", 16, 0, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->enterNameShadow);
 	FlxText_set_text(self->enterNameShadow, "ENTER YOUR NAME:");
 	AS3_NN(FlxText *, self->enterNameShadow)->visible = false;
-	AS3_STORE_WB(FlxText *, self->enterName, FlxText_new(0, (((Number)FlxG_height / 4) + 70), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->enterName, FlxText_new(0, (((Number)FlxG_height / 4) + 70), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterName)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->enterName)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->enterName, "system", 16, 268435455, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->enterName);
 	FlxText_set_text(self->enterName, "ENTER YOUR NAME:");
 	AS3_NN(FlxText *, self->enterName)->visible = false;
-	AS3_STORE_WB(FlxButton *, self->twitterButton, FlxButton_new((int32_t)(uint32_t)(((int64_t)FlxG_width - 20)), (int32_t)(uint32_t)(((int64_t)FlxG_height - 20)), any_fn(self, (void *)BlocksGameScreen_twitterButtonPress)));
+	AS3_STORE_FIELD(FlxButton *, self, self->twitterButton, FlxButton_new((int32_t)(uint32_t)(((int64_t)FlxG_width - 20)), (int32_t)(uint32_t)(((int64_t)FlxG_height - 20)), any_fn(self, (void *)BlocksGameScreen_twitterButtonPress)));
 	_loc4_ = FlxSprite_new(0, 0, self->ImgTwitter);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->twitterButton)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc4_)->scale)->x = 1;
@@ -392,21 +392,21 @@ Any BlocksGameScreen_restart(BlocksGameScreen *self)
 	FlxButton_loadGraphic((FlxButton *)self->twitterButton, _loc4_, NULL);
 	FlxState_add((FlxState *)self, (FlxObject *)self->twitterButton);
 	self->maxHeightNum = HB_Data_Engine_bestHeight;
-	AS3_STORE_WB(FlxText *, self->maxHeightShadow, FlxText_new((-19), (Number)(((int64_t)FlxG_height - 18)), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->maxHeightShadow, FlxText_new((-19), (Number)(((int64_t)FlxG_height - 18)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->maxHeightShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->maxHeightShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->maxHeightShadow, "system", 8, 0, "right", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->maxHeightShadow);
 	FlxText_set_text(self->maxHeightShadow, AS3_CAT("BEST ", as3_num_str(HB_Data_Engine_bestHeight), "m"));
 	AS3_NN(FlxText *, self->maxHeightShadow)->visible = true;
-	AS3_STORE_WB(FlxText *, self->maxHeight, FlxText_new((-20), (Number)(((int64_t)FlxG_height - 18)), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->maxHeight, FlxText_new((-20), (Number)(((int64_t)FlxG_height - 18)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->maxHeight)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->maxHeight)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->maxHeight, "system", 8, 268435455, "right", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->maxHeight);
 	FlxText_set_text(self->maxHeight, AS3_CAT("BEST ", as3_num_str(HB_Data_Engine_bestHeight), "m"));
 	AS3_NN(FlxText *, self->maxHeight)->visible = true;
-	AS3_STORE_WB(FlxButton *, self->helpButton, FlxButton_new(5, (int32_t)(uint32_t)(((int64_t)FlxG_height - 40)), any_fn(self, (void *)BlocksGameScreen_helpButtonPress)));
+	AS3_STORE_FIELD(FlxButton *, self, self->helpButton, FlxButton_new(5, (int32_t)(uint32_t)(((int64_t)FlxG_height - 40)), any_fn(self, (void *)BlocksGameScreen_helpButtonPress)));
 	_loc4_ = FlxSprite_new(0, 0, self->ImgHelp);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->helpButton)->scrollFactor)->y = 0;
 	AS3_NN(FlxButton *, self->helpButton)->visible = false;
@@ -436,8 +436,8 @@ Any BlocksGameScreen_showGameOver(BlocksGameScreen *self)
 	}
 	AS3_NN(FlxButton *, self->helpButton)->visible = true;
 	_loc1_ = 195;
-	AS3_STORE_WB(FlxInputText *, self->initialsInput, AS3_AS((void *)FlxInputText_new(((Number)(((int64_t)FlxG_width - _loc1_)) / 2), (AS3_NN(FlxText *, self->enterName)->y + 25), AS3_UINT(_loc1_), 35, HB_Data_Engine_lastNameEntered, 16777215, NULL, 32, NULL, 0), FlxInputText));
-	AS3_STORE_WB(FlxButton *, self->submitButton, FlxButton_new(AS3_INT(((Number)FlxG_width / 2)), AS3_INT((AS3_NN(FlxText *, self->enterName)->y + 65)), any_fn(self, (void *)BlocksGameScreen_submitButtonPress)));
+	AS3_STORE_FIELD(FlxInputText *, self, self->initialsInput, AS3_AS((void *)FlxInputText_new(((Number)(((int64_t)FlxG_width - _loc1_)) / 2), (AS3_NN(FlxText *, self->enterName)->y + 25), AS3_UINT(_loc1_), 35, HB_Data_Engine_lastNameEntered, 16777215, NULL, 32, NULL, 0), FlxInputText));
+	AS3_STORE_FIELD(FlxButton *, self, self->submitButton, FlxButton_new(AS3_INT(((Number)FlxG_width / 2)), AS3_INT((AS3_NN(FlxText *, self->enterName)->y + 65)), any_fn(self, (void *)BlocksGameScreen_submitButtonPress)));
 	FlxButton_loadGraphic((FlxButton *)self->submitButton, FlxSprite_new(0, 0, self->ImgSubmit), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->submitButton)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->submitButton)->scrollFactor)->x = 0;
@@ -463,13 +463,13 @@ Any BlocksGameScreen_showGameOver(BlocksGameScreen *self)
 	AS3_NN(FlxText *, self->highScore)->visible = true;
 	AS3_NN(FlxText *, self->gameOverShadow)->visible = true;
 	AS3_NN(FlxText *, self->highScoreShadow)->visible = true;
-	AS3_STORE_WB(FlxText *, self->restartGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 50) + 1)), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->restartGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 50) + 1)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->restartGameShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->restartGameShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->restartGameShadow, "system", 8, 0, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->restartGameShadow);
 	FlxText_set_text(self->restartGameShadow, "PRESS START TO RESTART");
-	AS3_STORE_WB(FlxText *, self->restartGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 50)), FlxG_width, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->restartGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 50)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->restartGame)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->restartGame)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->restartGame, "system", 8, 268435455, "center", 0);
@@ -503,7 +503,7 @@ void BlocksGameScreen_helpButtonPress(BlocksGameScreen *self)
 	if ((!self->waitingForVariable && !self->creditsRequested) && !(any_to_bool(self->restartRequested))) {
 		self->creditsRequested = true;
 		MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
-		AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)creditsScreen_new());
+		AS3_STORE_FIELD(FlxState *, self, self->nextGameState, (FlxState *)creditsScreen_new());
 		AS3_STORE_WB_ANY(AS3_NN(creditsScreen *, (AS3_AS((void *)self->nextGameState, creditsScreen)))->backtogame, any_bool(true));
 		AS3_NN(FlxInputText *, self->initialsInput)->visible = false;
 	}
@@ -559,7 +559,7 @@ void BlocksGameScreen_varsLoaded(BlocksGameScreen *self, Event *volatile param1)
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
 			urlReq = URLRequest_new("http://www.halfbot.com/scoreUpload/blocks_c/get_score2.php?flash=1");
-			AS3_STORE_WB(const char *, AS3_NN(URLRequest *, urlReq)->method, URLRequestMethod_GET);
+			AS3_STORE_FIELD(const char *, AS3_NN(URLRequest *, urlReq), AS3_NN(URLRequest *, urlReq)->method, URLRequestMethod_GET);
 			AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->loader2)->dataFormat, URLLoaderDataFormat_VARIABLES);
 			V_EventDispatcher_addEventListener(self->loader2, Event_COMPLETE, any_fn(self, (void *)BlocksGameScreen_varsLoaded2), false, 0, false);
 			V_EventDispatcher_addEventListener(self->loader2, IOErrorEvent_IO_ERROR, any_fn(self, (void *)BlocksGameScreen_serverError), false, 0, false);
@@ -597,8 +597,8 @@ Any BlocksGameScreen_setupEditor(BlocksGameScreen *self)
 void BlocksGameScreen_onComplete(BlocksGameScreen *self, Event *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Loader *, self->l, AS3_AS((void *)DisplayObjectContainer_getChildAt((DisplayObjectContainer *)self->animations, 0), Loader));
-	AS3_STORE_WB(MovieClip *, self->mc, AS3_AS((void *)Loader_get_content(self->l), MovieClip));
+	AS3_STORE_FIELD(Loader *, self, self->l, AS3_AS((void *)DisplayObjectContainer_getChildAt((DisplayObjectContainer *)self->animations, 0), Loader));
+	AS3_STORE_FIELD(MovieClip *, self, self->mc, AS3_AS((void *)Loader_get_content(self->l), MovieClip));
 	MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(13), NULL);
 	self->waitforload = false;
 }
@@ -747,7 +747,7 @@ void BlocksGameScreen_update(BlocksGameScreen *self)
 		}
 		if ((FlxKeyboard_justPressed((FlxKeyboard *)FlxG_keys, "SPACE") && !self->waitingForVariable) && !(any_to_bool(self->restartRequested))) {
 			AS3_NN(FlxInputText *, self->initialsInput)->visible = false;
-			AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)BlocksGameScreen_new());
+			AS3_STORE_FIELD(FlxState *, self, self->nextGameState, (FlxState *)BlocksGameScreen_new());
 			AS3_STORE_WB_ANY(self->restartRequested, any_bool(true));
 			MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
 		}

@@ -1890,9 +1890,9 @@ void API_sendCommand(const char *param1, Any param2, bool param3, Any param4, An
 		SmartURLLoader_set_method(_loc6_, URLRequestMethod_POST);
 	}
 	if (dyn_bool_site(&_dx277, &API_class, param2, "secure")) {
-		AS3_STORE_WB(const char *, AS3_NN(SmartURLLoader *, _loc6_)->_command, API_secureCommand);
+		AS3_STORE_FIELD(const char *, AS3_NN(SmartURLLoader *, _loc6_), AS3_NN(SmartURLLoader *, _loc6_)->_command, API_secureCommand);
 	} else {
-		AS3_STORE_WB(const char *, AS3_NN(SmartURLLoader *, _loc6_)->_command, API_getCommandID(param1));
+		AS3_STORE_FIELD(const char *, AS3_NN(SmartURLLoader *, _loc6_), AS3_NN(SmartURLLoader *, _loc6_)->_command, API_getCommandID(param1));
 	}
 	AS3_STORE_WB_ANY(AS3_NN(SmartURLLoader *, _loc6_)->owner, param5);
 	SmartURLLoader_load((SmartURLLoader *)_loc6_, API_GATEWAY_URL);

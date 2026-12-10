@@ -50,7 +50,7 @@ gameScreen *gameScreen_new(void)
 
 void gameScreen_ctor(gameScreen *self)
 {
-	AS3_STORE_WB(Point *, self->lastPoint, Point_alloc(0, 0));
+	AS3_STORE_FIELD(Point *, self, self->lastPoint, Point_alloc(0, 0));
 	SUPER(FlxState_ctor((FlxState *)self));
 }
 
@@ -64,11 +64,11 @@ void gameScreen_create(gameScreen *self)
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->background_image, 0, NULL)));
-	AS3_STORE_WB(FlxSprite *, self->backgroundSprite, FlxSprite_new((((Number)HB_SCREEN_WIDTH / 2) - ((Number)(V_DisplayObject_get_width(_loc1_)) / 2)), (((Number)HB_SCREEN_HEIGHT / 2) - ((Number)(V_DisplayObject_get_height(_loc1_)) / 2)), AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->background_image));
+	AS3_STORE_FIELD(FlxSprite *, self, self->backgroundSprite, FlxSprite_new((((Number)HB_SCREEN_WIDTH / 2) - ((Number)(V_DisplayObject_get_width(_loc1_)) / 2)), (((Number)HB_SCREEN_HEIGHT / 2) - ((Number)(V_DisplayObject_get_height(_loc1_)) / 2)), AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->background_image));
 	FlxState_add((FlxState *)self, (FlxObject *)self->backgroundSprite);
-	AS3_STORE_WB(FlxSprite *, self->cannon_shadow, FlxSprite_new(0, 0, AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->image_cannon_ball_shadow));
+	AS3_STORE_FIELD(FlxSprite *, self, self->cannon_shadow, FlxSprite_new(0, 0, AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->image_cannon_ball_shadow));
 	FlxState_add((FlxState *)self, (FlxObject *)self->cannon_shadow);
-	AS3_STORE_WB(As3List *, self->cannon_smoke_array, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->cannon_smoke_array, List_new());
 	_loc3_ = 0;
 	while (_loc3_ < self->smoke_cache_amt) {
 		_loc2_ = FlxSprite_new(0, 0, AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->image_cannon_ball_smoke);
@@ -80,9 +80,9 @@ void gameScreen_create(gameScreen *self)
 		List_push(AS3_NN(As3List *, self->cannon_smoke_array), any_obj(_loc2_));
 		_loc3_++;
 	}
-	AS3_STORE_WB(HB_Scene *, self->scene2D, HB_Scene_new(0, 0, 10, 15));
+	AS3_STORE_FIELD(HB_Scene *, self, self->scene2D, HB_Scene_new(0, 0, 10, 15));
 	FlxState_add((FlxState *)self, (FlxObject *)self->scene2D);
-	AS3_STORE_WB(cannon_ball *, self->ball, cannon_ball_new(500, 100, self->cannon_shadow, self->cannon_smoke_array));
+	AS3_STORE_FIELD(cannon_ball *, self, self->ball, cannon_ball_new(500, 100, self->cannon_shadow, self->cannon_smoke_array));
 	FlxState_add((FlxState *)self, (FlxObject *)self->ball);
 	_t1 = Point_alloc(500, 100), _t2 = Point_alloc(300, 300), cannon_ball_fireCannon((cannon_ball *)self->ball, _t1, _t2, 50);
 	AS3_NN(cannon_ball *, self->ball)->visible = false;

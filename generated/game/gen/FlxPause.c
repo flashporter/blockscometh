@@ -60,10 +60,10 @@ void FlxPause_ctor(FlxPause *self)
 	FlxObject *_t9;
 	FlxObject *_t10;
 	FlxObject *_t11;
-	AS3_STORE_WB(const void *, self->ImgKeyP, &FlxPause_ImgKeyP_class);
-	AS3_STORE_WB(const void *, self->ImgKey0, &FlxPause_ImgKey0_class);
-	AS3_STORE_WB(const void *, self->ImgKeyPlus, &FlxPause_ImgKeyPlus_class);
-	AS3_STORE_WB(const void *, self->ImgKeyMinus, &FlxPause_ImgKeyMinus_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgKeyP, &FlxPause_ImgKeyP_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgKey0, &FlxPause_ImgKey0_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgKeyPlus, &FlxPause_ImgKeyPlus_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgKeyMinus, &FlxPause_ImgKeyMinus_class);
 	_loc2_ = 0;
 	SUPER(FlxGroup_ctor((FlxGroup *)self));
 	AS3_NN(FlxPoint *, self->scrollFactor)->x = 0;

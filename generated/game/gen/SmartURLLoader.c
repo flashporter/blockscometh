@@ -27,8 +27,8 @@ SmartURLLoader *SmartURLLoader_new(void)
 	SmartURLLoader *self = as3_alloc_obj(sizeof *self);
 	self->klass = &SmartURLLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
-	AS3_STORE_WB(const char *, self->_method, "GET");
-	AS3_STORE_WB(const char *, self->_dataFormat, "text");
+	AS3_STORE_FIELD(const char *, self, self->_method, "GET");
+	AS3_STORE_FIELD(const char *, self, self->_dataFormat, "text");
 	self->_openBrowser = false;
 	self->_preventCache = false;
 	SmartURLLoader_ctor(self);
@@ -38,8 +38,8 @@ SmartURLLoader *SmartURLLoader_new(void)
 void SmartURLLoader_ctor(SmartURLLoader *self)
 {
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(URLRequest *, self->_urlRequest, URLRequest_new(NULL));
-	AS3_STORE_WB(As3Dict *, self->_variables, Dict_new());
+	AS3_STORE_FIELD(URLRequest *, self, self->_urlRequest, URLRequest_new(NULL));
+	AS3_STORE_FIELD(As3Dict *, self, self->_variables, Dict_new());
 }
 
 void SmartURLLoader_closeAll(void)
@@ -69,7 +69,7 @@ const char *SmartURLLoader_get_responseFormat(SmartURLLoader *self)
 void SmartURLLoader_set_responseFormat(SmartURLLoader *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_dataFormat, param1);
+	AS3_STORE_FIELD(const char *, self, self->_dataFormat, param1);
 }
 
 Any SmartURLLoader_get_response(SmartURLLoader *self)
@@ -99,7 +99,7 @@ void SmartURLLoader_set_method(SmartURLLoader *self, const char *param1)
 	if (SmartURLLoader_get_hasFiles(self) && as3_streq(param1, URLRequestMethod_GET)) {
 		as3_throw(any_obj(IllegalOperationError_new("GET cannot be used to upload files.", 0)));
 	}
-	AS3_STORE_WB(const char *, self->_method, param1);
+	AS3_STORE_FIELD(const char *, self, self->_method, param1);
 }
 
 bool SmartURLLoader_get_openBrowser(SmartURLLoader *self)
@@ -159,7 +159,7 @@ void SmartURLLoader_addFile(SmartURLLoader *self, const char *param1, As3Bytes *
 	AS3_SELF(self);
 	SmartURLLoader_set_method(self, URLRequestMethod_POST);
 	if (!(self->_files != NULL)) {
-		AS3_STORE_WB(As3Dict *, self->_files, Dict_new());
+		AS3_STORE_FIELD(As3Dict *, self, self->_files, Dict_new());
 	}
 	_t1 = self->_files, _t2 = param1, _t3 = com_newgrounds_File_new(param1, param2, param3, param4), Dict_set(_t1, any_str(_t2), any_obj(_t3));
 }
@@ -167,13 +167,13 @@ void SmartURLLoader_addFile(SmartURLLoader *self, const char *param1, As3Bytes *
 void SmartURLLoader_clearVariables(SmartURLLoader *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3Dict *, self->_variables, Dict_new());
+	AS3_STORE_FIELD(As3Dict *, self, self->_variables, Dict_new());
 }
 
 void SmartURLLoader_clearFiles(SmartURLLoader *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3Dict *, self->_files, NULL);
+	AS3_STORE_FIELD(As3Dict *, self, self->_files, NULL);
 }
 
 void SmartURLLoader_load(SmartURLLoader *self, const char *volatile param1)
@@ -224,7 +224,7 @@ void SmartURLLoader_load(SmartURLLoader *self, const char *volatile param1)
 	if (SmartURLLoader_get_openBrowser(self)) {
 		pkgfn_navigateToURL_call(self->_urlRequest, "_blank");
 	} else {
-		AS3_STORE_WB(URLLoader *, self->_urlLoader, URLLoader_new(NULL));
+		AS3_STORE_FIELD(URLLoader *, self, self->_urlLoader, URLLoader_new(NULL));
 		AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->_urlLoader)->dataFormat, self->_dataFormat);
 		V_EventDispatcher_addEventListener(self->_urlLoader, Event_COMPLETE, any_fn(self, (void *)SmartURLLoader_onComplete), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_urlLoader, ProgressEvent_PROGRESS, any_fn(self, (void *)SmartURLLoader_onProgress), false, 0, false);
@@ -280,17 +280,17 @@ void SmartURLLoader_dispose(SmartURLLoader *self)
 {
 	AS3_SELF(self);
 	SmartURLLoader_close((SmartURLLoader *)self);
-	AS3_STORE_WB(As3Dict *, self->_files, NULL);
-	AS3_STORE_WB(As3Dict *, self->_variables, NULL);
+	AS3_STORE_FIELD(As3Dict *, self, self->_files, NULL);
+	AS3_STORE_FIELD(As3Dict *, self, self->_variables, NULL);
 	if (self->_urlLoader != NULL) {
 		V_EventDispatcher_removeEventListener(self->_urlLoader, Event_COMPLETE, any_fn(self, (void *)SmartURLLoader_onComplete), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, ProgressEvent_PROGRESS, any_fn(self, (void *)SmartURLLoader_onProgress), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)SmartURLLoader_onIOError), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, HTTPStatusEvent_HTTP_STATUS, any_fn(self, (void *)SmartURLLoader_onHTTPStatus), false);
 		V_EventDispatcher_removeEventListener(self->_urlLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)SmartURLLoader_onSecurityError), false);
-		AS3_STORE_WB(URLLoader *, self->_urlLoader, NULL);
+		AS3_STORE_FIELD(URLLoader *, self, self->_urlLoader, NULL);
 	}
-	AS3_STORE_WB(URLRequest *, self->_urlRequest, NULL);
+	AS3_STORE_FIELD(URLRequest *, self, self->_urlRequest, NULL);
 	dyn_delete(any_obj(SmartURLLoader__loaders), any_obj(self));
 }
 

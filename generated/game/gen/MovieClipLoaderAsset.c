@@ -133,7 +133,7 @@ MovieClipLoaderAsset *MovieClipLoaderAsset_new(void)
 	self->_measuredHeight = NAN;
 	self->_measuredWidth = NAN;
 	self->initialHeight = 0;
-	AS3_STORE_WB(Loader *, self->loader, NULL);
+	AS3_STORE_FIELD(Loader *, self, self->loader, NULL);
 	self->initialized = false;
 	self->initialWidth = 0;
 	self->requestedHeight = NAN;
@@ -147,11 +147,11 @@ void MovieClipLoaderAsset_ctor(MovieClipLoaderAsset *self)
 	LoaderContext *_loc1_ = NULL;
 	SUPER(MovieClipAsset_ctor((MovieClipAsset *)self));
 	_loc1_ = LoaderContext_new(false, NULL, any_obj(NULL));
-	AS3_STORE_WB(ApplicationDomain *, AS3_NN(LoaderContext *, _loc1_)->applicationDomain, ApplicationDomain_new(ApplicationDomain_get_currentDomain()));
+	AS3_STORE_FIELD(ApplicationDomain *, AS3_NN(LoaderContext *, _loc1_), AS3_NN(LoaderContext *, _loc1_)->applicationDomain, ApplicationDomain_new(ApplicationDomain_get_currentDomain()));
 	if (dyn_has_in(AS3_SCOPE_PUBLIC, any_obj(_loc1_), any_str("allowLoadBytesCodeExecution"))) {
 		dyn_index_set_in(&MovieClipLoaderAsset_class, any_obj(_loc1_), any_str("allowLoadBytesCodeExecution"), any_bool(true));
 	}
-	AS3_STORE_WB(Loader *, self->loader, Loader_new());
+	AS3_STORE_FIELD(Loader *, self, self->loader, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->loader), Event_COMPLETE, any_fn(self, (void *)MovieClipLoaderAsset_completeHandler), false, 0, false);
 	Loader_loadBytes((Loader *)self->loader, any_obj(V_MovieClipLoaderAsset_get_movieClipData(self)), any_obj(_loc1_));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->loader);

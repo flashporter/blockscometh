@@ -55,7 +55,7 @@ creditsScreen *creditsScreen_new(void)
 	Sprite_fields((Sprite *)self);
 	self->waitTimeOut = 10;
 	AS3_STORE_WB_ANY(self->backtogame, any_bool(false));
-	AS3_STORE_WB(MovieClip *, self->mc, NULL);
+	AS3_STORE_FIELD(MovieClip *, self, self->mc, NULL);
 	self->waitingForVariable = true;
 	self->playRequested = false;
 	AS3_STORE_WB_ANY(self->waitforload, any_bool(true));
@@ -65,11 +65,11 @@ creditsScreen *creditsScreen_new(void)
 
 void creditsScreen_ctor(creditsScreen *self)
 {
-	AS3_STORE_WB(const void *, self->trans, &creditsScreen_trans_class);
-	AS3_STORE_WB(URLLoader *, self->loader, URLLoader_new(NULL));
-	AS3_STORE_WB(const void *, self->ImgBack, &creditsScreen_ImgBack_class);
-	AS3_STORE_WB(const void *, self->theMusic, &creditsScreen_theMusic_class);
-	AS3_STORE_WB(const void *, self->ImgGB, &creditsScreen_ImgGB_class);
+	AS3_STORE_FIELD(const void *, self, self->trans, &creditsScreen_trans_class);
+	AS3_STORE_FIELD(URLLoader *, self, self->loader, URLLoader_new(NULL));
+	AS3_STORE_FIELD(const void *, self, self->ImgBack, &creditsScreen_ImgBack_class);
+	AS3_STORE_FIELD(const void *, self, self->theMusic, &creditsScreen_theMusic_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgGB, &creditsScreen_ImgGB_class);
 	SUPER(FlxState_ctor((FlxState *)self));
 }
 
@@ -80,7 +80,7 @@ void creditsScreen_update(creditsScreen *self)
 	if (FlxKeyboard_justPressed((FlxKeyboard *)FlxG_keys, "SPACE") && !self->playRequested) {
 		self->playRequested = true;
 		MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
-		AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)titleScreen_new());
+		AS3_STORE_FIELD(FlxState *, self, self->nextGameState, (FlxState *)titleScreen_new());
 	}
 	if (self->playRequested && (MovieClip_get_currentFrame(self->mc) == 12)) {
 		FlxG_set_state(self->nextGameState);
@@ -125,7 +125,7 @@ void creditsScreen_create(creditsScreen *self)
 		dyn_callv_site(&_dx9, &creditsScreen_class, _loc8_, "loadGraphic", 1, (Any[]){any_obj(_loc7_)});
 		FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc8_)));
 	}
-	AS3_STORE_WB(MovieClip *, self->animations, ((MovieClip *)any_cast(as3_newv(self->trans, 0, NULL), &MovieClip_class)));
+	AS3_STORE_FIELD(MovieClip *, self, self->animations, ((MovieClip *)any_cast(as3_newv(self->trans, 0, NULL), &MovieClip_class)));
 	V_EventDispatcher_addEventListener(self->animations, Event_COMPLETE, any_fn(self, (void *)creditsScreen_onComplete), false, 0, false);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->animations);
 }
@@ -137,9 +137,9 @@ void creditsScreen_backButtonPress(creditsScreen *self)
 		self->playRequested = true;
 		MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(0), NULL);
 		if (any_to_bool(self->backtogame)) {
-			AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)BlocksGameScreen_new());
+			AS3_STORE_FIELD(FlxState *, self, self->nextGameState, (FlxState *)BlocksGameScreen_new());
 		} else {
-			AS3_STORE_WB(FlxState *, self->nextGameState, (FlxState *)titleScreen_new());
+			AS3_STORE_FIELD(FlxState *, self, self->nextGameState, (FlxState *)titleScreen_new());
 		}
 	}
 }
@@ -180,8 +180,8 @@ void creditsScreen_goToHBURL(creditsScreen *self, MouseEvent *param1)
 void creditsScreen_onComplete(creditsScreen *self, Event *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(Loader *, self->l, AS3_AS((void *)DisplayObjectContainer_getChildAt((DisplayObjectContainer *)self->animations, 0), Loader));
-	AS3_STORE_WB(MovieClip *, self->mc, AS3_AS((void *)Loader_get_content(self->l), MovieClip));
+	AS3_STORE_FIELD(Loader *, self, self->l, AS3_AS((void *)DisplayObjectContainer_getChildAt((DisplayObjectContainer *)self->animations, 0), Loader));
+	AS3_STORE_FIELD(MovieClip *, self, self->mc, AS3_AS((void *)Loader_get_content(self->l), MovieClip));
 	MovieClip_gotoAndPlay((MovieClip *)self->mc, any_num(13), NULL);
 	AS3_STORE_WB_ANY(self->waitforload, any_bool(false));
 }

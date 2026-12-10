@@ -52,16 +52,16 @@ SaveGroupQuery *SaveGroupQuery_new(SaveGroup *param1)
 
 void SaveGroupQuery_ctor(SaveGroupQuery *self, SaveGroup *param1)
 {
-	AS3_STORE_WB(As3List *, self->_results, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_results, List_new());
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_WB(SaveGroup *, self->_group, param1);
+	AS3_STORE_FIELD(SaveGroup *, self, self->_group, param1);
 	SaveGroupQuery_reset((SaveGroupQuery *)self);
 }
 
 void SaveGroupQuery_clearCache(SaveGroupQuery *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_results, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_results, List_new());
 }
 
 SaveGroup *SaveGroupQuery_get_group(SaveGroupQuery *self)
@@ -127,13 +127,13 @@ As3List *SaveGroupQuery_get_results(SaveGroupQuery *self)
 void SaveGroupQuery_reset(SaveGroupQuery *self)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_fileConditions, List_new());
-	AS3_STORE_WB(As3List *, self->_keyConditions, List_new());
-	AS3_STORE_WB(As3List *, self->_ratingConditions, List_new());
-	AS3_STORE_WB(As3List *, self->_sortConditions, List_new());
-	AS3_STORE_WB(As3List *, self->_groupBy, List_new());
-	AS3_STORE_WB(As3List *, self->_lookupKeys, List_new());
-	AS3_STORE_WB(As3List *, self->_lookupRatings, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_fileConditions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_keyConditions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_ratingConditions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_sortConditions, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_groupBy, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_lookupKeys, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_lookupRatings, List_new());
 	self->_randomizeResults = false;
 	self->_resultsPerPage = 20;
 	self->_page = 1;
@@ -357,7 +357,7 @@ bool SaveGroupQuery_checkValue(SaveGroupQuery *self, Any param1, uint32_t param2
 void SaveGroupQuery_setResults(SaveGroupQuery *self, As3List *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(As3List *, self->_results, param1);
+	AS3_STORE_FIELD(As3List *, self, self->_results, param1);
 }
 
 const char *SaveGroupQuery_toString(SaveGroupQuery *self)

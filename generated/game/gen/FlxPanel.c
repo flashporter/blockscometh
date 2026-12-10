@@ -49,59 +49,59 @@ FlxPanel *FlxPanel_new(void)
 
 void FlxPanel_ctor(FlxPanel *self)
 {
-	AS3_STORE_WB(const void *, self->ImgClose, &FlxPanel_ImgClose_class);
-	AS3_STORE_WB(const void *, self->ImgDelicious, &FlxPanel_ImgDelicious_class);
-	AS3_STORE_WB(const void *, self->ImgTwitter, &FlxPanel_ImgTwitter_class);
-	AS3_STORE_WB(const void *, self->ImgStumble, &FlxPanel_ImgStumble_class);
-	AS3_STORE_WB(const void *, self->ImgReddit, &FlxPanel_ImgReddit_class);
-	AS3_STORE_WB(const void *, self->ImgDigg, &FlxPanel_ImgDigg_class);
-	AS3_STORE_WB(const void *, self->ImgDonate, &FlxPanel_ImgDonate_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgClose, &FlxPanel_ImgClose_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgDelicious, &FlxPanel_ImgDelicious_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgTwitter, &FlxPanel_ImgTwitter_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgStumble, &FlxPanel_ImgStumble_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgReddit, &FlxPanel_ImgReddit_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgDigg, &FlxPanel_ImgDigg_class);
+	AS3_STORE_FIELD(const void *, self, self->ImgDonate, &FlxPanel_ImgDonate_class);
 	SUPER(FlxObject_ctor((FlxObject *)self, 0, 0, 0, 0));
 	self->y = (-21);
 	self->_ty = self->y;
 	self->_closed = false;
 	self->_initialized = false;
-	AS3_STORE_WB(FlxSprite *, self->_topBar, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_topBar, FlxSprite_new(0, 0, NULL));
 	FlxSprite_createGraphic((FlxSprite *)self->_topBar, FlxG_width, 1, 2147483647, false, NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_topBar)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_topBar)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxSprite *, self->_mainBar, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_mainBar, FlxSprite_new(0, 0, NULL));
 	FlxSprite_createGraphic((FlxSprite *)self->_mainBar, FlxG_width, 19, 2130706432, false, NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_mainBar)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_mainBar)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxSprite *, self->_bottomBar, FlxSprite_new(0, 0, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_bottomBar, FlxSprite_new(0, 0, NULL));
 	FlxSprite_createGraphic((FlxSprite *)self->_bottomBar, FlxG_width, 1, 2147483647, false, NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bottomBar)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->_bottomBar)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxButton *, self->_donate, FlxButton_new(3, 0, any_fn(self, (void *)FlxPanel_onDonate)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_donate, FlxButton_new(3, 0, any_fn(self, (void *)FlxPanel_onDonate)));
 	FlxButton_loadGraphic((FlxButton *)self->_donate, FlxSprite_new(0, 0, self->ImgDonate), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_donate)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_donate)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxButton *, self->_stumble, FlxButton_new(AS3_INT((((((((Number)FlxG_width / 2) - 6) - 13) - 6) - 13) - 6)), 0, any_fn(self, (void *)FlxPanel_onStumble)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_stumble, FlxButton_new(AS3_INT((((((((Number)FlxG_width / 2) - 6) - 13) - 6) - 13) - 6)), 0, any_fn(self, (void *)FlxPanel_onStumble)));
 	FlxButton_loadGraphic((FlxButton *)self->_stumble, FlxSprite_new(0, 0, self->ImgStumble), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_stumble)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_stumble)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxButton *, self->_digg, FlxButton_new(AS3_INT((((((Number)FlxG_width / 2) - 6) - 13) - 6)), 0, any_fn(self, (void *)FlxPanel_onDigg)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_digg, FlxButton_new(AS3_INT((((((Number)FlxG_width / 2) - 6) - 13) - 6)), 0, any_fn(self, (void *)FlxPanel_onDigg)));
 	FlxButton_loadGraphic((FlxButton *)self->_digg, FlxSprite_new(0, 0, self->ImgDigg), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_digg)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_digg)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxButton *, self->_reddit, FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - 6)), 0, any_fn(self, (void *)FlxPanel_onReddit)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_reddit, FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - 6)), 0, any_fn(self, (void *)FlxPanel_onReddit)));
 	FlxButton_loadGraphic((FlxButton *)self->_reddit, FlxSprite_new(0, 0, self->ImgReddit), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_reddit)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_reddit)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxButton *, self->_delicious, FlxButton_new(AS3_INT(((((Number)FlxG_width / 2) + 7) + 6)), 0, any_fn(self, (void *)FlxPanel_onDelicious)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_delicious, FlxButton_new(AS3_INT(((((Number)FlxG_width / 2) + 7) + 6)), 0, any_fn(self, (void *)FlxPanel_onDelicious)));
 	FlxButton_loadGraphic((FlxButton *)self->_delicious, FlxSprite_new(0, 0, self->ImgDelicious), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_delicious)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_delicious)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxButton *, self->_twitter, FlxButton_new(AS3_INT(((((((Number)FlxG_width / 2) + 7) + 6) + 12) + 6)), 0, any_fn(self, (void *)FlxPanel_onTwitter)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_twitter, FlxButton_new(AS3_INT(((((((Number)FlxG_width / 2) + 7) + 6) + 12) + 6)), 0, any_fn(self, (void *)FlxPanel_onTwitter)));
 	FlxButton_loadGraphic((FlxButton *)self->_twitter, FlxSprite_new(0, 0, self->ImgTwitter), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_twitter)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_twitter)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxText *, self->_caption, FlxText_new(((Number)FlxG_width / 2), 0, AS3_UINT((((Number)FlxG_width / 2) - 19)), "", true));
+	AS3_STORE_FIELD(FlxText *, self, self->_caption, FlxText_new(((Number)FlxG_width / 2), 0, AS3_UINT((((Number)FlxG_width / 2) - 19)), "", true));
 	FlxText_set_alignment(self->_caption, "right");
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_caption)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->_caption)->scrollFactor)->y = 0;
-	AS3_STORE_WB(FlxButton *, self->_close, FlxButton_new((int32_t)(uint32_t)(((int64_t)FlxG_width - 16)), 0, any_fn(self, (void *)FlxPanel_onClose)));
+	AS3_STORE_FIELD(FlxButton *, self, self->_close, FlxButton_new((int32_t)(uint32_t)(((int64_t)FlxG_width - 16)), 0, any_fn(self, (void *)FlxPanel_onClose)));
 	FlxButton_loadGraphic((FlxButton *)self->_close, FlxSprite_new(0, 0, self->ImgClose), NULL);
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_close)->scrollFactor)->x = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxButton *, self->_close)->scrollFactor)->y = 0;
@@ -125,13 +125,13 @@ void FlxPanel_onTwitter(FlxPanel *self)
 void FlxPanel_setup(FlxPanel *self, const char *param1, Number param2, const char *param3, const char *param4, const char *param5)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_payPalID, param1);
+	AS3_STORE_FIELD(const char *, self, self->_payPalID, param1);
 	if (as3_strlen(AS3_NN(const char *, self->_payPalID)) <= 0) {
 		AS3_NN(FlxButton *, self->_donate)->visible = false;
 	}
 	self->_payPalAmount = param2;
-	AS3_STORE_WB(const char *, self->_gameTitle, param3);
-	AS3_STORE_WB(const char *, self->_gameURL, param4);
+	AS3_STORE_FIELD(const char *, self, self->_gameTitle, param3);
+	AS3_STORE_FIELD(const char *, self, self->_gameURL, param4);
 	FlxText_set_text(self->_caption, param5);
 	self->_initialized = true;
 }

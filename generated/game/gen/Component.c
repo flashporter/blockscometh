@@ -55,7 +55,7 @@ Component *Component_new(DisplayObjectContainer *param1, Number param2, Number p
 
 void Component_ctor(Component *self, DisplayObjectContainer *param1, Number param2, Number param3)
 {
-	AS3_STORE_WB(const void *, self->Ronda, &Component_Ronda_class);
+	AS3_STORE_FIELD(const void *, self, self->Ronda, &Component_Ronda_class);
 	SUPER(Sprite_ctor((Sprite *)self));
 	Component_move((Component *)self, param2, param3);
 	if (param1 != NULL) {
@@ -66,8 +66,8 @@ void Component_ctor(Component *self, DisplayObjectContainer *param1, Number para
 
 void Component_initStage(Stage *param1)
 {
-	AS3_STORE_WB(const char *, AS3_NN(Stage *, param1)->align, StageAlign_TOP_LEFT);
-	AS3_STORE_WB(const char *, AS3_NN(Stage *, param1)->scaleMode, StageScaleMode_NO_SCALE);
+	AS3_STORE_FIELD(const char *, AS3_NN(Stage *, param1), AS3_NN(Stage *, param1)->align, StageAlign_TOP_LEFT);
+	AS3_STORE_FIELD(const char *, AS3_NN(Stage *, param1), AS3_NN(Stage *, param1)->scaleMode, StageScaleMode_NO_SCALE);
 }
 
 void Component_addChildren(Component *self)

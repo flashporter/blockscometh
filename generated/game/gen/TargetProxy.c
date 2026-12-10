@@ -18,7 +18,7 @@ TargetProxy *TargetProxy_new(GTween *param1)
 void TargetProxy_ctor(TargetProxy *self, GTween *param1)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(GTween *, self->tween, param1);
+	AS3_STORE_FIELD(GTween *, self, self->tween, param1);
 }
 
 bool TargetProxy_deleteProperty(TargetProxy *self, Any param1)

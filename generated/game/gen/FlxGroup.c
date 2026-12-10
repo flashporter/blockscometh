@@ -50,8 +50,8 @@ void FlxGroup_ctor(FlxGroup *self)
 	SUPER(FlxObject_ctor((FlxObject *)self, 0, 0, 0, 0));
 	self->_group = true;
 	V_FlxObject_set_solid((FlxObject *)self, false);
-	AS3_STORE_WB(As3List *, self->members, List_new());
-	AS3_STORE_WB(FlxPoint *, self->_last, FlxPoint_new(0, 0));
+	AS3_STORE_FIELD(As3List *, self, self->members, List_new());
+	AS3_STORE_FIELD(FlxPoint *, self, self->_last, FlxPoint_new(0, 0));
 	self->_first = true;
 }
 
@@ -416,7 +416,7 @@ FlxObject *FlxGroup_add(FlxGroup *self, FlxObject *param1, bool param2)
 	AS3_SELF(self);
 	List_push(AS3_NN(As3List *, self->members), any_obj(param1));
 	if (param2) {
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxObject *, param1)->scrollFactor, self->scrollFactor);
+		AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxObject *, param1), AS3_NN(FlxObject *, param1)->scrollFactor, self->scrollFactor);
 	}
 	return param1;
 	return NULL;

@@ -53,7 +53,7 @@ StartFloor *StartFloor_new(Number param1, Number param2)
 
 void StartFloor_ctor(StartFloor *self, Number param1, Number param2)
 {
-	AS3_STORE_WB(const void *, self->wall, &StartFloor_wall_class);
+	AS3_STORE_FIELD(const void *, self, self->wall, &StartFloor_wall_class);
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
 	FlxSprite_loadGraphic((FlxSprite *)self, self->wall, true, false, 320, 95, false);
 	AS3_NN(FlxPoint *, self->maxVelocity)->x = 0;

@@ -133,7 +133,7 @@ BlocksGameScreen_trans *BlocksGameScreen_trans_new(void)
 	self->_measuredHeight = NAN;
 	self->_measuredWidth = NAN;
 	self->initialHeight = 0;
-	AS3_STORE_WB(Loader *, self->loader, NULL);
+	AS3_STORE_FIELD(Loader *, self, self->loader, NULL);
 	self->initialized = false;
 	self->initialWidth = 0;
 	self->requestedHeight = NAN;
@@ -144,7 +144,7 @@ BlocksGameScreen_trans *BlocksGameScreen_trans_new(void)
 
 void BlocksGameScreen_trans_ctor(BlocksGameScreen_trans *self)
 {
-	AS3_STORE_WB(const void *, self->dataClass, &BlocksGameScreen_trans_dataClass_class);
+	AS3_STORE_FIELD(const void *, self, self->dataClass, &BlocksGameScreen_trans_dataClass_class);
 	SUPER(MovieClipLoaderAsset_ctor((MovieClipLoaderAsset *)self));
 	self->initialWidth = ((Number)6400 / 20);
 	self->initialHeight = ((Number)9600 / 20);

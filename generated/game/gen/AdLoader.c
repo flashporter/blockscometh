@@ -47,7 +47,7 @@ AdLoader *AdLoader_new(const char *param1)
 void AdLoader_ctor(AdLoader *self, const char *param1)
 {
 	SUPER(Sprite_ctor((Sprite *)self));
-	AS3_STORE_WB(const char *, self->contentspotid, param1);
+	AS3_STORE_FIELD(const char *, self, self->contentspotid, param1);
 	V_EventDispatcher_addEventListener(self, Event_ADDED, any_fn(self, (void *)AdLoader_addedHandler), false, 0, false);
 }
 
@@ -66,7 +66,7 @@ void AdLoader_addedHandler(AdLoader *self, Event *param1)
 	Security_allowDomain(LIST(any_str("server.cpmstar.com")));
 	_loc2_ = "http://server.cpmstar.com/adviewas3.swf";
 	_loc3_ = DisplayObject_get_parent((DisplayObject *)self);
-	AS3_STORE_WB(Loader *, self->cpmstarLoader, Loader_new());
+	AS3_STORE_FIELD(Loader *, self, self->cpmstarLoader, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->cpmstarLoader), Event_INIT, any_fn(self, (void *)AdLoader_dispatchHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->cpmstarLoader), Event_COMPLETE, any_fn(self, (void *)AdLoader_dispatchHandler), false, 0, false);
 	Loader_load((Loader *)self->cpmstarLoader, URLRequest_new(AS3_CAT(_loc2_, "?contentspotid=", self->contentspotid)), any_obj(NULL));

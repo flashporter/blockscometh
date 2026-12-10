@@ -59,10 +59,10 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	self->_YT = (self->_Y = (self->y = self->_byt));
 	_loc4_ = Bitmap_new(BitmapData_new(AS3_INT(((Number)FlxG_width * param3)), AS3_INT(((Number)FlxG_height * param3)), true, 2130706432), "auto", false);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)_loc4_);
-	AS3_STORE_WB(FlxMonitor *, self->mtrUpdate, FlxMonitor_new(8, 0));
-	AS3_STORE_WB(FlxMonitor *, self->mtrRender, FlxMonitor_new(8, 0));
-	AS3_STORE_WB(FlxMonitor *, self->mtrTotal, FlxMonitor_new(8, 0));
-	AS3_STORE_WB(TextField *, self->_text, TextField_new());
+	AS3_STORE_FIELD(FlxMonitor *, self, self->mtrUpdate, FlxMonitor_new(8, 0));
+	AS3_STORE_FIELD(FlxMonitor *, self, self->mtrRender, FlxMonitor_new(8, 0));
+	AS3_STORE_FIELD(FlxMonitor *, self, self->mtrTotal, FlxMonitor_new(8, 0));
+	AS3_STORE_FIELD(TextField *, self, self->_text, TextField_new());
 	V_DisplayObject_set_width(self->_text, V_DisplayObject_get_width(_loc4_));
 	V_DisplayObject_set_height(self->_text, V_DisplayObject_get_height(_loc4_));
 	TextField_set_multiline(self->_text, true);
@@ -73,7 +73,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_text)->gridFitType, GridFitType_PIXEL);
 	TextField_set_defaultTextFormat(self->_text, TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
-	AS3_STORE_WB(TextField *, self->_fpsDisplay, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_fpsDisplay, TextField_new());
 	V_DisplayObject_set_width(self->_fpsDisplay, 100);
 	AS3_NN(TextField *, self->_fpsDisplay)->x = (V_DisplayObject_get_width(_loc4_) - 100);
 	V_DisplayObject_set_height(self->_fpsDisplay, 20);
@@ -85,7 +85,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_fpsDisplay)->gridFitType, GridFitType_PIXEL);
 	TextField_set_defaultTextFormat(self->_fpsDisplay, TextFormat_new("system", any_num(16), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_fpsDisplay);
-	AS3_STORE_WB(TextField *, self->_extraDisplay, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_extraDisplay, TextField_new());
 	V_DisplayObject_set_width(self->_extraDisplay, 100);
 	AS3_NN(TextField *, self->_extraDisplay)->x = (V_DisplayObject_get_width(_loc4_) - 100);
 	V_DisplayObject_set_height(self->_extraDisplay, 64);
@@ -99,7 +99,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_extraDisplay)->gridFitType, GridFitType_PIXEL);
 	TextField_set_defaultTextFormat(self->_extraDisplay, TextFormat_new("system", any_num(8), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_extraDisplay);
-	AS3_STORE_WB(As3List *, self->_lines, List_new());
+	AS3_STORE_FIELD(As3List *, self, self->_lines, List_new());
 }
 
 void FlxConsole_log(FlxConsole *self, const char *param1)

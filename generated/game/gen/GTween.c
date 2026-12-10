@@ -477,7 +477,7 @@ TargetProxy *GTween_get_proxy(GTween *self)
 {
 	AS3_SELF(self);
 	if (self->_proxy == NULL) {
-		AS3_STORE_WB(TargetProxy *, self->_proxy, TargetProxy_new(self));
+		AS3_STORE_FIELD(TargetProxy *, self, self->_proxy, TargetProxy_new(self));
 	}
 	return self->_proxy;
 	return NULL;

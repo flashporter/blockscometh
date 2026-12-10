@@ -47,7 +47,7 @@ Label *Label_new(DisplayObjectContainer *param1, Number param2, Number param3, c
 	self->_height = 0;
 	self->_width = 0;
 	self->_tag = (-1);
-	AS3_STORE_WB(const char *, self->_text, "");
+	AS3_STORE_FIELD(const char *, self, self->_text, "");
 	self->_autoSize = true;
 	Label_ctor(self, param1, param2, param3, param4);
 	return self;
@@ -63,7 +63,7 @@ void Label_addChildren(Label *self)
 {
 	AS3_SELF(self);
 	self->_height = 18;
-	AS3_STORE_WB(TextField *, self->_tf, TextField_new());
+	AS3_STORE_FIELD(TextField *, self, self->_tf, TextField_new());
 	V_DisplayObject_set_height(self->_tf, self->_height);
 	AS3_NN(TextField *, self->_tf)->embedFonts = Style_embedFonts;
 	AS3_NN(TextField *, self->_tf)->selectable = false;
@@ -128,9 +128,9 @@ bool Label_get_autoSize(Label *self)
 void Label_set_text(Label *self, const char *param1)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(const char *, self->_text, param1);
+	AS3_STORE_FIELD(const char *, self, self->_text, param1);
 	if (self->_text == NULL) {
-		AS3_STORE_WB(const char *, self->_text, "");
+		AS3_STORE_FIELD(const char *, self, self->_text, "");
 	}
 	Component_invalidate((Component *)self);
 }

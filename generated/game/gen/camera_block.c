@@ -47,7 +47,7 @@ camera_block *camera_block_new(int32_t param1, int32_t param2, FlxSprite *param3
 	self->_bakedRotation = NAN;
 	self->_alpha = NAN;
 	self->_frameTimer = NAN;
-	AS3_STORE_WB(FlxSprite *, self->_followObject, NULL);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_followObject, NULL);
 	camera_block_ctor(self, param1, param2, param3);
 	return self;
 }
@@ -55,7 +55,7 @@ camera_block *camera_block_new(int32_t param1, int32_t param2, FlxSprite *param3
 void camera_block_ctor(camera_block *self, int32_t param1, int32_t param2, FlxSprite *param3)
 {
 	SUPER(FlxSprite_ctor((FlxSprite *)self, param1, param2, NULL));
-	AS3_STORE_WB(FlxSprite *, self->_followObject, param3);
+	AS3_STORE_FIELD(FlxSprite *, self, self->_followObject, param3);
 }
 
 void camera_block_update(camera_block *self)

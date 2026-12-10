@@ -53,19 +53,19 @@ void FlxButton_ctor(FlxButton *self, int32_t param1, int32_t param2, Any param3)
 	self->y = param2;
 	self->width = 100;
 	self->height = 20;
-	AS3_STORE_WB(FlxSprite *, self->_off, FlxSprite_createGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), AS3_UINT(self->width), AS3_UINT(self->height), 4286545791u, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_off, FlxSprite_createGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), AS3_UINT(self->width), AS3_UINT(self->height), 4286545791u, false, NULL));
 	V_FlxObject_set_solid(self->_off, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_off, true);
-	AS3_STORE_WB(FlxSprite *, self->_on, FlxSprite_createGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), AS3_UINT(self->width), AS3_UINT(self->height), 4294967295u, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_on, FlxSprite_createGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), AS3_UINT(self->width), AS3_UINT(self->height), 4294967295u, false, NULL));
 	V_FlxObject_set_solid(self->_on, false);
 	FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_on, true);
-	AS3_STORE_WB(FlxText *, self->_offT, NULL);
-	AS3_STORE_WB(FlxText *, self->_onT, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->_offT, NULL);
+	AS3_STORE_FIELD(FlxText *, self, self->_onT, NULL);
 	AS3_STORE_WB_ANY(self->_callback, param3);
 	self->_onToggle = false;
 	self->_pressed = false;
 	self->_initialized = false;
-	AS3_STORE_WB(FlxPoint *, self->_sf, NULL);
+	AS3_STORE_FIELD(FlxPoint *, self, self->_sf, NULL);
 }
 
 void FlxButton_onMouseUp(FlxButton *self, MouseEvent *param1)
@@ -137,14 +137,14 @@ bool FlxButton_get_on(FlxButton *self)
 FlxButton *FlxButton_loadGraphic(FlxButton *self, FlxSprite *param1, FlxSprite *param2)
 {
 	AS3_SELF(self);
-	AS3_STORE_WB(FlxSprite *, self->_off, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_off, (FlxObject *)param1), FlxSprite));
+	AS3_STORE_FIELD(FlxSprite *, self, self->_off, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_off, (FlxObject *)param1), FlxSprite));
 	if (param2 == NULL) {
 		if (self->_on != self->_off) {
 			FlxGroup_remove((FlxGroup *)self, (FlxObject *)self->_on, false);
 		}
-		AS3_STORE_WB(FlxSprite *, self->_on, self->_off);
+		AS3_STORE_FIELD(FlxSprite *, self, self->_on, self->_off);
 	} else {
-		AS3_STORE_WB(FlxSprite *, self->_on, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_on, (FlxObject *)param2), FlxSprite));
+		AS3_STORE_FIELD(FlxSprite *, self, self->_on, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_on, (FlxObject *)param2), FlxSprite));
 	}
 	V_FlxObject_set_solid(self->_on, (V_FlxObject_set_solid(self->_off, false), false));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->_off)->scrollFactor, self->scrollFactor);
@@ -161,19 +161,19 @@ FlxButton *FlxButton_loadText(FlxButton *self, FlxText *param1, FlxText *param2)
 	AS3_SELF(self);
 	if (param1 != NULL) {
 		if (self->_offT == NULL) {
-			AS3_STORE_WB(FlxText *, self->_offT, param1);
+			AS3_STORE_FIELD(FlxText *, self, self->_offT, param1);
 			FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_offT, false);
 		} else {
-			AS3_STORE_WB(FlxText *, self->_offT, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_offT, (FlxObject *)param1), FlxText));
+			AS3_STORE_FIELD(FlxText *, self, self->_offT, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_offT, (FlxObject *)param1), FlxText));
 		}
 	}
 	if (param2 == NULL) {
-		AS3_STORE_WB(FlxText *, self->_onT, self->_offT);
+		AS3_STORE_FIELD(FlxText *, self, self->_onT, self->_offT);
 	} else if (self->_onT == NULL) {
-		AS3_STORE_WB(FlxText *, self->_onT, param2);
+		AS3_STORE_FIELD(FlxText *, self, self->_onT, param2);
 		FlxGroup_add((FlxGroup *)self, (FlxObject *)self->_onT, false);
 	} else {
-		AS3_STORE_WB(FlxText *, self->_onT, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_onT, (FlxObject *)param2), FlxText));
+		AS3_STORE_FIELD(FlxText *, self, self->_onT, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_onT, (FlxObject *)param2), FlxText));
 	}
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxText *, self->_offT)->scrollFactor, self->scrollFactor);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxText *, self->_onT)->scrollFactor, self->scrollFactor);

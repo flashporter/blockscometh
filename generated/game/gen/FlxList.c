@@ -16,8 +16,8 @@ FlxList *FlxList_new(void)
 void FlxList_ctor(FlxList *self)
 {
 	/* super() */ (void)0;
-	AS3_STORE_WB(FlxObject *, self->object, NULL);
-	AS3_STORE_WB(FlxList *, self->next, NULL);
+	AS3_STORE_FIELD(FlxObject *, self, self->object, NULL);
+	AS3_STORE_FIELD(FlxList *, self, self->next, NULL);
 }
 
 void FlxList_static_init(void)
