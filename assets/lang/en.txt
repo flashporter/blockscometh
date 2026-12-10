@@ -1,0 +1,8 @@
+BlocksGameScreen.showGameOver#10	PRESS START TO RESTART
+BlocksGameScreen.showGameOver#13	PRESS START TO RESTART
+BlocksGameScreen.update#3	PRESS START TO RESTART
+BlocksGameScreen.update#4	PRESS START TO RESTART
+titleScreen.create#3	PRESS START TO PLAY
+titleScreen.create#6	PRESS START TO PLAY
+titleScreen.update#3	Press START To Play
+titleScreen.update#4	Press START To Play

@@ -468,13 +468,13 @@ Any BlocksGameScreen_showGameOver(BlocksGameScreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->restartGameShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->restartGameShadow, "system", 8, 0, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->restartGameShadow);
-	FlxText_set_text(self->restartGameShadow, "PRESS START TO RESTART");
+	FlxText_set_text(self->restartGameShadow, NativeText_lang("BlocksGameScreen.showGameOver#10", "SPACE BAR TO RESTART"));
 	AS3_STORE_FIELD(FlxText *, self, self->restartGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 50)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->restartGame)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->restartGame)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->restartGame, "system", 8, 268435455, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->restartGame);
-	FlxText_set_text(self->restartGame, "PRESS START TO RESTART");
+	FlxText_set_text(self->restartGame, NativeText_lang("BlocksGameScreen.showGameOver#13", "SPACE BAR TO RESTART"));
 	BlocksGameScreen_fadeStart((BlocksGameScreen *)self, any_obj(NULL));
 	return ANY_UNDEF;
 }
@@ -742,8 +742,8 @@ void BlocksGameScreen_update(BlocksGameScreen *self)
 			FlxText_set_text(self->restartGameShadow, "UPLOADING SCORE...");
 			FlxText_set_text(self->restartGame, "UPLOADING SCORE...");
 		} else {
-			FlxText_set_text(self->restartGameShadow, "PRESS START TO RESTART");
-			FlxText_set_text(self->restartGame, "PRESS START TO RESTART");
+			FlxText_set_text(self->restartGameShadow, NativeText_lang("BlocksGameScreen.update#3", "SPACE BAR TO RESTART"));
+			FlxText_set_text(self->restartGame, NativeText_lang("BlocksGameScreen.update#4", "SPACE BAR TO RESTART"));
 		}
 		if ((FlxKeyboard_justPressed((FlxKeyboard *)FlxG_keys, "SPACE") && !self->waitingForVariable) && !(any_to_bool(self->restartRequested))) {
 			AS3_NN(FlxInputText *, self->initialsInput)->visible = false;

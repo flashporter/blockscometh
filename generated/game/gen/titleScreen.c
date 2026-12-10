@@ -168,8 +168,8 @@ void titleScreen_update(titleScreen *self)
 		FlxText_set_text(self->startGameShadow, "Loading Highscores. Please Wait ...");
 		FlxText_set_text(self->startGame, "Loading Highscores. Please Wait ...");
 	} else {
-		FlxText_set_text(self->startGameShadow, "Press START To Play");
-		FlxText_set_text(self->startGame, "Press START To Play");
+		FlxText_set_text(self->startGameShadow, NativeText_lang("titleScreen.update#3", "Press Space Bar To Start"));
+		FlxText_set_text(self->startGame, NativeText_lang("titleScreen.update#4", "Press Space Bar To Start"));
 	}
 	if (((FlxKeyboard_justPressed((FlxKeyboard *)FlxG_keys, "SPACE") && !self->waitingForVariable) && !self->playRequested) && !self->creditsRequested) {
 		self->playRequested = true;
@@ -276,13 +276,13 @@ void titleScreen_create(titleScreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGameShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->startGameShadow, "system", 8, 0, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->startGameShadow);
-	FlxText_set_text(self->startGameShadow, "PRESS START TO PLAY");
+	FlxText_set_text(self->startGameShadow, NativeText_lang("titleScreen.create#3", "SPACE BAR TO START"));
 	AS3_STORE_FIELD(FlxText *, self, self->startGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 51)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGame)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGame)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->startGame, "system", 8, 268435455, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->startGame);
-	FlxText_set_text(self->startGame, "PRESS START TO PLAY");
+	FlxText_set_text(self->startGame, NativeText_lang("titleScreen.create#6", "SPACE BAR TO START"));
 	AS3_STORE_FIELD(FlxText *, self, self->controlesGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 20) + 1)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGameShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGameShadow)->scrollFactor)->x = 0;
