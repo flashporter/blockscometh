@@ -1,0 +1,13 @@
+{
+ "why": "the console's wording of the game's own texts (tools/as2c/lang.py; was port/texts.json): the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+ "code": {
+  "BlocksGameScreen.showGameOver#10": "PRESS START TO RESTART",
+  "BlocksGameScreen.showGameOver#13": "PRESS START TO RESTART",
+  "BlocksGameScreen.update#3": "PRESS START TO RESTART",
+  "BlocksGameScreen.update#4": "PRESS START TO RESTART",
+  "titleScreen.create#3": "PRESS START TO PLAY",
+  "titleScreen.create#6": "PRESS START TO PLAY",
+  "titleScreen.update#3": "Press START To Play",
+  "titleScreen.update#4": "Press START To Play"
+ }
+}

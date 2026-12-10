@@ -1,0 +1,13 @@
+{
+ "why": "the code's text of each id the tables name, written by port.py lang-scan: do not edit",
+ "code": {
+  "BlocksGameScreen.showGameOver#10": "SPACE BAR TO RESTART",
+  "BlocksGameScreen.showGameOver#13": "SPACE BAR TO RESTART",
+  "BlocksGameScreen.update#3": "SPACE BAR TO RESTART",
+  "BlocksGameScreen.update#4": "SPACE BAR TO RESTART",
+  "titleScreen.create#3": "SPACE BAR TO START",
+  "titleScreen.create#6": "SPACE BAR TO START",
+  "titleScreen.update#3": "Press Space Bar To Start",
+  "titleScreen.update#4": "Press Space Bar To Start"
+ }
+}
