@@ -76,7 +76,7 @@ void FlxPreloader_ctor(FlxPreloader *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
 			FlxG_debug = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)e));
@@ -206,7 +206,7 @@ void FlxPreloader_create(FlxPreloader *self)
 	self->_width = AS3_UINT(((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageWidth) / (AS3_NN(Sprite *, self->_buffer)->scaleX)));
 	self->_height = AS3_UINT(((Number)(AS3_NN(Stage *, DisplayObject_get_stage((DisplayObject *)self))->stageHeight) / (AS3_NN(Sprite *, self->_buffer)->scaleY)));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)Bitmap_new(BitmapData_new((int32_t)(self->_width), (int32_t)(self->_height), false, 13406), "auto", false));
-	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->ImgLogoLight, 0, NULL)));
+	_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->ImgLogoLight, 0, NULL), &Bitmap_class);
 	AS3_NN(Bitmap *, _loc1_)->smoothing = true;
 	V_DisplayObject_set_width((DisplayObject *)_loc1_, (V_DisplayObject_set_height((DisplayObject *)_loc1_, (Number)(self->_height)), (Number)(self->_height)));
 	AS3_NN(Bitmap *, _loc1_)->x = ((Number)((self->_width - V_DisplayObject_get_width(_loc1_))) / 2);
@@ -224,19 +224,19 @@ void FlxPreloader_create(FlxPreloader *self)
 	AS3_NN(TextField *, self->_text)->y = (AS3_NN(Bitmap *, self->_bmpBar)->y - 11);
 	V_DisplayObject_set_width(self->_text, 80);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_text);
-	AS3_STORE_FIELD(Bitmap *, self, self->_logo, ((Bitmap *)any_to_obj(as3_newv(self->ImgLogo, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_logo, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgLogo, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_logo)->scaleX = (AS3_NN(Bitmap *, self->_logo)->scaleY = ((Number)self->_height / 8));
 	AS3_NN(Bitmap *, self->_logo)->x = ((Number)((self->_width - V_DisplayObject_get_width(self->_logo))) / 2);
 	AS3_NN(Bitmap *, self->_logo)->y = ((Number)((self->_height - V_DisplayObject_get_height(self->_logo))) / 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_logo);
-	AS3_STORE_FIELD(Bitmap *, self, self->_logoGlow, ((Bitmap *)any_to_obj(as3_newv(self->ImgLogo, 0, NULL))));
+	AS3_STORE_FIELD(Bitmap *, self, self->_logoGlow, AS3_ANY_TO(Bitmap *, as3_newv(self->ImgLogo, 0, NULL), &Bitmap_class));
 	AS3_NN(Bitmap *, self->_logoGlow)->smoothing = true;
 	AS3_STORE_WB(const char *, AS3_NN(Bitmap *, self->_logoGlow)->blendMode, "screen");
 	AS3_NN(Bitmap *, self->_logoGlow)->scaleX = (AS3_NN(Bitmap *, self->_logoGlow)->scaleY = ((Number)self->_height / 8));
 	AS3_NN(Bitmap *, self->_logoGlow)->x = ((Number)((self->_width - V_DisplayObject_get_width(self->_logoGlow))) / 2);
 	AS3_NN(Bitmap *, self->_logoGlow)->y = ((Number)((self->_height - V_DisplayObject_get_height(self->_logoGlow))) / 2);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self->_buffer, (DisplayObject *)self->_logoGlow);
-	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->ImgLogoCorners, 0, NULL)));
+	_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->ImgLogoCorners, 0, NULL), &Bitmap_class);
 	AS3_NN(Bitmap *, _loc1_)->smoothing = true;
 	V_DisplayObject_set_width((DisplayObject *)_loc1_, (Number)(self->_width));
 	V_DisplayObject_set_height((DisplayObject *)_loc1_, (Number)(self->_height));

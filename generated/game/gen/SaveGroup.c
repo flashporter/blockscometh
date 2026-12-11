@@ -147,10 +147,10 @@ SaveRating *SaveGroup_getRating(SaveGroup *self, Any param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_ratings)->length) {
 		if ((((any_is_uint(param1) || any_is_int(param1)) || any_is_num(param1))) && any_eq(dyn_get_site(&_dx18, &SaveGroup_class, List_get(self->_ratings, (int32_t)(_loc2_)), "rating_id"), param1)) {
-			return ((SaveRating *)List_getObj(self->_ratings, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveRating *, List_get(self->_ratings, (int32_t)(_loc2_)), List_getObj(self->_ratings, (int32_t)(_loc2_)), &SaveRating_class);
 		}
 		if (any_eq(dyn_get_site(&_dx19, &SaveGroup_class, List_get(self->_ratings, (int32_t)(_loc2_)), "name"), param1)) {
-			return ((SaveRating *)List_getObj(self->_ratings, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveRating *, List_get(self->_ratings, (int32_t)(_loc2_)), List_getObj(self->_ratings, (int32_t)(_loc2_)), &SaveRating_class);
 		}
 		_loc2_++;
 	}
@@ -165,7 +165,7 @@ SaveRating *SaveGroup_getRatingID(SaveGroup *self, uint32_t param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_ratings)->length) {
 		if (any_eq(dyn_get_site(&_dx20, &SaveGroup_class, List_get(self->_ratings, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return ((SaveRating *)List_getObj(self->_ratings, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveRating *, List_get(self->_ratings, (int32_t)(_loc2_)), List_getObj(self->_ratings, (int32_t)(_loc2_)), &SaveRating_class);
 		}
 		_loc2_++;
 	}
@@ -180,7 +180,7 @@ SaveRating *SaveGroup_getRatingName(SaveGroup *self, const char *param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_ratings)->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx21, &SaveGroup_class, List_get(self->_ratings, (int32_t)(_loc2_)), "name")), param1)) {
-			return ((SaveRating *)List_getObj(self->_ratings, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveRating *, List_get(self->_ratings, (int32_t)(_loc2_)), List_getObj(self->_ratings, (int32_t)(_loc2_)), &SaveRating_class);
 		}
 		_loc2_++;
 	}
@@ -201,10 +201,10 @@ SaveKey *SaveGroup_getKey(SaveGroup *self, Any param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_keys)->length) {
 		if ((((any_is_num(param1) || any_is_uint(param1)) || any_is_int(param1))) && any_eq(dyn_get_site(&_dx22, &SaveGroup_class, List_get(self->_keys, (int32_t)(_loc2_)), "key_id"), param1)) {
-			return ((SaveKey *)List_getObj(self->_keys, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveKey *, List_get(self->_keys, (int32_t)(_loc2_)), List_getObj(self->_keys, (int32_t)(_loc2_)), &SaveKey_class);
 		}
 		if (any_eq(dyn_get_site(&_dx23, &SaveGroup_class, List_get(self->_keys, (int32_t)(_loc2_)), "key_name"), param1)) {
-			return ((SaveKey *)List_getObj(self->_keys, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveKey *, List_get(self->_keys, (int32_t)(_loc2_)), List_getObj(self->_keys, (int32_t)(_loc2_)), &SaveKey_class);
 		}
 		_loc2_++;
 	}
@@ -219,7 +219,7 @@ SaveKey *SaveGroup_getKeyID(SaveGroup *self, uint32_t param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_keys)->length) {
 		if (any_eq(dyn_get_site(&_dx24, &SaveGroup_class, List_get(self->_keys, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return ((SaveKey *)List_getObj(self->_keys, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveKey *, List_get(self->_keys, (int32_t)(_loc2_)), List_getObj(self->_keys, (int32_t)(_loc2_)), &SaveKey_class);
 		}
 		_loc2_++;
 	}
@@ -246,7 +246,7 @@ SaveKey *SaveGroup_getKeyName(SaveGroup *self, const char *param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, self->_keys)->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx25, &SaveGroup_class, List_get(self->_keys, (int32_t)(_loc2_)), "name")), param1)) {
-			return ((SaveKey *)List_getObj(self->_keys, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveKey *, List_get(self->_keys, (int32_t)(_loc2_)), List_getObj(self->_keys, (int32_t)(_loc2_)), &SaveKey_class);
 		}
 		_loc2_++;
 	}

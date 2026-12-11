@@ -53,7 +53,7 @@ bool FlxSave_forceSave(FlxSave *self, uint32_t volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			FlxG_log(any_str("WARNING: There was a problem flushing\nthe shared object data from FlxSave."));
 			return false;
@@ -85,7 +85,7 @@ bool FlxSave_bind(FlxSave *self, const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			FlxG_log(any_str("WARNING: There was a problem binding to\nthe shared object data from FlxSave."));
 			AS3_STORE_FIELD(const char *, self, self->name, NULL);

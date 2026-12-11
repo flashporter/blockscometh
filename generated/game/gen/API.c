@@ -500,12 +500,12 @@ void API_connect(LoaderInfo *volatile param1, const char *volatile param2, const
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
 			if (any_to_bool(AS3_NN(LoaderInfo *, loaderInfo)->loader)) {
-				loaderInfo = ((LoaderInfo *)any_to_obj(dyn_get_site(&_dx1, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo")));
+				loaderInfo = AS3_ANY_TO(LoaderInfo *, dyn_get_site(&_dx1, &API_class, AS3_NN(LoaderInfo *, loaderInfo)->loader, "loaderInfo"), &LoaderInfo_class);
 			}
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -654,7 +654,7 @@ ScoreBoard *API_getScoreBoard(const char *param1)
 	for (_l1 = API__scoreboards, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((ScoreBoard *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(ScoreBoard *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ScoreBoard_class);
 		if (as3_streq(ScoreBoard_get_name(_loc2_), param1)) {
 			return _loc2_;
 		}
@@ -672,7 +672,7 @@ ScoreBoard *API_getScoreBoardById(uint32_t param1)
 	for (_l1 = API__scoreboards, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((ScoreBoard *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(ScoreBoard *, List_get(_l1, _i1), List_getObj(_l1, _i1), &ScoreBoard_class);
 		if (ScoreBoard_get_id(_loc2_) == param1) {
 			return _loc2_;
 		}
@@ -798,7 +798,7 @@ Medal *API_getMedalById(uint32_t param1)
 	for (_l1 = API__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((Medal *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(Medal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Medal_class);
 		if (Medal_get_id(_loc2_) == param1) {
 			return _loc2_;
 		}
@@ -816,7 +816,7 @@ Medal *API_getMedal(const char *param1)
 	for (_l1 = API__medals, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc2_ = ((Medal *)List_getObj(_l1, _i1));
+		_loc2_ = AS3_ITEM_TO(Medal *, List_get(_l1, _i1), List_getObj(_l1, _i1), &Medal_class);
 		if (as3_streq(Medal_get_name(_loc2_), param1)) {
 			return _loc2_;
 		}
@@ -910,13 +910,13 @@ void API_saveLocal(const char *volatile param1, Any volatile param2, uint32_t vo
 			if (!(any_to_bool(Dict_get(API_sharedObjects, any_str(save_id))))) {
 				_t2 = API_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", as3_num_str(API__trackerId), "_", save_id), NULL, false)), Dict_set(_t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = ((SharedObject *)any_to_obj(Dict_get(API_sharedObjects, any_str(save_id))));
+			sharedObj = AS3_ANY_TO(SharedObject *, Dict_get(API_sharedObjects, any_str(save_id)), &SharedObject_class);
 			_t5 = AS3_NN(SharedObject *, sharedObj)->data, _t6 = save_id, _t7 = API_encodeData(save_data), dyn_index_set_in(&API_class, _t5, any_str(_t6), any_str(_t7));
 			SharedObject_flush((SharedObject *)sharedObj, 0);
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			API_sendWarning(AS3_CAT("saveLocal ERROR: ", as3_obj_str(e)), NULL);
 		}
@@ -944,7 +944,7 @@ Any API_loadLocal(const char *volatile param1)
 			if (!(any_to_bool(Dict_get(API_sharedObjects, any_str(save_id))))) {
 				_t2 = API_sharedObjects, _t3 = save_id, _t4 = ((SharedObject_inited ? (void)0 : SharedObject_static_init()), SharedObject_getLocal(AS3_CAT("ng_ap_secure_", as3_num_str(API__trackerId), "_", save_id), NULL, false)), Dict_set(_t2, any_str(_t3), any_obj(_t4));
 			}
-			sharedObj = ((SharedObject *)any_to_obj(Dict_get(API_sharedObjects, any_str(save_id))));
+			sharedObj = AS3_ANY_TO(SharedObject *, Dict_get(API_sharedObjects, any_str(save_id)), &SharedObject_class);
 			if (((sharedObj != NULL) && any_to_bool(AS3_NN(SharedObject *, sharedObj)->data)) && any_to_bool(dyn_index_in(&API_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id)))) {
 				{ Any _ret = API_decodeData(any_coerce_str(dyn_index_in(&API_class, AS3_NN(SharedObject *, sharedObj)->data, any_str(save_id))));
 				as3_try_leave();
@@ -956,7 +956,7 @@ Any API_loadLocal(const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			API_sendWarning(AS3_CAT("loadLocal ERROR: ", as3_obj_str(e)), NULL);
 		}
@@ -1048,7 +1048,7 @@ SaveGroup *API_getSaveGroupById(uint32_t param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, API__saveGroups)->length) {
 		if (any_eq(dyn_get_site(&_dx32, &API_class, List_get(API__saveGroups, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return ((SaveGroup *)List_getObj(API__saveGroups, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveGroup *, List_get(API__saveGroups, (int32_t)(_loc2_)), List_getObj(API__saveGroups, (int32_t)(_loc2_)), &SaveGroup_class);
 		}
 		_loc2_++;
 	}
@@ -1066,7 +1066,7 @@ SaveGroup *API_getSaveGroup(const char *param1)
 	_loc2_ = 0;
 	while (_loc2_ < AS3_NN(As3List *, API__saveGroups)->length) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx33, &API_class, List_get(API__saveGroups, (int32_t)(_loc2_)), "name")), param1)) {
-			return ((SaveGroup *)List_getObj(API__saveGroups, (int32_t)(_loc2_)));
+			return AS3_ITEM_TO(SaveGroup *, List_get(API__saveGroups, (int32_t)(_loc2_)), List_getObj(API__saveGroups, (int32_t)(_loc2_)), &SaveGroup_class);
 		}
 		_loc2_++;
 	}
@@ -1111,7 +1111,7 @@ void API_lookupSaveFiles(SaveGroup *param1)
 	Any _t1;
 	Any _t2;
 	Any _t3;
-	_loc2_ = ((SaveGroupQuery *)any_to_obj(SaveGroup_getQuery((SaveGroup *)param1, false)));
+	_loc2_ = AS3_ANY_TO(SaveGroupQuery *, SaveGroup_getQuery((SaveGroup *)param1, false), &SaveGroupQuery_class);
 	_t3 = (_t1 = any_num(API_publisher_id), _t2 = any_num(SaveGroup_get_id(param1)), any_obj(Dict_of(3, "publisher_id", _t1, "group_id", _t2, "query", SaveGroupQuery_toObject((SaveGroupQuery *)_loc2_)))), API_sendCommand("lookupSaveFiles", _t3, false, any_obj(NULL), any_obj(_loc2_));
 }
 
@@ -1188,7 +1188,7 @@ void API_loadFilesByDate(const char *param1, bool param2, const char *param3, An
 	_loc5_ = API_getSaveGroup(param1);
 	if (!(_loc5_ != NULL)) {
 		_loc7_ = any_obj(APIError_new(any_str("QUERY_INCOMPLETE"), "The query could not be preformed, check the spelling of your save group name."));
-		API_sendError(any_obj(Dict_of(1, "command_id", any_str("loadFilesByDate"))), ((APIError *)any_to_obj(_loc7_)));
+		API_sendError(any_obj(Dict_of(1, "command_id", any_str("loadFilesByDate"))), AS3_ANY_TO(APIError *, _loc7_, &APIError_class));
 		return;
 	}
 	_loc6_ = SaveGroup_newQuery((SaveGroup *)_loc5_);
@@ -1208,7 +1208,7 @@ void API_loadFilesByViews(const char *param1, bool param2, const char *param3, A
 	_loc5_ = API_getSaveGroup(param1);
 	if (!(_loc5_ != NULL)) {
 		_loc7_ = any_obj(APIError_new(any_str("QUERY_INCOMPLETE"), "The query could not be preformed, check the spelling of your save group name."));
-		API_sendError(any_obj(Dict_of(1, "command_id", any_str("loadFilesByViews"))), ((APIError *)any_to_obj(_loc7_)));
+		API_sendError(any_obj(Dict_of(1, "command_id", any_str("loadFilesByViews"))), AS3_ANY_TO(APIError *, _loc7_, &APIError_class));
 		return;
 	}
 	_loc6_ = SaveGroup_newQuery((SaveGroup *)_loc5_);
@@ -1228,7 +1228,7 @@ void API_loadFilesByRating(const char *param1, const char *param2, bool param3, 
 	_loc6_ = API_getSaveGroup(param1);
 	if (!(_loc6_ != NULL)) {
 		_loc8_ = any_obj(APIError_new(any_str("QUERY_INCOMPLETE"), "The query could not be preformed, check the spelling of your save group name."));
-		API_sendError(any_obj(Dict_of(1, "command_id", any_str("loadFilesByDate"))), ((APIError *)any_to_obj(_loc8_)));
+		API_sendError(any_obj(Dict_of(1, "command_id", any_str("loadFilesByDate"))), AS3_ANY_TO(APIError *, _loc8_, &APIError_class));
 		return;
 	}
 	_loc7_ = SaveGroup_newQuery((SaveGroup *)_loc6_);
@@ -1535,7 +1535,7 @@ void API_doEvent(Any param1)
 		API_callListener(APIEvent_QUERY_COMPLETE, dyn_bool_site(&_dx223, &API_class, param1, "success"), any_obj(Dict_of(1, "query", dyn_get_site(&_dx224, &API_class, param1, "owner"))));
 		break;
 	case 9:
-		_loc15_ = ((SaveFile *)any_to_obj(dyn_get_site(&_dx225, &API_class, param1, "owner")));
+		_loc15_ = AS3_ANY_TO(SaveFile *, dyn_get_site(&_dx225, &API_class, param1, "owner"), &SaveFile_class);
 		dyn_set_site(&_dx228, &API_class, param1, "success", ((_t11 = dyn_get_site(&_dx226, &API_class, param1, "success")), any_to_bool(_t11) ? any_bool(!(dyn_bool_site(&_dx227, &API_class, param1, "already_voted"))) : _t11));
 		if (dyn_bool_site(&_dx229, &API_class, param1, "success")) {
 			SaveFile_setRating((SaveFile *)_loc15_, dyn_get_site(&_dx230, &API_class, param1, "rating_id"), any_to_num(dyn_get_site(&_dx231, &API_class, param1, "votes")), any_to_num(dyn_get_site(&_dx232, &API_class, param1, "score")));
@@ -1788,7 +1788,7 @@ void API_onCommandComplete(Event *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else

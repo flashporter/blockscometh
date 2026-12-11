@@ -73,7 +73,7 @@ void HB_Data_Engine_saveData(void)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *shardObjectError = ((Error *)any_to_obj(_try1.error));
+			Error *shardObjectError = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)shardObjectError;
 			As3_traceOn ? as3_trace("Failed to save data") : (void)0;
 		}
@@ -164,7 +164,7 @@ void HB_Data_Engine_loadData(void)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *shardObjectError = ((Error *)any_to_obj(_try1.error));
+			Error *shardObjectError = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)shardObjectError;
 			As3_traceOn ? as3_trace("Failed to load save data") : (void)0;
 		}

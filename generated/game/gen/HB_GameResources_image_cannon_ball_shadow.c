@@ -170,7 +170,7 @@ static void HB_GameResources_image_cannon_ball_shadow__IFlexDisplayObject_set_sc
 }
 static AccessibilityProperties *HB_GameResources_image_cannon_ball_shadow__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void HB_GameResources_image_cannon_ball_shadow__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

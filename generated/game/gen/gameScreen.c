@@ -63,7 +63,7 @@ void gameScreen_create(gameScreen *self)
 	Point *_t2;
 	AS3_SELF(self);
 	_loc2_ = NULL;
-	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->background_image, 0, NULL)));
+	_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->background_image, 0, NULL), &Bitmap_class);
 	AS3_STORE_FIELD(FlxSprite *, self, self->backgroundSprite, FlxSprite_new((((Number)HB_SCREEN_WIDTH / 2) - ((Number)(V_DisplayObject_get_width(_loc1_)) / 2)), (((Number)HB_SCREEN_HEIGHT / 2) - ((Number)(V_DisplayObject_get_height(_loc1_)) / 2)), AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->background_image));
 	FlxState_add((FlxState *)self, (FlxObject *)self->backgroundSprite);
 	AS3_STORE_FIELD(FlxSprite *, self, self->cannon_shadow, FlxSprite_new(0, 0, AS3_NN(HB_GameResources *, HB_GameData_GAME_RES)->image_cannon_ball_shadow));

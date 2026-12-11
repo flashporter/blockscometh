@@ -109,7 +109,7 @@ void cannon_ball_update(cannon_ball *self)
 		self->x = self->endPoint->x;
 		self->y = self->endPoint->y;
 		if (!self->isDone) {
-			_loc4_ = ((FlxSprite *)List_getObj(self->smoke, 0));
+			_loc4_ = AS3_ITEM_TO(FlxSprite *, List_get(self->smoke, 0), List_getObj(self->smoke, 0), &FlxSprite_class);
 			AS3_NN(FlxSprite *, _loc4_)->x = (self->endPoint->x - ((Number)(AS3_NN(FlxSprite *, _loc4_)->width) / 4));
 			AS3_NN(FlxSprite *, _loc4_)->y = self->endPoint->y;
 			FlxSprite_play((FlxSprite *)_loc4_, "explode", false);

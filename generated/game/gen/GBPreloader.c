@@ -92,7 +92,7 @@ void GBPreloader_ctor(GBPreloader *self)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
 			HB_DEBUG = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)e));
@@ -218,8 +218,8 @@ void GBPreloader_create(GBPreloader *self)
 	Bitmap *_loc1_ = NULL;
 	const char *_loc2_ = NULL;
 	AS3_SELF(self);
-	_loc1_ = ((Bitmap *)any_to_obj(as3_newv(self->bg, 0, NULL)));
-	AS3_STORE_FIELD(MovieClip *, self, self->m_swf, ((MovieClip *)any_to_obj(as3_newv(self->Swf, 0, NULL))));
+	_loc1_ = AS3_ANY_TO(Bitmap *, as3_newv(self->bg, 0, NULL), &Bitmap_class);
+	AS3_STORE_FIELD(MovieClip *, self, self->m_swf, AS3_ANY_TO(MovieClip *, as3_newv(self->Swf, 0, NULL), &MovieClip_class));
 	AS3_NN(MovieClip *, self->m_swf)->x = 0;
 	if (HB_CPM_ENABLED) {
 		AS3_NN(MovieClip *, self->m_swf)->y = (-135);

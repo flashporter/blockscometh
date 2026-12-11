@@ -624,7 +624,7 @@ void FlxSprite_play(FlxSprite *self, const char *param1, bool param2)
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
 		if (as3_streq(any_to_str(dyn_get_site(&_dx1, NULL, List_get(self->_animations, (int32_t)(_loc4_)), "name")), param1)) {
-			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, ((FlxAnim *)List_getObj(self->_animations, (int32_t)(_loc4_))));
+			AS3_STORE_FIELD(FlxAnim *, self, self->_curAnim, AS3_ITEM_TO(FlxAnim *, List_get(self->_animations, (int32_t)(_loc4_)), List_getObj(self->_animations, (int32_t)(_loc4_)), &FlxAnim_class));
 			if (AS3_NN(FlxAnim *, self->_curAnim)->delay <= 0) {
 				self->finished = true;
 			} else {

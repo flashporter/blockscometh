@@ -88,7 +88,7 @@ void HB_Scene_setNodesLocation(HB_Scene *self, Number param1, Number param2)
 	while (_loc3_ < param2) {
 		_loc4_ = 0;
 		while (_loc4_ < param1) {
-			_loc5_ = ((HB_Node *)any_to_obj(dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(_loc4_))));
+			_loc5_ = AS3_ANY_TO(HB_Node *, dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(_loc4_)), &HB_Node_class);
 			(AS3_NN(HB_Node *, _loc5_)->location)->x = (self->x + ((Number)_loc4_ * self->gridSize));
 			(AS3_NN(HB_Node *, _loc5_)->location)->y = (self->y + ((Number)_loc3_ * self->gridSize));
 			AS3_NN(HB_Node *, _loc5_)->size = self->gridSize;
@@ -119,11 +119,11 @@ void HB_Scene_connectNodes(HB_Scene *self, Number param1, Number param2)
 	while (_loc3_ < param2) {
 		_loc4_ = 0;
 		while (_loc4_ < param1) {
-			_loc5_ = ((HB_Node *)any_to_obj(dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(_loc4_))));
-			_loc8_ = ((HB_Node *)any_to_obj(((_loc3_ > 0) ? dyn_index_in(NULL, List_get(self->grid, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1))), any_num(_loc4_)) : any_obj(NULL))));
-			_loc9_ = ((HB_Node *)any_to_obj(((_loc3_ < (param2 - 1)) ? dyn_index_in(NULL, List_get(self->grid, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1))), any_num(_loc4_)) : any_obj(NULL))));
-			_loc6_ = ((HB_Node *)any_to_obj(((_loc4_ > 0) ? dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(((int64_t)_loc4_ - 1))) : any_obj(NULL))));
-			_loc7_ = ((HB_Node *)any_to_obj(((_loc4_ < (param1 - 1)) ? dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(((int64_t)_loc4_ + 1))) : any_obj(NULL))));
+			_loc5_ = AS3_ANY_TO(HB_Node *, dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(_loc4_)), &HB_Node_class);
+			_loc8_ = AS3_ANY_TO(HB_Node *, ((_loc3_ > 0) ? dyn_index_in(NULL, List_get(self->grid, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1))), any_num(_loc4_)) : any_obj(NULL)), &HB_Node_class);
+			_loc9_ = AS3_ANY_TO(HB_Node *, ((_loc3_ < (param2 - 1)) ? dyn_index_in(NULL, List_get(self->grid, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1))), any_num(_loc4_)) : any_obj(NULL)), &HB_Node_class);
+			_loc6_ = AS3_ANY_TO(HB_Node *, ((_loc4_ > 0) ? dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(((int64_t)_loc4_ - 1))) : any_obj(NULL)), &HB_Node_class);
+			_loc7_ = AS3_ANY_TO(HB_Node *, ((_loc4_ < (param1 - 1)) ? dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(((int64_t)_loc4_ + 1))) : any_obj(NULL)), &HB_Node_class);
 			HB_Node_set_north(_loc5_, _loc8_);
 			HB_Node_set_south(_loc5_, _loc9_);
 			HB_Node_set_west(_loc5_, _loc6_);
@@ -185,7 +185,7 @@ void HB_Scene_render(HB_Scene *self)
 	while (_loc2_ < self->height) {
 		_loc6_ = 0;
 		while (_loc6_ < self->width) {
-			_loc1_ = ((HB_Node *)any_to_obj(dyn_index_in(NULL, List_get(self->grid, _loc2_), any_num(_loc6_))));
+			_loc1_ = AS3_ANY_TO(HB_Node *, dyn_index_in(NULL, List_get(self->grid, _loc2_), any_num(_loc6_)), &HB_Node_class);
 			if (_loc1_ != NULL) {
 				HB_Node_draw((HB_Node *)_loc1_, FlxG_buffer);
 			}

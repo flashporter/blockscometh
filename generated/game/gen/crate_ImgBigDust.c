@@ -170,7 +170,7 @@ static void crate_ImgBigDust__IFlexDisplayObject_set_scaleY(void *self, Number v
 }
 static AccessibilityProperties *crate_ImgBigDust__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void crate_ImgBigDust__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

@@ -393,7 +393,7 @@ void FlxGame_create(FlxGame *self, Event *param1)
 	}
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_soundTray);
 	if (self->_frame != NULL) {
-		_loc10_ = ((Bitmap *)any_to_obj(as3_newv(self->_frame, 0, NULL)));
+		_loc10_ = AS3_ANY_TO(Bitmap *, as3_newv(self->_frame, 0, NULL), &Bitmap_class);
 		AS3_NN(Bitmap *, _loc10_)->scaleX = (Number)(self->_zoom);
 		AS3_NN(Bitmap *, _loc10_)->scaleY = (Number)(self->_zoom);
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)_loc10_);
@@ -408,7 +408,7 @@ void FlxGame_create(FlxGame *self, Event *param1)
 		}
 		FlxGame_showSoundTray((FlxGame *)self, true);
 	}
-	FlxGame_switchState((FlxGame *)self, ((FlxState *)any_to_obj(as3_newv(self->_iState, 0, NULL))));
+	FlxGame_switchState((FlxGame *)self, AS3_ANY_TO(FlxState *, as3_newv(self->_iState, 0, NULL), &FlxState_class));
 	FlxSprite_unsafeBind((FlxSprite *)FlxState_screen, FlxG_buffer);
 	V_EventDispatcher_removeEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxGame_create), false);
 	V_EventDispatcher_addEventListener(self, Event_ENTER_FRAME, any_fn(self, (void *)FlxGame_update), false, 0, false);

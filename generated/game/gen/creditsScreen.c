@@ -105,7 +105,7 @@ void creditsScreen_create(creditsScreen *self)
 	_loc3_ = FlxSprite_new(0, 0, _loc1_);
 	dyn_set_site(&_dx2, &creditsScreen_class, dyn_get_site(&_dx1, &creditsScreen_class, _loc2_, "scrollFactor"), "y", any_num(0));
 	dyn_callv_site(&_dx3, &creditsScreen_class, _loc2_, "loadGraphic", 1, (Any[]){any_obj(_loc3_)});
-	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc2_)));
+	FlxState_add((FlxState *)self, AS3_ANY_TO(FlxObject *, _loc2_, &FlxObject_class));
 	FlxG_play(self->theMusic, 0.5, true);
 	_loc4_ = false;
 	FlxMouse_show((FlxMouse *)FlxG_mouse, NULL, 0, 0);
@@ -115,7 +115,7 @@ void creditsScreen_create(creditsScreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->x = 1;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->y = 1;
 	dyn_callv_site(&_dx6, &creditsScreen_class, _loc5_, "loadGraphic", 1, (Any[]){any_obj(_loc6_)});
-	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc5_)));
+	FlxState_add((FlxState *)self, AS3_ANY_TO(FlxObject *, _loc5_, &FlxObject_class));
 	if (HB_IS_GAME_BUTLER) {
 		_loc7_ = FlxSprite_new(0, 0, self->ImgGB);
 		_loc8_ = any_obj(FlxButton_new(AS3_INT(((((Number)FlxG_width / 2) - ((Number)(AS3_NN(FlxSprite *, _loc7_)->width) / 2)) + 80)), AS3_INT(((FlxG_height - AS3_NN(FlxSprite *, _loc7_)->height) - 10)), any_fn(self, (void *)creditsScreen_moreButtonPress)));
@@ -123,7 +123,7 @@ void creditsScreen_create(creditsScreen *self)
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc7_)->scale)->x = 1;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc7_)->scale)->y = 1;
 		dyn_callv_site(&_dx9, &creditsScreen_class, _loc8_, "loadGraphic", 1, (Any[]){any_obj(_loc7_)});
-		FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc8_)));
+		FlxState_add((FlxState *)self, AS3_ANY_TO(FlxObject *, _loc8_, &FlxObject_class));
 	}
 	AS3_STORE_FIELD(MovieClip *, self, self->animations, ((MovieClip *)any_cast(as3_newv(self->trans, 0, NULL), &MovieClip_class)));
 	V_EventDispatcher_addEventListener(self->animations, Event_COMPLETE, any_fn(self, (void *)creditsScreen_onComplete), false, 0, false);

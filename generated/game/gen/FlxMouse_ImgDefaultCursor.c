@@ -170,7 +170,7 @@ static void FlxMouse_ImgDefaultCursor__IFlexDisplayObject_set_scaleY(void *self,
 }
 static AccessibilityProperties *FlxMouse_ImgDefaultCursor__IFlexDisplayObject_get_accessibilityProperties(void *self)
 {
-	return ((AccessibilityProperties *)any_to_obj(((DisplayObject *)self)->accessibilityProperties));
+	return AS3_ANY_TO(AccessibilityProperties *, ((DisplayObject *)self)->accessibilityProperties, &AccessibilityProperties_class);
 }
 static void FlxMouse_ImgDefaultCursor__IFlexDisplayObject_set_scrollRect(void *self, Rectangle *v)
 {

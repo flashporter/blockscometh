@@ -150,7 +150,7 @@ void FlashAd_set_showBackground(FlashAd *self, bool param1)
 	self->_showBackground = param1;
 	if (self->background != NULL) {
 		AS3_NN(MovieClip *, self->background)->visible = param1;
-		DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj((param1 ? dyn_get_site(&_dx7, &FlashAd_class, any_obj(self->background), "adMask") : any_obj(NULL)))));
+		DisplayObject_set_mask((DisplayObject *)self->_adRect, AS3_ANY_TO(DisplayObject *, (param1 ? dyn_get_site(&_dx7, &FlashAd_class, any_obj(self->background), "adMask") : any_obj(NULL)), &DisplayObject_class));
 	}
 }
 
@@ -171,7 +171,7 @@ void FlashAd_removeAd(FlashAd *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try1.error));
+				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 				(void)e;
 			}
 			else
@@ -194,7 +194,7 @@ void FlashAd_removeAd(FlashAd *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try2.error));
+				Error *e = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)e;
 			}
 			else
@@ -211,7 +211,7 @@ void FlashAd_removeAd(FlashAd *self)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try3.error));
+				Error *e = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 				(void)e;
 				Loader_unload((Loader *)self->_ad);
 			}
@@ -267,7 +267,7 @@ void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = ((Error *)any_to_obj(_try1.error));
+			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
 			FlashAd_onAdError((FlashAd *)self, NULL);
 		}
@@ -305,7 +305,7 @@ void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 			as3_try_leave();
 		}
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = ((Error *)any_to_obj(_try1.error));
+			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
 		}
 		else
@@ -360,7 +360,7 @@ void FlashAd_onAdLoaded(FlashAd *self, Event *param1)
 	AS3_NN(Sprite *, self->_adRect)->visible = true;
 	if (self->background != NULL) {
 		if (self->_showBackground) {
-			DisplayObject_set_mask((DisplayObject *)self->_adRect, ((DisplayObject *)any_to_obj(dyn_get_site(&_dx26, &FlashAd_class, any_obj(self->background), "adMask"))));
+			DisplayObject_set_mask((DisplayObject *)self->_adRect, AS3_ANY_TO(DisplayObject *, dyn_get_site(&_dx26, &FlashAd_class, any_obj(self->background), "adMask"), &DisplayObject_class));
 		}
 		if (dyn_bool_site(&_dx27, &FlashAd_class, any_obj(self->background), "loadingClip")) {
 			dyn_set_site(&_dx29, &FlashAd_class, dyn_get_site(&_dx28, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(false));
@@ -412,7 +412,7 @@ static void FlashAd_fn1(FlashAd_loadAd_env *_penv, Event *param1)
 static Any FlashAd_fn1_thunk(void *_penv, int argc, const Any *argv)
 {
 	(void)argc, (void)argv;
-	FlashAd_fn1(_penv, (argc > 0 ? ((Event *)any_to_obj(argv[0])) : ((Event *)any_to_obj(ANY_UNDEF))));
+	FlashAd_fn1(_penv, (argc > 0 ? AS3_ANY_TO(Event *, argv[0], &Event_class) : AS3_ANY_TO(Event *, ANY_UNDEF, &Event_class)));
 	return ANY_UNDEF;
 }
 

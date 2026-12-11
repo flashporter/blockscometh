@@ -270,7 +270,7 @@ void titleScreen_create(titleScreen *self)
 	_loc3_ = FlxSprite_new(0, 0, _loc1_);
 	dyn_set_site(&_dx6, &titleScreen_class, dyn_get_site(&_dx5, &titleScreen_class, _loc2_, "scrollFactor"), "y", any_num(0));
 	dyn_callv_site(&_dx7, &titleScreen_class, _loc2_, "loadGraphic", 1, (Any[]){any_obj(_loc3_)});
-	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc2_)));
+	FlxState_add((FlxState *)self, AS3_ANY_TO(FlxObject *, _loc2_, &FlxObject_class));
 	AS3_STORE_FIELD(FlxText *, self, self->startGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 51) + 1)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGameShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGameShadow)->scrollFactor)->x = 0;
@@ -321,14 +321,14 @@ void titleScreen_create(titleScreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc5_)->scale)->x = 1;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc5_)->scale)->y = 1;
 	dyn_callv_site(&_dx10, &titleScreen_class, _loc4_, "loadGraphic", 1, (Any[]){any_obj(_loc5_)});
-	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc4_)));
+	FlxState_add((FlxState *)self, AS3_ANY_TO(FlxObject *, _loc4_, &FlxObject_class));
 	_loc6_ = FlxSprite_new(0, 0, self->ImgMore);
 	_loc7_ = any_obj(FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - ((Number)(AS3_NN(FlxSprite *, _loc6_)->width) / 2))), (int32_t)(uint32_t)(((int64_t)FlxG_height - 85)), any_fn(self, (void *)titleScreen_moreButtonPress)));
 	dyn_set_site(&_dx12, &titleScreen_class, dyn_get_site(&_dx11, &titleScreen_class, _loc7_, "scrollFactor"), "y", any_num(0));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->x = 1;
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc6_)->scale)->y = 1;
 	dyn_callv_site(&_dx13, &titleScreen_class, _loc7_, "loadGraphic", 1, (Any[]){any_obj(_loc6_)});
-	FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc7_)));
+	FlxState_add((FlxState *)self, AS3_ANY_TO(FlxObject *, _loc7_, &FlxObject_class));
 	if (HB_IS_GAME_BUTLER) {
 		_loc9_ = FlxSprite_new(0, 0, self->ImgGB);
 		_loc10_ = any_obj(FlxButton_new(AS3_INT((((Number)FlxG_width / 2) - ((Number)(AS3_NN(FlxSprite *, _loc9_)->width) / 2))), 10, any_fn(self, (void *)titleScreen_moreButtonPress)));
@@ -336,7 +336,7 @@ void titleScreen_create(titleScreen *self)
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc9_)->scale)->x = 1;
 		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc9_)->scale)->y = 1;
 		dyn_callv_site(&_dx16, &titleScreen_class, _loc10_, "loadGraphic", 1, (Any[]){any_obj(_loc9_)});
-		FlxState_add((FlxState *)self, ((FlxObject *)any_to_obj(_loc10_)));
+		FlxState_add((FlxState *)self, AS3_ANY_TO(FlxObject *, _loc10_, &FlxObject_class));
 	}
 	FlxG_play(self->theMusic, 0.5, true);
 	_loc8_ = false;

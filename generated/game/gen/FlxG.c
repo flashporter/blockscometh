@@ -240,7 +240,7 @@ FlxSound *FlxG_play(const void *param1, Number param2, bool param3)
 	if (any_is_null(List_get(FlxG_sounds, (int32_t)(_loc5_)))) {
 		_t1 = FlxG_sounds, _t2 = _loc5_, _t3 = FlxSound_new(), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
 	}
-	_loc6_ = ((FlxSound *)List_getObj(FlxG_sounds, (int32_t)(_loc5_)));
+	_loc6_ = AS3_ITEM_TO(FlxSound *, List_get(FlxG_sounds, (int32_t)(_loc5_)), List_getObj(FlxG_sounds, (int32_t)(_loc5_)), &FlxSound_class);
 	FlxSound_loadEmbedded((FlxSound *)_loc6_, param1, param3);
 	FlxSound_set_volume(_loc6_, param2);
 	FlxSound_play((FlxSound *)_loc6_);
@@ -400,7 +400,7 @@ FlxSound *FlxG_stream(const char *param1, Number param2, bool param3)
 	if (any_is_null(List_get(FlxG_sounds, (int32_t)(_loc5_)))) {
 		_t1 = FlxG_sounds, _t2 = _loc5_, _t3 = FlxSound_new(), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
 	}
-	_loc6_ = ((FlxSound *)List_getObj(FlxG_sounds, (int32_t)(_loc5_)));
+	_loc6_ = AS3_ITEM_TO(FlxSound *, List_get(FlxG_sounds, (int32_t)(_loc5_)), List_getObj(FlxG_sounds, (int32_t)(_loc5_)), &FlxSound_class);
 	FlxSound_loadStream((FlxSound *)_loc6_, param1, param3);
 	FlxSound_set_volume(_loc6_, param2);
 	FlxSound_play((FlxSound *)_loc6_);

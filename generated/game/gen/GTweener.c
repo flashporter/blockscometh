@@ -138,7 +138,7 @@ void GTweener_clearValues(Any volatile param1, Any volatile param2)
 				as3_try_leave();
 			}
 			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *e = ((Error *)any_to_obj(_try2.error));
+				Error *e = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 				(void)e;
 			}
 			else
@@ -172,7 +172,7 @@ GTween *GTweener_getTween(Any param1, const char *param2)
 	_loc4_ = AS3_NN(As3List *, _loc3_)->length;
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		_loc6_ = ((GTween *)List_getObj(_loc3_, (int32_t)(_loc5_)));
+		_loc6_ = AS3_ITEM_TO(GTween *, List_get(_loc3_, (int32_t)(_loc5_)), List_getObj(_loc3_, (int32_t)(_loc5_)), &GTween_class);
 		if (!(isnan(GTween_getValue((GTween *)_loc6_, param2)))) {
 			return _loc6_;
 		}
