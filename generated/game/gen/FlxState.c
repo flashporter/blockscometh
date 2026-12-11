@@ -11,6 +11,7 @@ static const GameVT FlxState_gvt = {
 	.FlxState_render = (void *)FlxState_render,
 	.FlxState_update = (void *)FlxState_update,
 	.FlxState_create = (void *)FlxState_create,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,

@@ -18,6 +18,7 @@ static const GameVT creditsScreen_gvt = {
 	.FlxState_render = (void *)creditsScreen_render,
 	.FlxState_update = (void *)creditsScreen_update,
 	.FlxState_create = (void *)creditsScreen_create,
+	.DisplayObject_sigOf = (void *)Sprite_sigOf,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,

@@ -354,6 +354,7 @@ typedef struct GameVT {
 	void *FlxState_render;
 	void *FlxState_update;
 	void *FlxState_create;
+	void *DisplayObject_sigOf;
 	void *EventDispatcher_addEventListener;
 	void *EventDispatcher_removeEventListener;
 	void *EventDispatcher_eventParent;
@@ -954,6 +955,7 @@ typedef struct GameVT {
 	bool cacheAsBitmap; \
 	DisplayObject *_mask; \
 	DisplayObject *_maskOwner; \
+	bool _maskLayer; \
 	DisplayObjectContainer *_parent; \
 	Number _rotation; \
 	LoaderInfo *loadedBy; \
@@ -1077,6 +1079,8 @@ typedef struct GameVT {
 	int32_t _frames; \
 	bool _listed; \
 	Any _swfShow; \
+	Any _swfDraw; \
+	bool _swfQuiet; \
 	As3List *_labelNames; \
 	As3List *_labelFrames; \
 	Any _scripts; \
@@ -3462,6 +3466,7 @@ struct DisplayObject {
 };
 extern const As3Class DisplayObject_class;
 extern int32_t DisplayObject__instances;
+extern bool DisplayObject_sigBad;
 extern DisplayObjectContainer *DisplayObject_adoptingStage;
 extern const void *DisplayObject_adoptingClass;
 extern LoaderInfo *DisplayObject__swfInfo;
@@ -3496,13 +3501,18 @@ extern Number DisplayObject_measB;
 extern BitmapData *DisplayObject_layerTarget;
 extern As3List *DisplayObject_layerPool;
 extern int32_t DisplayObject_layerUsed;
+extern int32_t DisplayObject_BAKES_PER_FRAME;
+extern int32_t DisplayObject_bakeBudget;
 extern int32_t DisplayObject_layerFrame;
 extern int32_t DisplayObject_CACHE_MAX_PIXELS;
 extern As3List *DisplayObject_IDENTITY_CT;
 DisplayObject *DisplayObject_new(void);
 DisplayObject *DisplayObject_get_mask(DisplayObject *self);
 void DisplayObject_set_mask(DisplayObject *self, DisplayObject *value);
+void DisplayObject_setMaskLayer(DisplayObject *self);
 bool DisplayObject_isMaskObject(DisplayObject *self);
+Number DisplayObject_sigOf(DisplayObject *self, Number h);
+Number DisplayObject_sigBase(DisplayObject *self, Number h);
 void DisplayObject_ctor(DisplayObject *self);
 LoaderInfo *DisplayObject_get_loaderInfo(DisplayObject *self);
 bool DisplayObject_isBroadcast(const char *type);
@@ -3595,7 +3605,12 @@ void DisplayObjectContainer_setChildIndex(DisplayObjectContainer *self, DisplayO
 void DisplayObjectContainer_swapChildrenAt(DisplayObjectContainer *self, int32_t index1, int32_t index2);
 void DisplayObjectContainer_swapChildren(DisplayObjectContainer *self, DisplayObject *child1, DisplayObject *child2);
 bool DisplayObjectContainer_contains(DisplayObjectContainer *self, DisplayObject *child);
+Number DisplayObjectContainer_sigOf(DisplayObjectContainer *self, Number h);
+Number DisplayObjectContainer_sigChildren(DisplayObjectContainer *self, Number h);
+Number DisplayObjectContainer_sigRange(DisplayObjectContainer *self, Number h, int32_t from, int32_t to);
+As3List *DisplayObjectContainer_rangeBounds(DisplayObjectContainer *self, int32_t from, int32_t to);
 void DisplayObjectContainer_renderTree(DisplayObjectContainer *self, BitmapData *target, As3List *m, As3List *ct);
+void DisplayObjectContainer_renderRange(DisplayObjectContainer *self, BitmapData *target, As3List *m, As3List *ct, int32_t from, int32_t to);
 void DisplayObjectContainer_addBounds(DisplayObjectContainer *self, Number a, Number b, Number c, Number d, Number tx, Number ty);
 void DisplayObjectContainer_static_init(void);
 void DisplayObjectContainer_fields(DisplayObjectContainer *self);
@@ -3812,6 +3827,10 @@ int32_t MovieClip_get_framesLoaded(MovieClip *self);
 bool MovieClip_get_isPlaying(MovieClip *self);
 void MovieClip_setTimeline(MovieClip *self, int32_t frames);
 void MovieClip_setSwfTimeline(MovieClip *self, int32_t frames, As3List *labelNames, As3List *labelFrames, Any show);
+void MovieClip_setSwfQuiet(MovieClip *self, bool quiet);
+Number MovieClip_sigOf(MovieClip *self, Number h);
+void MovieClip_setSwfDraw(MovieClip *self, Any draw);
+void MovieClip_renderTree(MovieClip *self, BitmapData *target, As3List *m, As3List *ct);
 void MovieClip_entered(MovieClip *self, int32_t from);
 void MovieClip_runFrameScripts(void);
 void MovieClip_moving(MovieClip *self);
@@ -3876,6 +3895,7 @@ extern const As3Class Sprite_class;
 extern Any Sprite_swfAttach;
 Sprite *Sprite_new(void);
 Graphics *Sprite_get_graphics(Sprite *self);
+Number Sprite_sigOf(Sprite *self, Number h);
 As3List *Sprite_contentRect(Sprite *self);
 void Sprite_renderContent(Sprite *self, BitmapData *target, As3List *m, As3List *ct);
 bool Sprite_pixelContent(Sprite *self);
@@ -7873,6 +7893,18 @@ static inline void *VF_FlxState_create(const void *self)
 {
 	const GameVT *t = self != NULL ? GVT(self) : NULL;
 	return t != NULL && t->FlxState_create != NULL ? t->FlxState_create : (void *)FlxState_create;
+}
+static inline Number V_DisplayObject_sigOf(void *self, Number a0)
+{
+	AS3_SELF(self); /* Flash: TypeError #1009 */
+	const GameVT *t = GVT(self);
+	if (t != NULL && t->DisplayObject_sigOf != NULL) { return ((Number (*)(void *, Number))t->DisplayObject_sigOf)(self, a0); }
+	return DisplayObject_sigOf((DisplayObject *)self, a0);
+}
+static inline void *VF_DisplayObject_sigOf(const void *self)
+{
+	const GameVT *t = self != NULL ? GVT(self) : NULL;
+	return t != NULL && t->DisplayObject_sigOf != NULL ? t->DisplayObject_sigOf : (void *)DisplayObject_sigOf;
 }
 static inline void V_EventDispatcher_addEventListener(void *self, const char *a0, Any a1, bool a2, int32_t a3, bool a4)
 {
