@@ -2,7 +2,7 @@ as2c report
 classes written: 316
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 94
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 100
   Accessibility
   AsyncErrorEvent
   AudioPlaybackMode
@@ -76,6 +76,12 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientation
   StageOrientationEvent
   StageQuality
+  SwfCharacter
+  SwfClip
+  SwfLive
+  SwfPlace
+  SwfShape
+  SwfTimeline
   System
   SystemIdleMode
   TextBlock
