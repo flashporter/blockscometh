@@ -52,6 +52,7 @@ static const GameVT BlocksGameScreen_trans_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -133,7 +134,6 @@ static const As3GcRef BlocksGameScreen_trans_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_trans, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, _cacheBd), 0},
-	{(uint16_t)offsetof(BlocksGameScreen_trans, _cacheM), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, focusRect), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, contextMenu), 1},
@@ -155,7 +155,7 @@ const As3Class BlocksGameScreen_trans_class = {
 	"BlocksGameScreen_trans", &MovieClipLoaderAsset_class, (void *(*)(void))BlocksGameScreen_trans_new,
 	.gvt = &BlocksGameScreen_trans_gvt,
 	.gcRefs = BlocksGameScreen_trans_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 31,
 };
 
 BlocksGameScreen_trans *BlocksGameScreen_trans_new(void)

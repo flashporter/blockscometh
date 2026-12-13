@@ -50,6 +50,7 @@ static const GameVT blockPause_ImgKeyMinus_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef blockPause_ImgKeyMinus_gcRefs[] = {
 	{(uint16_t)offsetof(blockPause_ImgKeyMinus, accessibilityProperties), 1},
 	{(uint16_t)offsetof(blockPause_ImgKeyMinus, scale9Grid), 0},
 	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _cacheBd), 0},
-	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _cacheM), 0},
 	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _ct), 0},
 	{(uint16_t)offsetof(blockPause_ImgKeyMinus, bitmapData), 0},
 	{(uint16_t)offsetof(blockPause_ImgKeyMinus, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class blockPause_ImgKeyMinus_class = {
 	"blockPause_ImgKeyMinus", &BitmapAsset_class, (void *(*)(void))blockPause_ImgKeyMinus_new,
 	.gvt = &blockPause_ImgKeyMinus_gvt,
 	.gcRefs = blockPause_ImgKeyMinus_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 blockPause_ImgKeyMinus *blockPause_ImgKeyMinus_new(void)

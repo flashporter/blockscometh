@@ -21,6 +21,7 @@ static const GameVT Blocks_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef Blocks_gcRefs[] = {
 	{(uint16_t)offsetof(Blocks, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Blocks, scale9Grid), 0},
 	{(uint16_t)offsetof(Blocks, _cacheBd), 0},
-	{(uint16_t)offsetof(Blocks, _cacheM), 0},
 	{(uint16_t)offsetof(Blocks, _ct), 0},
 	{(uint16_t)offsetof(Blocks, focusRect), 1},
 	{(uint16_t)offsetof(Blocks, contextMenu), 1},
@@ -69,7 +69,7 @@ const As3Class Blocks_class = {
 	"Blocks", &FlxGame_class, (void *(*)(void))Blocks_new,
 	.gvt = &Blocks_gvt,
 	.gcRefs = Blocks_gcRefs,
-	.gcRefCount = 35,
+	.gcRefCount = 34,
 };
 
 Blocks *Blocks_new(void)

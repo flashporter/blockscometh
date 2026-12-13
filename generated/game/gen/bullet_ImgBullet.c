@@ -50,6 +50,7 @@ static const GameVT bullet_ImgBullet_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef bullet_ImgBullet_gcRefs[] = {
 	{(uint16_t)offsetof(bullet_ImgBullet, accessibilityProperties), 1},
 	{(uint16_t)offsetof(bullet_ImgBullet, scale9Grid), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, _cacheBd), 0},
-	{(uint16_t)offsetof(bullet_ImgBullet, _cacheM), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, _ct), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, bitmapData), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class bullet_ImgBullet_class = {
 	"bullet_ImgBullet", &BitmapAsset_class, (void *(*)(void))bullet_ImgBullet_new,
 	.gvt = &bullet_ImgBullet_gvt,
 	.gcRefs = bullet_ImgBullet_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 bullet_ImgBullet *bullet_ImgBullet_new(void)

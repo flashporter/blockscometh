@@ -23,6 +23,7 @@ static const GameVT Component_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -48,7 +49,6 @@ static const As3GcRef Component_gcRefs[] = {
 	{(uint16_t)offsetof(Component, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Component, scale9Grid), 0},
 	{(uint16_t)offsetof(Component, _cacheBd), 0},
-	{(uint16_t)offsetof(Component, _cacheM), 0},
 	{(uint16_t)offsetof(Component, _ct), 0},
 	{(uint16_t)offsetof(Component, focusRect), 1},
 	{(uint16_t)offsetof(Component, contextMenu), 1},
@@ -62,7 +62,7 @@ const As3Class Component_class = {
 	"Component", &Sprite_class, NULL,
 	.gvt = &Component_gvt,
 	.gcRefs = Component_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 22,
 };
 
 Component *Component_new(DisplayObjectContainer *param1, Number param2, Number param3)

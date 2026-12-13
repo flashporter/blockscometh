@@ -619,6 +619,7 @@ void SaveFile_static_init(void)
 	if (SaveFile_inited)
 		return;
 	SaveFile_inited = true;
+	EventDispatcher_static_init();
 	SaveFile_STATUS_PRIVATE = any_num(1);
 	SaveFile_STATUS_SHARED = any_num(2);
 	SaveFile_STATUS_UNAPPROVED = any_num(3);

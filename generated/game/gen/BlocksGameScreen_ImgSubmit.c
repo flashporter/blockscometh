@@ -50,6 +50,7 @@ static const GameVT BlocksGameScreen_ImgSubmit_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef BlocksGameScreen_ImgSubmit_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, _cacheBd), 0},
-	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, _cacheM), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, bitmapData), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class BlocksGameScreen_ImgSubmit_class = {
 	"BlocksGameScreen_ImgSubmit", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgSubmit_new,
 	.gvt = &BlocksGameScreen_ImgSubmit_gvt,
 	.gcRefs = BlocksGameScreen_ImgSubmit_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 BlocksGameScreen_ImgSubmit *BlocksGameScreen_ImgSubmit_new(void)

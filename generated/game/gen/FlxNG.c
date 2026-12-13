@@ -21,6 +21,7 @@ static const GameVT FlxNG_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef FlxNG_gcRefs[] = {
 	{(uint16_t)offsetof(FlxNG, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxNG, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxNG, _cacheBd), 0},
-	{(uint16_t)offsetof(FlxNG, _cacheM), 0},
 	{(uint16_t)offsetof(FlxNG, _ct), 0},
 	{(uint16_t)offsetof(FlxNG, focusRect), 1},
 	{(uint16_t)offsetof(FlxNG, contextMenu), 1},
@@ -56,7 +56,7 @@ const As3Class FlxNG_class = {
 	"FlxNG", &Sprite_class, (void *(*)(void))FlxNG_new,
 	.gvt = &FlxNG_gvt,
 	.gcRefs = FlxNG_gcRefs,
-	.gcRefCount = 22,
+	.gcRefCount = 21,
 };
 
 FlxNG *FlxNG_new(void)

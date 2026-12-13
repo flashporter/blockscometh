@@ -64,6 +64,7 @@ static const GameVT FlashAd_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -86,7 +87,6 @@ static const As3GcRef FlashAd_gcRefs[] = {
 	{(uint16_t)offsetof(FlashAd, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlashAd, scale9Grid), 0},
 	{(uint16_t)offsetof(FlashAd, _cacheBd), 0},
-	{(uint16_t)offsetof(FlashAd, _cacheM), 0},
 	{(uint16_t)offsetof(FlashAd, _ct), 0},
 	{(uint16_t)offsetof(FlashAd, focusRect), 1},
 	{(uint16_t)offsetof(FlashAd, contextMenu), 1},
@@ -104,7 +104,7 @@ const As3Class FlashAd_class = {
 	"FlashAd", &Sprite_class, NULL,
 	.gvt = &FlashAd_gvt,
 	.gcRefs = FlashAd_gcRefs,
-	.gcRefCount = 27,
+	.gcRefCount = 26,
 };
 
 FlashAd *FlashAd_new(bool param1)

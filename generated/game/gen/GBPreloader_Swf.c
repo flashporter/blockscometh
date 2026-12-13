@@ -52,6 +52,7 @@ static const GameVT GBPreloader_Swf_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -133,7 +134,6 @@ static const As3GcRef GBPreloader_Swf_gcRefs[] = {
 	{(uint16_t)offsetof(GBPreloader_Swf, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GBPreloader_Swf, scale9Grid), 0},
 	{(uint16_t)offsetof(GBPreloader_Swf, _cacheBd), 0},
-	{(uint16_t)offsetof(GBPreloader_Swf, _cacheM), 0},
 	{(uint16_t)offsetof(GBPreloader_Swf, _ct), 0},
 	{(uint16_t)offsetof(GBPreloader_Swf, focusRect), 1},
 	{(uint16_t)offsetof(GBPreloader_Swf, contextMenu), 1},
@@ -155,7 +155,7 @@ const As3Class GBPreloader_Swf_class = {
 	"GBPreloader_Swf", &MovieClipLoaderAsset_class, (void *(*)(void))GBPreloader_Swf_new,
 	.gvt = &GBPreloader_Swf_gvt,
 	.gcRefs = GBPreloader_Swf_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 31,
 };
 
 GBPreloader_Swf *GBPreloader_Swf_new(void)

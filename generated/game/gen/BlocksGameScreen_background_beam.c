@@ -50,6 +50,7 @@ static const GameVT BlocksGameScreen_background_beam_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef BlocksGameScreen_background_beam_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_background_beam, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_background_beam, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_beam, _cacheBd), 0},
-	{(uint16_t)offsetof(BlocksGameScreen_background_beam, _cacheM), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_beam, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_beam, bitmapData), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_beam, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class BlocksGameScreen_background_beam_class = {
 	"BlocksGameScreen_background_beam", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_background_beam_new,
 	.gvt = &BlocksGameScreen_background_beam_gvt,
 	.gcRefs = BlocksGameScreen_background_beam_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 BlocksGameScreen_background_beam *BlocksGameScreen_background_beam_new(void)

@@ -50,6 +50,7 @@ static const GameVT HB_GameResources_background_image_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef HB_GameResources_background_image_gcRefs[] = {
 	{(uint16_t)offsetof(HB_GameResources_background_image, accessibilityProperties), 1},
 	{(uint16_t)offsetof(HB_GameResources_background_image, scale9Grid), 0},
 	{(uint16_t)offsetof(HB_GameResources_background_image, _cacheBd), 0},
-	{(uint16_t)offsetof(HB_GameResources_background_image, _cacheM), 0},
 	{(uint16_t)offsetof(HB_GameResources_background_image, _ct), 0},
 	{(uint16_t)offsetof(HB_GameResources_background_image, bitmapData), 0},
 	{(uint16_t)offsetof(HB_GameResources_background_image, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class HB_GameResources_background_image_class = {
 	"HB_GameResources_background_image", &BitmapAsset_class, (void *(*)(void))HB_GameResources_background_image_new,
 	.gvt = &HB_GameResources_background_image_gvt,
 	.gcRefs = HB_GameResources_background_image_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 HB_GameResources_background_image *HB_GameResources_background_image_new(void)

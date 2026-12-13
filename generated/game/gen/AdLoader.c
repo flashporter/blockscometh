@@ -21,6 +21,7 @@ static const GameVT AdLoader_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef AdLoader_gcRefs[] = {
 	{(uint16_t)offsetof(AdLoader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(AdLoader, scale9Grid), 0},
 	{(uint16_t)offsetof(AdLoader, _cacheBd), 0},
-	{(uint16_t)offsetof(AdLoader, _cacheM), 0},
 	{(uint16_t)offsetof(AdLoader, _ct), 0},
 	{(uint16_t)offsetof(AdLoader, focusRect), 1},
 	{(uint16_t)offsetof(AdLoader, contextMenu), 1},
@@ -58,7 +58,7 @@ const As3Class AdLoader_class = {
 	"AdLoader", &Sprite_class, NULL,
 	.gvt = &AdLoader_gvt,
 	.gcRefs = AdLoader_gcRefs,
-	.gcRefCount = 24,
+	.gcRefCount = 23,
 };
 
 AdLoader *AdLoader_new(const char *param1)

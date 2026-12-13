@@ -50,6 +50,7 @@ static const GameVT titleScreen_blockman_title_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef titleScreen_blockman_title_gcRefs[] = {
 	{(uint16_t)offsetof(titleScreen_blockman_title, accessibilityProperties), 1},
 	{(uint16_t)offsetof(titleScreen_blockman_title, scale9Grid), 0},
 	{(uint16_t)offsetof(titleScreen_blockman_title, _cacheBd), 0},
-	{(uint16_t)offsetof(titleScreen_blockman_title, _cacheM), 0},
 	{(uint16_t)offsetof(titleScreen_blockman_title, _ct), 0},
 	{(uint16_t)offsetof(titleScreen_blockman_title, bitmapData), 0},
 	{(uint16_t)offsetof(titleScreen_blockman_title, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class titleScreen_blockman_title_class = {
 	"titleScreen_blockman_title", &BitmapAsset_class, (void *(*)(void))titleScreen_blockman_title_new,
 	.gvt = &titleScreen_blockman_title_gvt,
 	.gcRefs = titleScreen_blockman_title_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 titleScreen_blockman_title *titleScreen_blockman_title_new(void)

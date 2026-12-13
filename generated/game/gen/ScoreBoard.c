@@ -34,6 +34,8 @@ const As3Class ScoreBoard_class = {
 
 ScoreBoard *ScoreBoard_new(uint32_t param1, const char *param2, const char *param3)
 {
+	if (!ScoreBoard_inited)
+		ScoreBoard_static_init();
 	ScoreBoard *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ScoreBoard_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -186,6 +188,11 @@ void ScoreBoard_setScores(ScoreBoard *self, As3List *param1, const char *param2,
 	self->_num_results = AS3_NN(As3List *, self->_scores)->length;
 }
 
+bool ScoreBoard_inited;
 void ScoreBoard_static_init(void)
 {
+	if (ScoreBoard_inited)
+		return;
+	ScoreBoard_inited = true;
+	EventDispatcher_static_init();
 }

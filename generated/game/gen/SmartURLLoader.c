@@ -397,5 +397,6 @@ void SmartURLLoader_static_init(void)
 	if (SmartURLLoader_inited)
 		return;
 	SmartURLLoader_inited = true;
+	EventDispatcher_static_init();
 	SmartURLLoader__loaders = Dict_new();
 }

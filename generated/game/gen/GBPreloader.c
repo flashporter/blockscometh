@@ -24,6 +24,7 @@ static const GameVT GBPreloader_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -47,7 +48,6 @@ static const As3GcRef GBPreloader_gcRefs[] = {
 	{(uint16_t)offsetof(GBPreloader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GBPreloader, scale9Grid), 0},
 	{(uint16_t)offsetof(GBPreloader, _cacheBd), 0},
-	{(uint16_t)offsetof(GBPreloader, _cacheM), 0},
 	{(uint16_t)offsetof(GBPreloader, _ct), 0},
 	{(uint16_t)offsetof(GBPreloader, focusRect), 1},
 	{(uint16_t)offsetof(GBPreloader, contextMenu), 1},
@@ -85,7 +85,7 @@ const As3Class GBPreloader_class = {
 	"GBPreloader", &FlxPreloader_class, (void *(*)(void))GBPreloader_new,
 	.gvt = &GBPreloader_gvt,
 	.gcRefs = GBPreloader_gcRefs,
-	.gcRefCount = 48,
+	.gcRefCount = 47,
 };
 
 GBPreloader *GBPreloader_new(void)

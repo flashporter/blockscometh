@@ -50,6 +50,7 @@ static const GameVT BlocksGameScreen_ImgBG_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef BlocksGameScreen_ImgBG_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _cacheBd), 0},
-	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _cacheM), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, bitmapData), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class BlocksGameScreen_ImgBG_class = {
 	"BlocksGameScreen_ImgBG", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgBG_new,
 	.gvt = &BlocksGameScreen_ImgBG_gvt,
 	.gcRefs = BlocksGameScreen_ImgBG_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 BlocksGameScreen_ImgBG *BlocksGameScreen_ImgBG_new(void)

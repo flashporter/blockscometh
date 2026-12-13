@@ -50,6 +50,7 @@ static const GameVT creditsScreen_ImgBack_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef creditsScreen_ImgBack_gcRefs[] = {
 	{(uint16_t)offsetof(creditsScreen_ImgBack, accessibilityProperties), 1},
 	{(uint16_t)offsetof(creditsScreen_ImgBack, scale9Grid), 0},
 	{(uint16_t)offsetof(creditsScreen_ImgBack, _cacheBd), 0},
-	{(uint16_t)offsetof(creditsScreen_ImgBack, _cacheM), 0},
 	{(uint16_t)offsetof(creditsScreen_ImgBack, _ct), 0},
 	{(uint16_t)offsetof(creditsScreen_ImgBack, bitmapData), 0},
 	{(uint16_t)offsetof(creditsScreen_ImgBack, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class creditsScreen_ImgBack_class = {
 	"creditsScreen_ImgBack", &BitmapAsset_class, (void *(*)(void))creditsScreen_ImgBack_new,
 	.gvt = &creditsScreen_ImgBack_gvt,
 	.gcRefs = creditsScreen_ImgBack_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 creditsScreen_ImgBack *creditsScreen_ImgBack_new(void)

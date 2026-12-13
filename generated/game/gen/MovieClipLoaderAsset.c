@@ -52,6 +52,7 @@ static const GameVT MovieClipLoaderAsset_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -133,7 +134,6 @@ static const As3GcRef MovieClipLoaderAsset_gcRefs[] = {
 	{(uint16_t)offsetof(MovieClipLoaderAsset, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MovieClipLoaderAsset, scale9Grid), 0},
 	{(uint16_t)offsetof(MovieClipLoaderAsset, _cacheBd), 0},
-	{(uint16_t)offsetof(MovieClipLoaderAsset, _cacheM), 0},
 	{(uint16_t)offsetof(MovieClipLoaderAsset, _ct), 0},
 	{(uint16_t)offsetof(MovieClipLoaderAsset, focusRect), 1},
 	{(uint16_t)offsetof(MovieClipLoaderAsset, contextMenu), 1},
@@ -154,7 +154,7 @@ const As3Class MovieClipLoaderAsset_class = {
 	"MovieClipLoaderAsset", &MovieClipAsset_class, (void *(*)(void))MovieClipLoaderAsset_new,
 	.gvt = &MovieClipLoaderAsset_gvt,
 	.gcRefs = MovieClipLoaderAsset_gcRefs,
-	.gcRefCount = 31,
+	.gcRefCount = 30,
 };
 
 MovieClipLoaderAsset *MovieClipLoaderAsset_new(void)

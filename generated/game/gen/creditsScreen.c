@@ -34,6 +34,7 @@ static const GameVT creditsScreen_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -56,7 +57,6 @@ static const As3GcRef creditsScreen_gcRefs[] = {
 	{(uint16_t)offsetof(creditsScreen, accessibilityProperties), 1},
 	{(uint16_t)offsetof(creditsScreen, scale9Grid), 0},
 	{(uint16_t)offsetof(creditsScreen, _cacheBd), 0},
-	{(uint16_t)offsetof(creditsScreen, _cacheM), 0},
 	{(uint16_t)offsetof(creditsScreen, _ct), 0},
 	{(uint16_t)offsetof(creditsScreen, focusRect), 1},
 	{(uint16_t)offsetof(creditsScreen, contextMenu), 1},
@@ -87,7 +87,7 @@ const As3Class creditsScreen_class = {
 	"creditsScreen", &FlxState_class, (void *(*)(void))creditsScreen_new,
 	.gvt = &creditsScreen_gvt,
 	.gcRefs = creditsScreen_gcRefs,
-	.gcRefCount = 40,
+	.gcRefCount = 39,
 };
 
 creditsScreen *creditsScreen_new(void)

@@ -50,6 +50,7 @@ static const GameVT titleScreen_ImgMore_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef titleScreen_ImgMore_gcRefs[] = {
 	{(uint16_t)offsetof(titleScreen_ImgMore, accessibilityProperties), 1},
 	{(uint16_t)offsetof(titleScreen_ImgMore, scale9Grid), 0},
 	{(uint16_t)offsetof(titleScreen_ImgMore, _cacheBd), 0},
-	{(uint16_t)offsetof(titleScreen_ImgMore, _cacheM), 0},
 	{(uint16_t)offsetof(titleScreen_ImgMore, _ct), 0},
 	{(uint16_t)offsetof(titleScreen_ImgMore, bitmapData), 0},
 	{(uint16_t)offsetof(titleScreen_ImgMore, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class titleScreen_ImgMore_class = {
 	"titleScreen_ImgMore", &BitmapAsset_class, (void *(*)(void))titleScreen_ImgMore_new,
 	.gvt = &titleScreen_ImgMore_gvt,
 	.gcRefs = titleScreen_ImgMore_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 titleScreen_ImgMore *titleScreen_ImgMore_new(void)

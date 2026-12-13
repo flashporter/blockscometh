@@ -50,6 +50,7 @@ static const GameVT StartFloor_wall_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef StartFloor_wall_gcRefs[] = {
 	{(uint16_t)offsetof(StartFloor_wall, accessibilityProperties), 1},
 	{(uint16_t)offsetof(StartFloor_wall, scale9Grid), 0},
 	{(uint16_t)offsetof(StartFloor_wall, _cacheBd), 0},
-	{(uint16_t)offsetof(StartFloor_wall, _cacheM), 0},
 	{(uint16_t)offsetof(StartFloor_wall, _ct), 0},
 	{(uint16_t)offsetof(StartFloor_wall, bitmapData), 0},
 	{(uint16_t)offsetof(StartFloor_wall, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class StartFloor_wall_class = {
 	"StartFloor_wall", &BitmapAsset_class, (void *(*)(void))StartFloor_wall_new,
 	.gvt = &StartFloor_wall_gvt,
 	.gcRefs = StartFloor_wall_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 StartFloor_wall *StartFloor_wall_new(void)

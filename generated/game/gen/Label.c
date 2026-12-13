@@ -21,6 +21,7 @@ static const GameVT Label_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -46,7 +47,6 @@ static const As3GcRef Label_gcRefs[] = {
 	{(uint16_t)offsetof(Label, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Label, scale9Grid), 0},
 	{(uint16_t)offsetof(Label, _cacheBd), 0},
-	{(uint16_t)offsetof(Label, _cacheM), 0},
 	{(uint16_t)offsetof(Label, _ct), 0},
 	{(uint16_t)offsetof(Label, focusRect), 1},
 	{(uint16_t)offsetof(Label, contextMenu), 1},
@@ -62,7 +62,7 @@ const As3Class Label_class = {
 	"Label", &Component_class, NULL,
 	.gvt = &Label_gvt,
 	.gcRefs = Label_gcRefs,
-	.gcRefCount = 25,
+	.gcRefCount = 24,
 };
 
 Label *Label_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4)

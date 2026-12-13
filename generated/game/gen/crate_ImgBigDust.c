@@ -50,6 +50,7 @@ static const GameVT crate_ImgBigDust_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef crate_ImgBigDust_gcRefs[] = {
 	{(uint16_t)offsetof(crate_ImgBigDust, accessibilityProperties), 1},
 	{(uint16_t)offsetof(crate_ImgBigDust, scale9Grid), 0},
 	{(uint16_t)offsetof(crate_ImgBigDust, _cacheBd), 0},
-	{(uint16_t)offsetof(crate_ImgBigDust, _cacheM), 0},
 	{(uint16_t)offsetof(crate_ImgBigDust, _ct), 0},
 	{(uint16_t)offsetof(crate_ImgBigDust, bitmapData), 0},
 	{(uint16_t)offsetof(crate_ImgBigDust, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class crate_ImgBigDust_class = {
 	"crate_ImgBigDust", &BitmapAsset_class, (void *(*)(void))crate_ImgBigDust_new,
 	.gvt = &crate_ImgBigDust_gvt,
 	.gcRefs = crate_ImgBigDust_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 crate_ImgBigDust *crate_ImgBigDust_new(void)

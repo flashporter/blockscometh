@@ -50,6 +50,7 @@ static const GameVT crate_ImgCrate32x16_gvt = {
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)DisplayObject_pixelContent,
 	.DisplayObject_contentRecordable = (void *)DisplayObject_contentRecordable,
+	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -126,7 +127,6 @@ static const As3GcRef crate_ImgCrate32x16_gcRefs[] = {
 	{(uint16_t)offsetof(crate_ImgCrate32x16, accessibilityProperties), 1},
 	{(uint16_t)offsetof(crate_ImgCrate32x16, scale9Grid), 0},
 	{(uint16_t)offsetof(crate_ImgCrate32x16, _cacheBd), 0},
-	{(uint16_t)offsetof(crate_ImgCrate32x16, _cacheM), 0},
 	{(uint16_t)offsetof(crate_ImgCrate32x16, _ct), 0},
 	{(uint16_t)offsetof(crate_ImgCrate32x16, bitmapData), 0},
 	{(uint16_t)offsetof(crate_ImgCrate32x16, pixelSnapping), 0},
@@ -135,7 +135,7 @@ const As3Class crate_ImgCrate32x16_class = {
 	"crate_ImgCrate32x16", &BitmapAsset_class, (void *(*)(void))crate_ImgCrate32x16_new,
 	.gvt = &crate_ImgCrate32x16_gvt,
 	.gcRefs = crate_ImgCrate32x16_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 17,
 };
 
 crate_ImgCrate32x16 *crate_ImgCrate32x16_new(void)

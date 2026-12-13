@@ -58,6 +58,8 @@ const As3Class SaveGroupQuery_class = {
 
 SaveGroupQuery *SaveGroupQuery_new(SaveGroup *param1)
 {
+	if (!SaveGroupQuery_inited)
+		SaveGroupQuery_static_init();
 	SaveGroupQuery *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveGroupQuery_class;
 	EventDispatcher_fields((EventDispatcher *)self);
@@ -415,6 +417,11 @@ Any SaveGroupQuery_toObject(SaveGroupQuery *self)
 	return ANY_NULL;
 }
 
+bool SaveGroupQuery_inited;
 void SaveGroupQuery_static_init(void)
 {
+	if (SaveGroupQuery_inited)
+		return;
+	SaveGroupQuery_inited = true;
+	EventDispatcher_static_init();
 }

@@ -21,6 +21,7 @@ static const GameVT PushButton_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -46,7 +47,6 @@ static const As3GcRef PushButton_gcRefs[] = {
 	{(uint16_t)offsetof(PushButton, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PushButton, scale9Grid), 0},
 	{(uint16_t)offsetof(PushButton, _cacheBd), 0},
-	{(uint16_t)offsetof(PushButton, _cacheM), 0},
 	{(uint16_t)offsetof(PushButton, _ct), 0},
 	{(uint16_t)offsetof(PushButton, focusRect), 1},
 	{(uint16_t)offsetof(PushButton, contextMenu), 1},
@@ -64,7 +64,7 @@ const As3Class PushButton_class = {
 	"PushButton", &Component_class, NULL,
 	.gvt = &PushButton_gvt,
 	.gcRefs = PushButton_gcRefs,
-	.gcRefCount = 27,
+	.gcRefCount = 26,
 };
 
 PushButton *PushButton_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4, Any param5)
