@@ -19,16 +19,48 @@ static const GameVT StartFloor_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef StartFloor_gcRefs[] = {
+	{(uint16_t)offsetof(StartFloor, acceleration), 0},
+	{(uint16_t)offsetof(StartFloor, _point), 0},
+	{(uint16_t)offsetof(StartFloor, colHullX), 0},
+	{(uint16_t)offsetof(StartFloor, colHullY), 0},
+	{(uint16_t)offsetof(StartFloor, _flashPoint), 0},
+	{(uint16_t)offsetof(StartFloor, colOffsets), 0},
+	{(uint16_t)offsetof(StartFloor, origin), 0},
+	{(uint16_t)offsetof(StartFloor, drag), 0},
+	{(uint16_t)offsetof(StartFloor, _rect), 0},
+	{(uint16_t)offsetof(StartFloor, velocity), 0},
+	{(uint16_t)offsetof(StartFloor, maxVelocity), 0},
+	{(uint16_t)offsetof(StartFloor, colVector), 0},
+	{(uint16_t)offsetof(StartFloor, scrollFactor), 0},
+	{(uint16_t)offsetof(StartFloor, _mtx), 0},
+	{(uint16_t)offsetof(StartFloor, _animations), 0},
+	{(uint16_t)offsetof(StartFloor, _ct), 0},
+	{(uint16_t)offsetof(StartFloor, offset), 0},
+	{(uint16_t)offsetof(StartFloor, _callback), 1},
+	{(uint16_t)offsetof(StartFloor, _curAnim), 0},
+	{(uint16_t)offsetof(StartFloor, _framePixels), 0},
+	{(uint16_t)offsetof(StartFloor, scale), 0},
+	{(uint16_t)offsetof(StartFloor, _pixels), 0},
+	{(uint16_t)offsetof(StartFloor, blend), 0},
+	{(uint16_t)offsetof(StartFloor, _flashRect2), 0},
+	{(uint16_t)offsetof(StartFloor, _bbb), 0},
+	{(uint16_t)offsetof(StartFloor, _flashPointZero), 0},
+	{(uint16_t)offsetof(StartFloor, _flashRect), 0},
+	{(uint16_t)offsetof(StartFloor, wall), 0},
+};
 const As3Class StartFloor_class = {
 	"StartFloor", &FlxSprite_class, NULL,
 	.gvt = &StartFloor_gvt,
+	.gcRefs = StartFloor_gcRefs,
+	.gcRefCount = 28,
 };
 
 StartFloor *StartFloor_new(Number param1, Number param2)
 {
 	if (!StartFloor_inited)
 		StartFloor_static_init();
-	StartFloor *self = as3_alloc_obj(sizeof *self);
+	StartFloor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StartFloor_class;
 	self->x = NAN;
 	self->y = NAN;

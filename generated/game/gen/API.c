@@ -330,13 +330,15 @@ Any API_period_aliases = {.tag = ANY_T_NULL};
 
 const As3Class API_class = {
 	"API", NULL, (void *(*)(void))API_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 API *API_new(void)
 {
 	if (!API_inited)
 		API_static_init();
-	API *self = as3_alloc_obj(sizeof *self);
+	API *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &API_class;
 	API_ctor(self);
 	return self;

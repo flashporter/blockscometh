@@ -12,13 +12,25 @@ uint32_t FlxQuadTree__oa;
 uint32_t FlxQuadTree_A_LIST = 0;
 uint32_t FlxQuadTree_B_LIST = 1;
 
+static const As3GcRef FlxQuadTree_gcRefs[] = {
+	{(uint16_t)offsetof(FlxQuadTree, _sw), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _ne), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _headA), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _headB), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _nw), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _se), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _tailA), 0},
+	{(uint16_t)offsetof(FlxQuadTree, _tailB), 0},
+};
 const As3Class FlxQuadTree_class = {
 	"FlxQuadTree", &FlxRect_class, NULL,
+	.gcRefs = FlxQuadTree_gcRefs,
+	.gcRefCount = 8,
 };
 
 FlxQuadTree *FlxQuadTree_new(Number param1, Number param2, Number param3, Number param4, FlxQuadTree *param5)
 {
-	FlxQuadTree *self = as3_alloc_obj(sizeof *self);
+	FlxQuadTree *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxQuadTree_class;
 	self->x = NAN;
 	self->y = NAN;

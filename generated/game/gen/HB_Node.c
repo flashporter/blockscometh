@@ -1,13 +1,22 @@
 /* halfbot/game/iso_engine/HB_Node.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef HB_Node_gcRefs[] = {
+	{(uint16_t)offsetof(HB_Node, east_Node), 0},
+	{(uint16_t)offsetof(HB_Node, west_Node), 0},
+	{(uint16_t)offsetof(HB_Node, south_Node), 0},
+	{(uint16_t)offsetof(HB_Node, location), 0},
+	{(uint16_t)offsetof(HB_Node, north_Node), 0},
+};
 const As3Class HB_Node_class = {
 	"HB_Node", NULL, (void *(*)(void))HB_Node_new,
+	.gcRefs = HB_Node_gcRefs,
+	.gcRefCount = 5,
 };
 
 HB_Node *HB_Node_new(void)
 {
-	HB_Node *self = as3_alloc_obj(sizeof *self);
+	HB_Node *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HB_Node_class;
 	AS3_STORE_FIELD(HB_Node *, self, self->east_Node, NULL);
 	self->size = 0;

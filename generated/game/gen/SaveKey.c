@@ -6,13 +6,18 @@ uint32_t SaveKey_TYPE_INTEGER = 2;
 uint32_t SaveKey_TYPE_STRING = 3;
 uint32_t SaveKey_TYPE_BOOLEAN = 4;
 
+static const As3GcRef SaveKey_gcRefs[] = {
+	{(uint16_t)offsetof(SaveKey, _name), 0},
+};
 const As3Class SaveKey_class = {
 	"SaveKey", NULL, NULL,
+	.gcRefs = SaveKey_gcRefs,
+	.gcRefCount = 1,
 };
 
 SaveKey *SaveKey_new(uint32_t param1, const char *param2, uint32_t param3)
 {
-	SaveKey *self = as3_alloc_obj(sizeof *self);
+	SaveKey *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveKey_class;
 	SaveKey_ctor(self, param1, param2, param3);
 	return self;

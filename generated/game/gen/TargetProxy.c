@@ -3,13 +3,19 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 
+static const As3GcRef TargetProxy_gcRefs[] = {
+	{(uint16_t)offsetof(TargetProxy, _dyn), 0},
+	{(uint16_t)offsetof(TargetProxy, tween), 0},
+};
 const As3Class TargetProxy_class = {
 	"TargetProxy", NULL, NULL,
+	.gcRefs = TargetProxy_gcRefs,
+	.gcRefCount = 2,
 };
 
 TargetProxy *TargetProxy_new(GTween *param1)
 {
-	TargetProxy *self = as3_alloc_obj(sizeof *self);
+	TargetProxy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TargetProxy_class;
 	TargetProxy_ctor(self, param1);
 	return self;

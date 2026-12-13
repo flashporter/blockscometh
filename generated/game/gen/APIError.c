@@ -15,15 +15,22 @@ As3List *APIError_always_caps;
 Any APIError_error_codes = {.tag = ANY_T_NULL};
 Any APIError_error_names = {.tag = ANY_T_NULL};
 
+static const As3GcRef APIError_gcRefs[] = {
+	{(uint16_t)offsetof(APIError, message), 0},
+	{(uint16_t)offsetof(APIError, name), 0},
+	{(uint16_t)offsetof(APIError, alias), 0},
+};
 const As3Class APIError_class = {
 	"APIError", NULL, NULL,
+	.gcRefs = APIError_gcRefs,
+	.gcRefCount = 3,
 };
 
 APIError *APIError_new(Any param1, const char *param2)
 {
 	if (!APIError_inited)
 		APIError_static_init();
-	APIError *self = as3_alloc_obj(sizeof *self);
+	APIError *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &APIError_class;
 	self->code = 0;
 	APIError_ctor(self, param1, param2);

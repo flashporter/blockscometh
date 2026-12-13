@@ -19,16 +19,55 @@ static const GameVT cannon_ball_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef cannon_ball_gcRefs[] = {
+	{(uint16_t)offsetof(cannon_ball, acceleration), 0},
+	{(uint16_t)offsetof(cannon_ball, _point), 0},
+	{(uint16_t)offsetof(cannon_ball, colHullX), 0},
+	{(uint16_t)offsetof(cannon_ball, colHullY), 0},
+	{(uint16_t)offsetof(cannon_ball, _flashPoint), 0},
+	{(uint16_t)offsetof(cannon_ball, colOffsets), 0},
+	{(uint16_t)offsetof(cannon_ball, origin), 0},
+	{(uint16_t)offsetof(cannon_ball, drag), 0},
+	{(uint16_t)offsetof(cannon_ball, _rect), 0},
+	{(uint16_t)offsetof(cannon_ball, velocity), 0},
+	{(uint16_t)offsetof(cannon_ball, maxVelocity), 0},
+	{(uint16_t)offsetof(cannon_ball, colVector), 0},
+	{(uint16_t)offsetof(cannon_ball, scrollFactor), 0},
+	{(uint16_t)offsetof(cannon_ball, _mtx), 0},
+	{(uint16_t)offsetof(cannon_ball, _animations), 0},
+	{(uint16_t)offsetof(cannon_ball, _ct), 0},
+	{(uint16_t)offsetof(cannon_ball, offset), 0},
+	{(uint16_t)offsetof(cannon_ball, _callback), 1},
+	{(uint16_t)offsetof(cannon_ball, _curAnim), 0},
+	{(uint16_t)offsetof(cannon_ball, _framePixels), 0},
+	{(uint16_t)offsetof(cannon_ball, scale), 0},
+	{(uint16_t)offsetof(cannon_ball, _pixels), 0},
+	{(uint16_t)offsetof(cannon_ball, blend), 0},
+	{(uint16_t)offsetof(cannon_ball, _flashRect2), 0},
+	{(uint16_t)offsetof(cannon_ball, _bbb), 0},
+	{(uint16_t)offsetof(cannon_ball, _flashPointZero), 0},
+	{(uint16_t)offsetof(cannon_ball, _flashRect), 0},
+	{(uint16_t)offsetof(cannon_ball, curHeight), 1},
+	{(uint16_t)offsetof(cannon_ball, startPoint), 0},
+	{(uint16_t)offsetof(cannon_ball, startingHeight), 1},
+	{(uint16_t)offsetof(cannon_ball, currentHPos), 0},
+	{(uint16_t)offsetof(cannon_ball, smoke), 0},
+	{(uint16_t)offsetof(cannon_ball, endPoint), 0},
+	{(uint16_t)offsetof(cannon_ball, cannonShadow), 0},
+	{(uint16_t)offsetof(cannon_ball, direction), 0},
+};
 const As3Class cannon_ball_class = {
 	"cannon_ball", &game_object_class, NULL,
 	.gvt = &cannon_ball_gvt,
+	.gcRefs = cannon_ball_gcRefs,
+	.gcRefCount = 35,
 };
 
 cannon_ball *cannon_ball_new(int32_t param1, int32_t param2, FlxSprite *param3, As3List *param4)
 {
 	if (!cannon_ball_inited)
 		cannon_ball_static_init();
-	cannon_ball *self = as3_alloc_obj(sizeof *self);
+	cannon_ball *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &cannon_ball_class;
 	self->x = NAN;
 	self->y = NAN;

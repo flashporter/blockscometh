@@ -43,6 +43,8 @@ static const GameVT titleScreen_ImgHelp_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT titleScreen_ImgHelp_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef titleScreen_ImgHelp_gcRefs[] = {
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _listeners), 1},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _dispatchTarget), 1},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, name), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _mask), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _maskOwner), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _parent), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, loadedBy), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, blendMode), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, filters), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, scrollRect), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, opaqueBackground), 1},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, accessibilityProperties), 1},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, scale9Grid), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _cacheBd), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _cacheM), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _ct), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, bitmapData), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, pixelSnapping), 0},
+};
 const As3Class titleScreen_ImgHelp_class = {
 	"titleScreen_ImgHelp", &BitmapAsset_class, (void *(*)(void))titleScreen_ImgHelp_new,
 	.gvt = &titleScreen_ImgHelp_gvt,
+	.gcRefs = titleScreen_ImgHelp_gcRefs,
+	.gcRefCount = 18,
 };
 
 titleScreen_ImgHelp *titleScreen_ImgHelp_new(void)
 {
 	if (!titleScreen_ImgHelp_inited)
 		titleScreen_ImgHelp_static_init();
-	titleScreen_ImgHelp *self = as3_alloc_obj(sizeof *self);
+	titleScreen_ImgHelp *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &titleScreen_ImgHelp_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

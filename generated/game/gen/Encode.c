@@ -8,11 +8,13 @@ const char *Encode_hex_chr = "0123456789abcdef";
 
 const As3Class Encode_class = {
 	"Encode", NULL, (void *(*)(void))Encode_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Encode *Encode_new(void)
 {
-	Encode *self = as3_alloc_obj(sizeof *self);
+	Encode *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Encode_class;
 	Encode_ctor(self);
 	return self;

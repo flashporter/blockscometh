@@ -21,15 +21,31 @@ Any GTween_plugins = {.tag = ANY_T_NULL};
 As3Dict *GTween_tickList;
 As3Dict *GTween_gcLockList;
 
+static const As3GcRef GTween_gcRefs[] = {
+	{(uint16_t)offsetof(GTween, _rangeValues), 1},
+	{(uint16_t)offsetof(GTween, pluginData), 1},
+	{(uint16_t)offsetof(GTween, target), 1},
+	{(uint16_t)offsetof(GTween, onInit), 1},
+	{(uint16_t)offsetof(GTween, data), 1},
+	{(uint16_t)offsetof(GTween, nextTween), 0},
+	{(uint16_t)offsetof(GTween, _values), 1},
+	{(uint16_t)offsetof(GTween, onComplete), 1},
+	{(uint16_t)offsetof(GTween, ease), 1},
+	{(uint16_t)offsetof(GTween, _proxy), 0},
+	{(uint16_t)offsetof(GTween, _initValues), 1},
+	{(uint16_t)offsetof(GTween, onChange), 1},
+};
 const As3Class GTween_class = {
 	"GTween", NULL, NULL,
+	.gcRefs = GTween_gcRefs,
+	.gcRefCount = 12,
 };
 
 GTween *GTween_new(Any param1, Number param2, Any param3, Any param4, Any param5)
 {
 	if (!GTween_inited)
 		GTween_static_init();
-	GTween *self = as3_alloc_obj(sizeof *self);
+	GTween *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GTween_class;
 	AS3_STORE_WB_ANY(self->_rangeValues, ANY_NULL);
 	self->autoPlay = true;

@@ -15,16 +15,30 @@ static const GameVT SmartURLLoader_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef SmartURLLoader_gcRefs[] = {
+	{(uint16_t)offsetof(SmartURLLoader, _listeners), 1},
+	{(uint16_t)offsetof(SmartURLLoader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(SmartURLLoader, _variables), 0},
+	{(uint16_t)offsetof(SmartURLLoader, _files), 0},
+	{(uint16_t)offsetof(SmartURLLoader, _method), 0},
+	{(uint16_t)offsetof(SmartURLLoader, _urlRequest), 0},
+	{(uint16_t)offsetof(SmartURLLoader, _urlLoader), 0},
+	{(uint16_t)offsetof(SmartURLLoader, _dataFormat), 0},
+	{(uint16_t)offsetof(SmartURLLoader, _command), 0},
+	{(uint16_t)offsetof(SmartURLLoader, owner), 1},
+};
 const As3Class SmartURLLoader_class = {
 	"SmartURLLoader", &EventDispatcher_class, (void *(*)(void))SmartURLLoader_new,
 	.gvt = &SmartURLLoader_gvt,
+	.gcRefs = SmartURLLoader_gcRefs,
+	.gcRefCount = 10,
 };
 
 SmartURLLoader *SmartURLLoader_new(void)
 {
 	if (!SmartURLLoader_inited)
 		SmartURLLoader_static_init();
-	SmartURLLoader *self = as3_alloc_obj(sizeof *self);
+	SmartURLLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SmartURLLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_FIELD(const char *, self, self->_method, "GET");

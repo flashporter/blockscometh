@@ -14,6 +14,8 @@ static const GameVT Label_gvt = {
 	.DisplayObject_set_width = (void *)Component_set_width,
 	.DisplayObject_get_height = (void *)Component_get_height,
 	.DisplayObject_set_height = (void *)Component_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -29,16 +31,45 @@ static const GameVT Label_gvt = {
 	.Component_draw = (void *)Label_draw,
 	.Component_init = (void *)Label_init,
 };
+static const As3GcRef Label_gcRefs[] = {
+	{(uint16_t)offsetof(Label, _listeners), 1},
+	{(uint16_t)offsetof(Label, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Label, name), 0},
+	{(uint16_t)offsetof(Label, _mask), 0},
+	{(uint16_t)offsetof(Label, _maskOwner), 0},
+	{(uint16_t)offsetof(Label, _parent), 0},
+	{(uint16_t)offsetof(Label, loadedBy), 0},
+	{(uint16_t)offsetof(Label, blendMode), 0},
+	{(uint16_t)offsetof(Label, filters), 0},
+	{(uint16_t)offsetof(Label, scrollRect), 0},
+	{(uint16_t)offsetof(Label, opaqueBackground), 1},
+	{(uint16_t)offsetof(Label, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Label, scale9Grid), 0},
+	{(uint16_t)offsetof(Label, _cacheBd), 0},
+	{(uint16_t)offsetof(Label, _cacheM), 0},
+	{(uint16_t)offsetof(Label, _ct), 0},
+	{(uint16_t)offsetof(Label, focusRect), 1},
+	{(uint16_t)offsetof(Label, contextMenu), 1},
+	{(uint16_t)offsetof(Label, _children), 0},
+	{(uint16_t)offsetof(Label, hitArea), 0},
+	{(uint16_t)offsetof(Label, soundTransform), 1},
+	{(uint16_t)offsetof(Label, _graphics), 0},
+	{(uint16_t)offsetof(Label, Ronda), 0},
+	{(uint16_t)offsetof(Label, _text), 0},
+	{(uint16_t)offsetof(Label, _tf), 0},
+};
 const As3Class Label_class = {
 	"Label", &Component_class, NULL,
 	.gvt = &Label_gvt,
+	.gcRefs = Label_gcRefs,
+	.gcRefCount = 25,
 };
 
 Label *Label_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4)
 {
 	if (!Label_inited)
 		Label_static_init();
-	Label *self = as3_alloc_obj(sizeof *self);
+	Label *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Label_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

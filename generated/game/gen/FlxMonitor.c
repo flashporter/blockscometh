@@ -1,13 +1,18 @@
 /* org/flixel/FlxMonitor.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef FlxMonitor_gcRefs[] = {
+	{(uint16_t)offsetof(FlxMonitor, _data), 0},
+};
 const As3Class FlxMonitor_class = {
 	"FlxMonitor", NULL, NULL,
+	.gcRefs = FlxMonitor_gcRefs,
+	.gcRefCount = 1,
 };
 
 FlxMonitor *FlxMonitor_new(uint32_t param1, Number param2)
 {
-	FlxMonitor *self = as3_alloc_obj(sizeof *self);
+	FlxMonitor *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxMonitor_class;
 	FlxMonitor_ctor(self, param1, param2);
 	return self;

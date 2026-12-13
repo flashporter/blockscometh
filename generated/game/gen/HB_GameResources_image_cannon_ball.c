@@ -43,6 +43,8 @@ static const GameVT HB_GameResources_image_cannon_ball_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT HB_GameResources_image_cannon_ball_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef HB_GameResources_image_cannon_ball_gcRefs[] = {
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _listeners), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _dispatchTarget), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, name), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _mask), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _maskOwner), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _parent), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, loadedBy), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, blendMode), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, filters), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, scrollRect), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, opaqueBackground), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, accessibilityProperties), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, scale9Grid), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _cacheBd), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _cacheM), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _ct), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, bitmapData), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, pixelSnapping), 0},
+};
 const As3Class HB_GameResources_image_cannon_ball_class = {
 	"HB_GameResources_image_cannon_ball", &BitmapAsset_class, (void *(*)(void))HB_GameResources_image_cannon_ball_new,
 	.gvt = &HB_GameResources_image_cannon_ball_gvt,
+	.gcRefs = HB_GameResources_image_cannon_ball_gcRefs,
+	.gcRefCount = 18,
 };
 
 HB_GameResources_image_cannon_ball *HB_GameResources_image_cannon_ball_new(void)
 {
 	if (!HB_GameResources_image_cannon_ball_inited)
 		HB_GameResources_image_cannon_ball_static_init();
-	HB_GameResources_image_cannon_ball *self = as3_alloc_obj(sizeof *self);
+	HB_GameResources_image_cannon_ball *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HB_GameResources_image_cannon_ball_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

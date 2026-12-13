@@ -17,14 +17,24 @@ static const GameVT ScoreBoard_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef ScoreBoard_gcRefs[] = {
+	{(uint16_t)offsetof(ScoreBoard, _listeners), 1},
+	{(uint16_t)offsetof(ScoreBoard, _dispatchTarget), 1},
+	{(uint16_t)offsetof(ScoreBoard, _name), 0},
+	{(uint16_t)offsetof(ScoreBoard, _scores), 0},
+	{(uint16_t)offsetof(ScoreBoard, _period), 0},
+	{(uint16_t)offsetof(ScoreBoard, _tag), 0},
+};
 const As3Class ScoreBoard_class = {
 	"ScoreBoard", &EventDispatcher_class, NULL,
 	.gvt = &ScoreBoard_gvt,
+	.gcRefs = ScoreBoard_gcRefs,
+	.gcRefCount = 6,
 };
 
 ScoreBoard *ScoreBoard_new(uint32_t param1, const char *param2, const char *param3)
 {
-	ScoreBoard *self = as3_alloc_obj(sizeof *self);
+	ScoreBoard *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ScoreBoard_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	AS3_STORE_FIELD(const char *, self, self->_period, "Today");

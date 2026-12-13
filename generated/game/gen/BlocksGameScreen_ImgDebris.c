@@ -43,6 +43,8 @@ static const GameVT BlocksGameScreen_ImgDebris_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT BlocksGameScreen_ImgDebris_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef BlocksGameScreen_ImgDebris_gcRefs[] = {
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _listeners), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, name), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _mask), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _maskOwner), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _parent), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, loadedBy), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, blendMode), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, filters), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, scrollRect), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, opaqueBackground), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, accessibilityProperties), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, scale9Grid), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _cacheBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _cacheM), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, _ct), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, bitmapData), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgDebris, pixelSnapping), 0},
+};
 const As3Class BlocksGameScreen_ImgDebris_class = {
 	"BlocksGameScreen_ImgDebris", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgDebris_new,
 	.gvt = &BlocksGameScreen_ImgDebris_gvt,
+	.gcRefs = BlocksGameScreen_ImgDebris_gcRefs,
+	.gcRefCount = 18,
 };
 
 BlocksGameScreen_ImgDebris *BlocksGameScreen_ImgDebris_new(void)
 {
 	if (!BlocksGameScreen_ImgDebris_inited)
 		BlocksGameScreen_ImgDebris_static_init();
-	BlocksGameScreen_ImgDebris *self = as3_alloc_obj(sizeof *self);
+	BlocksGameScreen_ImgDebris *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlocksGameScreen_ImgDebris_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -33,16 +33,33 @@ static const GameVT SaveFile_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef SaveFile_gcRefs[] = {
+	{(uint16_t)offsetof(SaveFile, _listeners), 1},
+	{(uint16_t)offsetof(SaveFile, _dispatchTarget), 1},
+	{(uint16_t)offsetof(SaveFile, _filename), 0},
+	{(uint16_t)offsetof(SaveFile, _description), 0},
+	{(uint16_t)offsetof(SaveFile, _contents), 1},
+	{(uint16_t)offsetof(SaveFile, _loader), 0},
+	{(uint16_t)offsetof(SaveFile, _group), 0},
+	{(uint16_t)offsetof(SaveFile, _keys), 0},
+	{(uint16_t)offsetof(SaveFile, _ratings), 0},
+	{(uint16_t)offsetof(SaveFile, _fileUrl), 0},
+	{(uint16_t)offsetof(SaveFile, _thumbnail), 0},
+	{(uint16_t)offsetof(SaveFile, _thumbnailUrl), 0},
+	{(uint16_t)offsetof(SaveFile, _authorName), 0},
+};
 const As3Class SaveFile_class = {
 	"SaveFile", &EventDispatcher_class, NULL,
 	.gvt = &SaveFile_gvt,
+	.gcRefs = SaveFile_gcRefs,
+	.gcRefCount = 13,
 };
 
 SaveFile *SaveFile_new(SaveGroup *param1)
 {
 	if (!SaveFile_inited)
 		SaveFile_static_init();
-	SaveFile *self = as3_alloc_obj(sizeof *self);
+	SaveFile *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveFile_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	SaveFile_ctor(self, param1);

@@ -19,16 +19,47 @@ static const GameVT scrollingSprites_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef scrollingSprites_gcRefs[] = {
+	{(uint16_t)offsetof(scrollingSprites, acceleration), 0},
+	{(uint16_t)offsetof(scrollingSprites, _point), 0},
+	{(uint16_t)offsetof(scrollingSprites, colHullX), 0},
+	{(uint16_t)offsetof(scrollingSprites, colHullY), 0},
+	{(uint16_t)offsetof(scrollingSprites, _flashPoint), 0},
+	{(uint16_t)offsetof(scrollingSprites, colOffsets), 0},
+	{(uint16_t)offsetof(scrollingSprites, origin), 0},
+	{(uint16_t)offsetof(scrollingSprites, drag), 0},
+	{(uint16_t)offsetof(scrollingSprites, _rect), 0},
+	{(uint16_t)offsetof(scrollingSprites, velocity), 0},
+	{(uint16_t)offsetof(scrollingSprites, maxVelocity), 0},
+	{(uint16_t)offsetof(scrollingSprites, colVector), 0},
+	{(uint16_t)offsetof(scrollingSprites, scrollFactor), 0},
+	{(uint16_t)offsetof(scrollingSprites, _mtx), 0},
+	{(uint16_t)offsetof(scrollingSprites, _animations), 0},
+	{(uint16_t)offsetof(scrollingSprites, _ct), 0},
+	{(uint16_t)offsetof(scrollingSprites, offset), 0},
+	{(uint16_t)offsetof(scrollingSprites, _callback), 1},
+	{(uint16_t)offsetof(scrollingSprites, _curAnim), 0},
+	{(uint16_t)offsetof(scrollingSprites, _framePixels), 0},
+	{(uint16_t)offsetof(scrollingSprites, scale), 0},
+	{(uint16_t)offsetof(scrollingSprites, _pixels), 0},
+	{(uint16_t)offsetof(scrollingSprites, blend), 0},
+	{(uint16_t)offsetof(scrollingSprites, _flashRect2), 0},
+	{(uint16_t)offsetof(scrollingSprites, _bbb), 0},
+	{(uint16_t)offsetof(scrollingSprites, _flashPointZero), 0},
+	{(uint16_t)offsetof(scrollingSprites, _flashRect), 0},
+};
 const As3Class scrollingSprites_class = {
 	"scrollingSprites", &FlxSprite_class, NULL,
 	.gvt = &scrollingSprites_gvt,
+	.gcRefs = scrollingSprites_gcRefs,
+	.gcRefCount = 27,
 };
 
 scrollingSprites *scrollingSprites_new(int32_t param1, int32_t param2, const void *param3, int32_t param4)
 {
 	if (!scrollingSprites_inited)
 		scrollingSprites_static_init();
-	scrollingSprites *self = as3_alloc_obj(sizeof *self);
+	scrollingSprites *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &scrollingSprites_class;
 	self->x = NAN;
 	self->y = NAN;

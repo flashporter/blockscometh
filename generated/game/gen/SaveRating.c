@@ -1,13 +1,18 @@
 /* com/newgrounds/SaveRating.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef SaveRating_gcRefs[] = {
+	{(uint16_t)offsetof(SaveRating, _name), 0},
+};
 const As3Class SaveRating_class = {
 	"SaveRating", NULL, NULL,
+	.gcRefs = SaveRating_gcRefs,
+	.gcRefCount = 1,
 };
 
 SaveRating *SaveRating_new(uint32_t param1, const char *param2, bool param3, Number param4, Number param5)
 {
-	SaveRating *self = as3_alloc_obj(sizeof *self);
+	SaveRating *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveRating_class;
 	self->_minValue = NAN;
 	self->_maxValue = NAN;

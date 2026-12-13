@@ -43,6 +43,8 @@ static const GameVT GBPreloader_bg_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT GBPreloader_bg_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef GBPreloader_bg_gcRefs[] = {
+	{(uint16_t)offsetof(GBPreloader_bg, _listeners), 1},
+	{(uint16_t)offsetof(GBPreloader_bg, _dispatchTarget), 1},
+	{(uint16_t)offsetof(GBPreloader_bg, name), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, _mask), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, _maskOwner), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, _parent), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, loadedBy), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, blendMode), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, filters), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, scrollRect), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, opaqueBackground), 1},
+	{(uint16_t)offsetof(GBPreloader_bg, accessibilityProperties), 1},
+	{(uint16_t)offsetof(GBPreloader_bg, scale9Grid), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, _cacheBd), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, _cacheM), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, _ct), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, bitmapData), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, pixelSnapping), 0},
+};
 const As3Class GBPreloader_bg_class = {
 	"GBPreloader_bg", &BitmapAsset_class, (void *(*)(void))GBPreloader_bg_new,
 	.gvt = &GBPreloader_bg_gvt,
+	.gcRefs = GBPreloader_bg_gcRefs,
+	.gcRefCount = 18,
 };
 
 GBPreloader_bg *GBPreloader_bg_new(void)
 {
 	if (!GBPreloader_bg_inited)
 		GBPreloader_bg_static_init();
-	GBPreloader_bg *self = as3_alloc_obj(sizeof *self);
+	GBPreloader_bg *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GBPreloader_bg_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

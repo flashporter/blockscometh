@@ -22,16 +22,54 @@ static const GameVT player_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef player_gcRefs[] = {
+	{(uint16_t)offsetof(player, acceleration), 0},
+	{(uint16_t)offsetof(player, _point), 0},
+	{(uint16_t)offsetof(player, colHullX), 0},
+	{(uint16_t)offsetof(player, colHullY), 0},
+	{(uint16_t)offsetof(player, _flashPoint), 0},
+	{(uint16_t)offsetof(player, colOffsets), 0},
+	{(uint16_t)offsetof(player, origin), 0},
+	{(uint16_t)offsetof(player, drag), 0},
+	{(uint16_t)offsetof(player, _rect), 0},
+	{(uint16_t)offsetof(player, velocity), 0},
+	{(uint16_t)offsetof(player, maxVelocity), 0},
+	{(uint16_t)offsetof(player, colVector), 0},
+	{(uint16_t)offsetof(player, scrollFactor), 0},
+	{(uint16_t)offsetof(player, _mtx), 0},
+	{(uint16_t)offsetof(player, _animations), 0},
+	{(uint16_t)offsetof(player, _ct), 0},
+	{(uint16_t)offsetof(player, offset), 0},
+	{(uint16_t)offsetof(player, _callback), 1},
+	{(uint16_t)offsetof(player, _curAnim), 0},
+	{(uint16_t)offsetof(player, _framePixels), 0},
+	{(uint16_t)offsetof(player, scale), 0},
+	{(uint16_t)offsetof(player, _pixels), 0},
+	{(uint16_t)offsetof(player, blend), 0},
+	{(uint16_t)offsetof(player, _flashRect2), 0},
+	{(uint16_t)offsetof(player, _bbb), 0},
+	{(uint16_t)offsetof(player, _flashPointZero), 0},
+	{(uint16_t)offsetof(player, _flashRect), 0},
+	{(uint16_t)offsetof(player, ImgPlayer), 0},
+	{(uint16_t)offsetof(player, SoundEffect), 0},
+	{(uint16_t)offsetof(player, SoundShoot), 0},
+	{(uint16_t)offsetof(player, _bullets), 0},
+	{(uint16_t)offsetof(player, gibs), 0},
+	{(uint16_t)offsetof(player, ImgGibs), 0},
+	{(uint16_t)offsetof(player, SoundJump), 0},
+};
 const As3Class player_class = {
 	"player", &FlxSprite_class, NULL,
 	.gvt = &player_gvt,
+	.gcRefs = player_gcRefs,
+	.gcRefCount = 34,
 };
 
 player *player_new(Number param1, Number param2, As3List *param3)
 {
 	if (!player_inited)
 		player_static_init();
-	player *self = as3_alloc_obj(sizeof *self);
+	player *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &player_class;
 	self->x = NAN;
 	self->y = NAN;

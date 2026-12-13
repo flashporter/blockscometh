@@ -43,6 +43,8 @@ static const GameVT creditsScreen_ImgBack_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT creditsScreen_ImgBack_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef creditsScreen_ImgBack_gcRefs[] = {
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _listeners), 1},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _dispatchTarget), 1},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, name), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _mask), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _maskOwner), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _parent), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, loadedBy), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, blendMode), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, filters), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, scrollRect), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, opaqueBackground), 1},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, accessibilityProperties), 1},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, scale9Grid), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _cacheBd), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _cacheM), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, _ct), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, bitmapData), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgBack, pixelSnapping), 0},
+};
 const As3Class creditsScreen_ImgBack_class = {
 	"creditsScreen_ImgBack", &BitmapAsset_class, (void *(*)(void))creditsScreen_ImgBack_new,
 	.gvt = &creditsScreen_ImgBack_gvt,
+	.gcRefs = creditsScreen_ImgBack_gcRefs,
+	.gcRefCount = 18,
 };
 
 creditsScreen_ImgBack *creditsScreen_ImgBack_new(void)
 {
 	if (!creditsScreen_ImgBack_inited)
 		creditsScreen_ImgBack_static_init();
-	creditsScreen_ImgBack *self = as3_alloc_obj(sizeof *self);
+	creditsScreen_ImgBack *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &creditsScreen_ImgBack_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

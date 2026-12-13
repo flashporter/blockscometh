@@ -19,16 +19,49 @@ static const GameVT bullet_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef bullet_gcRefs[] = {
+	{(uint16_t)offsetof(bullet, acceleration), 0},
+	{(uint16_t)offsetof(bullet, _point), 0},
+	{(uint16_t)offsetof(bullet, colHullX), 0},
+	{(uint16_t)offsetof(bullet, colHullY), 0},
+	{(uint16_t)offsetof(bullet, _flashPoint), 0},
+	{(uint16_t)offsetof(bullet, colOffsets), 0},
+	{(uint16_t)offsetof(bullet, origin), 0},
+	{(uint16_t)offsetof(bullet, drag), 0},
+	{(uint16_t)offsetof(bullet, _rect), 0},
+	{(uint16_t)offsetof(bullet, velocity), 0},
+	{(uint16_t)offsetof(bullet, maxVelocity), 0},
+	{(uint16_t)offsetof(bullet, colVector), 0},
+	{(uint16_t)offsetof(bullet, scrollFactor), 0},
+	{(uint16_t)offsetof(bullet, _mtx), 0},
+	{(uint16_t)offsetof(bullet, _animations), 0},
+	{(uint16_t)offsetof(bullet, _ct), 0},
+	{(uint16_t)offsetof(bullet, offset), 0},
+	{(uint16_t)offsetof(bullet, _callback), 1},
+	{(uint16_t)offsetof(bullet, _curAnim), 0},
+	{(uint16_t)offsetof(bullet, _framePixels), 0},
+	{(uint16_t)offsetof(bullet, scale), 0},
+	{(uint16_t)offsetof(bullet, _pixels), 0},
+	{(uint16_t)offsetof(bullet, blend), 0},
+	{(uint16_t)offsetof(bullet, _flashRect2), 0},
+	{(uint16_t)offsetof(bullet, _bbb), 0},
+	{(uint16_t)offsetof(bullet, _flashPointZero), 0},
+	{(uint16_t)offsetof(bullet, _flashRect), 0},
+	{(uint16_t)offsetof(bullet, SoundEffect1), 0},
+	{(uint16_t)offsetof(bullet, ImgBullet), 0},
+};
 const As3Class bullet_class = {
 	"bullet", &FlxSprite_class, (void *(*)(void))bullet_new,
 	.gvt = &bullet_gvt,
+	.gcRefs = bullet_gcRefs,
+	.gcRefCount = 29,
 };
 
 bullet *bullet_new(void)
 {
 	if (!bullet_inited)
 		bullet_static_init();
-	bullet *self = as3_alloc_obj(sizeof *self);
+	bullet *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &bullet_class;
 	self->x = NAN;
 	self->y = NAN;

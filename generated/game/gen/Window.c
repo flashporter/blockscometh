@@ -14,6 +14,8 @@ static const GameVT Window_gvt = {
 	.DisplayObject_set_width = (void *)Component_set_width,
 	.DisplayObject_get_height = (void *)Window_get_height,
 	.DisplayObject_set_height = (void *)Component_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -29,16 +31,50 @@ static const GameVT Window_gvt = {
 	.Component_draw = (void *)Window_draw,
 	.Component_init = (void *)Window_init,
 };
+static const As3GcRef Window_gcRefs[] = {
+	{(uint16_t)offsetof(Window, _listeners), 1},
+	{(uint16_t)offsetof(Window, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Window, name), 0},
+	{(uint16_t)offsetof(Window, _mask), 0},
+	{(uint16_t)offsetof(Window, _maskOwner), 0},
+	{(uint16_t)offsetof(Window, _parent), 0},
+	{(uint16_t)offsetof(Window, loadedBy), 0},
+	{(uint16_t)offsetof(Window, blendMode), 0},
+	{(uint16_t)offsetof(Window, filters), 0},
+	{(uint16_t)offsetof(Window, scrollRect), 0},
+	{(uint16_t)offsetof(Window, opaqueBackground), 1},
+	{(uint16_t)offsetof(Window, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Window, scale9Grid), 0},
+	{(uint16_t)offsetof(Window, _cacheBd), 0},
+	{(uint16_t)offsetof(Window, _cacheM), 0},
+	{(uint16_t)offsetof(Window, _ct), 0},
+	{(uint16_t)offsetof(Window, focusRect), 1},
+	{(uint16_t)offsetof(Window, contextMenu), 1},
+	{(uint16_t)offsetof(Window, _children), 0},
+	{(uint16_t)offsetof(Window, hitArea), 0},
+	{(uint16_t)offsetof(Window, soundTransform), 1},
+	{(uint16_t)offsetof(Window, _graphics), 0},
+	{(uint16_t)offsetof(Window, Ronda), 0},
+	{(uint16_t)offsetof(Window, _panel), 0},
+	{(uint16_t)offsetof(Window, _closeButton), 0},
+	{(uint16_t)offsetof(Window, _minimizeButton), 0},
+	{(uint16_t)offsetof(Window, _titleLabel), 0},
+	{(uint16_t)offsetof(Window, _title), 0},
+	{(uint16_t)offsetof(Window, _grips), 0},
+	{(uint16_t)offsetof(Window, _titleBar), 0},
+};
 const As3Class Window_class = {
 	"Window", &Component_class, NULL,
 	.gvt = &Window_gvt,
+	.gcRefs = Window_gcRefs,
+	.gcRefCount = 30,
 };
 
 Window *Window_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4)
 {
 	if (!Window_inited)
 		Window_static_init();
-	Window *self = as3_alloc_obj(sizeof *self);
+	Window *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Window_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

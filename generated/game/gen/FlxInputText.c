@@ -25,16 +25,49 @@ static const GameVT FlxInputText_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxText_calcFrame,
 	.FlxSprite_set_color = (void *)FlxText_set_color,
 };
+static const As3GcRef FlxInputText_gcRefs[] = {
+	{(uint16_t)offsetof(FlxInputText, acceleration), 0},
+	{(uint16_t)offsetof(FlxInputText, _point), 0},
+	{(uint16_t)offsetof(FlxInputText, colHullX), 0},
+	{(uint16_t)offsetof(FlxInputText, colHullY), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxInputText, colOffsets), 0},
+	{(uint16_t)offsetof(FlxInputText, origin), 0},
+	{(uint16_t)offsetof(FlxInputText, drag), 0},
+	{(uint16_t)offsetof(FlxInputText, _rect), 0},
+	{(uint16_t)offsetof(FlxInputText, velocity), 0},
+	{(uint16_t)offsetof(FlxInputText, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxInputText, colVector), 0},
+	{(uint16_t)offsetof(FlxInputText, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxInputText, _mtx), 0},
+	{(uint16_t)offsetof(FlxInputText, _animations), 0},
+	{(uint16_t)offsetof(FlxInputText, _ct), 0},
+	{(uint16_t)offsetof(FlxInputText, offset), 0},
+	{(uint16_t)offsetof(FlxInputText, _callback), 1},
+	{(uint16_t)offsetof(FlxInputText, _curAnim), 0},
+	{(uint16_t)offsetof(FlxInputText, _framePixels), 0},
+	{(uint16_t)offsetof(FlxInputText, scale), 0},
+	{(uint16_t)offsetof(FlxInputText, _pixels), 0},
+	{(uint16_t)offsetof(FlxInputText, blend), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashRect2), 0},
+	{(uint16_t)offsetof(FlxInputText, _bbb), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashPointZero), 0},
+	{(uint16_t)offsetof(FlxInputText, _flashRect), 0},
+	{(uint16_t)offsetof(FlxInputText, _tf), 0},
+	{(uint16_t)offsetof(FlxInputText, customFilterPattern), 0},
+};
 const As3Class FlxInputText_class = {
 	"FlxInputText", &FlxText_class, NULL,
 	.gvt = &FlxInputText_gvt,
+	.gcRefs = FlxInputText_gcRefs,
+	.gcRefCount = 29,
 };
 
 FlxInputText *FlxInputText_new(Number param1, Number param2, uint32_t param3, uint32_t param4, const char *param5, uint32_t param6, const char *param7, uint32_t param8, const char *param9, Number param10)
 {
 	if (!FlxInputText_inited)
 		FlxInputText_static_init();
-	FlxInputText *self = as3_alloc_obj(sizeof *self);
+	FlxInputText *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxInputText_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -17,16 +17,38 @@ static const GameVT FlxEmitter_gvt = {
 	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
 	.FlxObject_hitRight = (void *)FlxObject_hitRight,
 };
+static const As3GcRef FlxEmitter_gcRefs[] = {
+	{(uint16_t)offsetof(FlxEmitter, acceleration), 0},
+	{(uint16_t)offsetof(FlxEmitter, _point), 0},
+	{(uint16_t)offsetof(FlxEmitter, colHullX), 0},
+	{(uint16_t)offsetof(FlxEmitter, colHullY), 0},
+	{(uint16_t)offsetof(FlxEmitter, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxEmitter, colOffsets), 0},
+	{(uint16_t)offsetof(FlxEmitter, origin), 0},
+	{(uint16_t)offsetof(FlxEmitter, drag), 0},
+	{(uint16_t)offsetof(FlxEmitter, _rect), 0},
+	{(uint16_t)offsetof(FlxEmitter, velocity), 0},
+	{(uint16_t)offsetof(FlxEmitter, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxEmitter, colVector), 0},
+	{(uint16_t)offsetof(FlxEmitter, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxEmitter, members), 0},
+	{(uint16_t)offsetof(FlxEmitter, _last), 0},
+	{(uint16_t)offsetof(FlxEmitter, particleDrag), 0},
+	{(uint16_t)offsetof(FlxEmitter, maxParticleSpeed), 0},
+	{(uint16_t)offsetof(FlxEmitter, minParticleSpeed), 0},
+};
 const As3Class FlxEmitter_class = {
 	"FlxEmitter", &FlxGroup_class, NULL,
 	.gvt = &FlxEmitter_gvt,
+	.gcRefs = FlxEmitter_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxEmitter *FlxEmitter_new(Number param1, Number param2)
 {
 	if (!FlxEmitter_inited)
 		FlxEmitter_static_init();
-	FlxEmitter *self = as3_alloc_obj(sizeof *self);
+	FlxEmitter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxEmitter_class;
 	self->x = NAN;
 	self->y = NAN;

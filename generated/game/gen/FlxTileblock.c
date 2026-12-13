@@ -16,16 +16,37 @@ static const GameVT FlxTileblock_gvt = {
 	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
 	.FlxObject_hitRight = (void *)FlxObject_hitRight,
 };
+static const As3GcRef FlxTileblock_gcRefs[] = {
+	{(uint16_t)offsetof(FlxTileblock, acceleration), 0},
+	{(uint16_t)offsetof(FlxTileblock, _point), 0},
+	{(uint16_t)offsetof(FlxTileblock, colHullX), 0},
+	{(uint16_t)offsetof(FlxTileblock, colHullY), 0},
+	{(uint16_t)offsetof(FlxTileblock, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxTileblock, colOffsets), 0},
+	{(uint16_t)offsetof(FlxTileblock, origin), 0},
+	{(uint16_t)offsetof(FlxTileblock, drag), 0},
+	{(uint16_t)offsetof(FlxTileblock, _rect), 0},
+	{(uint16_t)offsetof(FlxTileblock, velocity), 0},
+	{(uint16_t)offsetof(FlxTileblock, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxTileblock, colVector), 0},
+	{(uint16_t)offsetof(FlxTileblock, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxTileblock, _bbRect), 0},
+	{(uint16_t)offsetof(FlxTileblock, _pixels), 0},
+	{(uint16_t)offsetof(FlxTileblock, _rects), 0},
+	{(uint16_t)offsetof(FlxTileblock, _flashRect), 0},
+};
 const As3Class FlxTileblock_class = {
 	"FlxTileblock", &FlxObject_class, NULL,
 	.gvt = &FlxTileblock_gvt,
+	.gcRefs = FlxTileblock_gcRefs,
+	.gcRefCount = 17,
 };
 
 FlxTileblock *FlxTileblock_new(int32_t param1, int32_t param2, uint32_t param3, uint32_t param4)
 {
 	if (!FlxTileblock_inited)
 		FlxTileblock_static_init();
-	FlxTileblock *self = as3_alloc_obj(sizeof *self);
+	FlxTileblock *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxTileblock_class;
 	self->x = NAN;
 	self->y = NAN;

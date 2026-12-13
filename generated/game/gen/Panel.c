@@ -14,6 +14,8 @@ static const GameVT Panel_gvt = {
 	.DisplayObject_set_width = (void *)Component_set_width,
 	.DisplayObject_get_height = (void *)Component_get_height,
 	.DisplayObject_set_height = (void *)Component_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -29,16 +31,46 @@ static const GameVT Panel_gvt = {
 	.Component_draw = (void *)Panel_draw,
 	.Component_init = (void *)Panel_init,
 };
+static const As3GcRef Panel_gcRefs[] = {
+	{(uint16_t)offsetof(Panel, _listeners), 1},
+	{(uint16_t)offsetof(Panel, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Panel, name), 0},
+	{(uint16_t)offsetof(Panel, _mask), 0},
+	{(uint16_t)offsetof(Panel, _maskOwner), 0},
+	{(uint16_t)offsetof(Panel, _parent), 0},
+	{(uint16_t)offsetof(Panel, loadedBy), 0},
+	{(uint16_t)offsetof(Panel, blendMode), 0},
+	{(uint16_t)offsetof(Panel, filters), 0},
+	{(uint16_t)offsetof(Panel, scrollRect), 0},
+	{(uint16_t)offsetof(Panel, opaqueBackground), 1},
+	{(uint16_t)offsetof(Panel, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Panel, scale9Grid), 0},
+	{(uint16_t)offsetof(Panel, _cacheBd), 0},
+	{(uint16_t)offsetof(Panel, _cacheM), 0},
+	{(uint16_t)offsetof(Panel, _ct), 0},
+	{(uint16_t)offsetof(Panel, focusRect), 1},
+	{(uint16_t)offsetof(Panel, contextMenu), 1},
+	{(uint16_t)offsetof(Panel, _children), 0},
+	{(uint16_t)offsetof(Panel, hitArea), 0},
+	{(uint16_t)offsetof(Panel, soundTransform), 1},
+	{(uint16_t)offsetof(Panel, _graphics), 0},
+	{(uint16_t)offsetof(Panel, Ronda), 0},
+	{(uint16_t)offsetof(Panel, _background), 0},
+	{(uint16_t)offsetof(Panel, Panel___mask), 0},
+	{(uint16_t)offsetof(Panel, content), 0},
+};
 const As3Class Panel_class = {
 	"Panel", &Component_class, NULL,
 	.gvt = &Panel_gvt,
+	.gcRefs = Panel_gcRefs,
+	.gcRefCount = 26,
 };
 
 Panel *Panel_new(DisplayObjectContainer *param1, Number param2, Number param3)
 {
 	if (!Panel_inited)
 		Panel_static_init();
-	Panel *self = as3_alloc_obj(sizeof *self);
+	Panel *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Panel_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

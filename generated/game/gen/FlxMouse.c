@@ -1,13 +1,19 @@
 /* org/flixel/data/FlxMouse.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef FlxMouse_gcRefs[] = {
+	{(uint16_t)offsetof(FlxMouse, ImgDefaultCursor), 0},
+	{(uint16_t)offsetof(FlxMouse, cursor), 0},
+};
 const As3Class FlxMouse_class = {
 	"FlxMouse", NULL, (void *(*)(void))FlxMouse_new,
+	.gcRefs = FlxMouse_gcRefs,
+	.gcRefCount = 2,
 };
 
 FlxMouse *FlxMouse_new(void)
 {
-	FlxMouse *self = as3_alloc_obj(sizeof *self);
+	FlxMouse *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxMouse_class;
 	FlxMouse_ctor(self);
 	return self;

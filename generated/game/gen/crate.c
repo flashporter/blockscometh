@@ -19,16 +19,59 @@ static const GameVT crate_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef crate_gcRefs[] = {
+	{(uint16_t)offsetof(crate, acceleration), 0},
+	{(uint16_t)offsetof(crate, _point), 0},
+	{(uint16_t)offsetof(crate, colHullX), 0},
+	{(uint16_t)offsetof(crate, colHullY), 0},
+	{(uint16_t)offsetof(crate, _flashPoint), 0},
+	{(uint16_t)offsetof(crate, colOffsets), 0},
+	{(uint16_t)offsetof(crate, origin), 0},
+	{(uint16_t)offsetof(crate, drag), 0},
+	{(uint16_t)offsetof(crate, _rect), 0},
+	{(uint16_t)offsetof(crate, velocity), 0},
+	{(uint16_t)offsetof(crate, maxVelocity), 0},
+	{(uint16_t)offsetof(crate, colVector), 0},
+	{(uint16_t)offsetof(crate, scrollFactor), 0},
+	{(uint16_t)offsetof(crate, _mtx), 0},
+	{(uint16_t)offsetof(crate, _animations), 0},
+	{(uint16_t)offsetof(crate, _ct), 0},
+	{(uint16_t)offsetof(crate, offset), 0},
+	{(uint16_t)offsetof(crate, _callback), 1},
+	{(uint16_t)offsetof(crate, _curAnim), 0},
+	{(uint16_t)offsetof(crate, _framePixels), 0},
+	{(uint16_t)offsetof(crate, scale), 0},
+	{(uint16_t)offsetof(crate, _pixels), 0},
+	{(uint16_t)offsetof(crate, blend), 0},
+	{(uint16_t)offsetof(crate, _flashRect2), 0},
+	{(uint16_t)offsetof(crate, _bbb), 0},
+	{(uint16_t)offsetof(crate, _flashPointZero), 0},
+	{(uint16_t)offsetof(crate, _flashRect), 0},
+	{(uint16_t)offsetof(crate, _others), 0},
+	{(uint16_t)offsetof(crate, ImgCrate16), 0},
+	{(uint16_t)offsetof(crate, ImgCrate32x16), 0},
+	{(uint16_t)offsetof(crate, belowObject), 0},
+	{(uint16_t)offsetof(crate, SoundEffect1), 0},
+	{(uint16_t)offsetof(crate, SoundEffect2), 0},
+	{(uint16_t)offsetof(crate, ImgBigDust), 0},
+	{(uint16_t)offsetof(crate, ImgCrate16x32), 0},
+	{(uint16_t)offsetof(crate, gibs), 0},
+	{(uint16_t)offsetof(crate, ImgSmallDust), 0},
+	{(uint16_t)offsetof(crate, dust), 0},
+	{(uint16_t)offsetof(crate, ImgCrate32), 0},
+};
 const As3Class crate_class = {
 	"crate", &FlxSprite_class, NULL,
 	.gvt = &crate_gvt,
+	.gcRefs = crate_gcRefs,
+	.gcRefCount = 39,
 };
 
 crate *crate_new(Number param1, Number param2, As3List *param3)
 {
 	if (!crate_inited)
 		crate_static_init();
-	crate *self = as3_alloc_obj(sizeof *self);
+	crate *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &crate_class;
 	self->x = NAN;
 	self->y = NAN;

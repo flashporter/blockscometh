@@ -20,13 +20,15 @@ bool HB_EDITOR = false;
 
 const As3Class HB_class = {
 	"HB", NULL, (void *(*)(void))HB_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 HB *HB_new(void)
 {
 	if (!HB_inited)
 		HB_static_init();
-	HB *self = as3_alloc_obj(sizeof *self);
+	HB *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HB_class;
 	HB_ctor(self);
 	return self;

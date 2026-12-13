@@ -19,16 +19,48 @@ static const GameVT camera_block_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef camera_block_gcRefs[] = {
+	{(uint16_t)offsetof(camera_block, acceleration), 0},
+	{(uint16_t)offsetof(camera_block, _point), 0},
+	{(uint16_t)offsetof(camera_block, colHullX), 0},
+	{(uint16_t)offsetof(camera_block, colHullY), 0},
+	{(uint16_t)offsetof(camera_block, _flashPoint), 0},
+	{(uint16_t)offsetof(camera_block, colOffsets), 0},
+	{(uint16_t)offsetof(camera_block, origin), 0},
+	{(uint16_t)offsetof(camera_block, drag), 0},
+	{(uint16_t)offsetof(camera_block, _rect), 0},
+	{(uint16_t)offsetof(camera_block, velocity), 0},
+	{(uint16_t)offsetof(camera_block, maxVelocity), 0},
+	{(uint16_t)offsetof(camera_block, colVector), 0},
+	{(uint16_t)offsetof(camera_block, scrollFactor), 0},
+	{(uint16_t)offsetof(camera_block, _mtx), 0},
+	{(uint16_t)offsetof(camera_block, _animations), 0},
+	{(uint16_t)offsetof(camera_block, _ct), 0},
+	{(uint16_t)offsetof(camera_block, offset), 0},
+	{(uint16_t)offsetof(camera_block, _callback), 1},
+	{(uint16_t)offsetof(camera_block, _curAnim), 0},
+	{(uint16_t)offsetof(camera_block, _framePixels), 0},
+	{(uint16_t)offsetof(camera_block, scale), 0},
+	{(uint16_t)offsetof(camera_block, _pixels), 0},
+	{(uint16_t)offsetof(camera_block, blend), 0},
+	{(uint16_t)offsetof(camera_block, _flashRect2), 0},
+	{(uint16_t)offsetof(camera_block, _bbb), 0},
+	{(uint16_t)offsetof(camera_block, _flashPointZero), 0},
+	{(uint16_t)offsetof(camera_block, _flashRect), 0},
+	{(uint16_t)offsetof(camera_block, _followObject), 0},
+};
 const As3Class camera_block_class = {
 	"camera_block", &FlxSprite_class, NULL,
 	.gvt = &camera_block_gvt,
+	.gcRefs = camera_block_gcRefs,
+	.gcRefCount = 28,
 };
 
 camera_block *camera_block_new(int32_t param1, int32_t param2, FlxSprite *param3)
 {
 	if (!camera_block_inited)
 		camera_block_static_init();
-	camera_block *self = as3_alloc_obj(sizeof *self);
+	camera_block *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &camera_block_class;
 	self->x = NAN;
 	self->y = NAN;

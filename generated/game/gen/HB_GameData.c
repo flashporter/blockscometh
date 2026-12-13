@@ -8,13 +8,15 @@ Any HB_GameData_STATE_IDLE;
 
 const As3Class HB_GameData_class = {
 	"HB_GameData", NULL, (void *(*)(void))HB_GameData_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 HB_GameData *HB_GameData_new(void)
 {
 	if (!HB_GameData_inited)
 		HB_GameData_static_init();
-	HB_GameData *self = as3_alloc_obj(sizeof *self);
+	HB_GameData *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HB_GameData_class;
 	HB_GameData_ctor(self);
 	return self;

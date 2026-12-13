@@ -1,15 +1,22 @@
 /* com/bit101/components/Component_Ronda.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef Component_Ronda_gcRefs[] = {
+	{(uint16_t)offsetof(Component_Ronda, fontName), 0},
+	{(uint16_t)offsetof(Component_Ronda, fontStyle), 0},
+	{(uint16_t)offsetof(Component_Ronda, fontType), 0},
+};
 const As3Class Component_Ronda_class = {
 	"Component_Ronda", &FontAsset_class, (void *(*)(void))Component_Ronda_new,
+	.gcRefs = Component_Ronda_gcRefs,
+	.gcRefCount = 3,
 };
 
 Component_Ronda *Component_Ronda_new(void)
 {
 	if (!Component_Ronda_inited)
 		Component_Ronda_static_init();
-	Component_Ronda *self = as3_alloc_obj(sizeof *self);
+	Component_Ronda *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Component_Ronda_class;
 	Font_fields((Font *)self);
 	Component_Ronda_ctor(self);

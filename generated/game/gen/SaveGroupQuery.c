@@ -36,14 +36,29 @@ static const GameVT SaveGroupQuery_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef SaveGroupQuery_gcRefs[] = {
+	{(uint16_t)offsetof(SaveGroupQuery, _listeners), 1},
+	{(uint16_t)offsetof(SaveGroupQuery, _dispatchTarget), 1},
+	{(uint16_t)offsetof(SaveGroupQuery, _group), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _groupBy), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _lookupKeys), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _lookupRatings), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _fileConditions), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _keyConditions), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _ratingConditions), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _sortConditions), 0},
+	{(uint16_t)offsetof(SaveGroupQuery, _results), 0},
+};
 const As3Class SaveGroupQuery_class = {
 	"SaveGroupQuery", &EventDispatcher_class, NULL,
 	.gvt = &SaveGroupQuery_gvt,
+	.gcRefs = SaveGroupQuery_gcRefs,
+	.gcRefCount = 11,
 };
 
 SaveGroupQuery *SaveGroupQuery_new(SaveGroup *param1)
 {
-	SaveGroupQuery *self = as3_alloc_obj(sizeof *self);
+	SaveGroupQuery *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveGroupQuery_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	SaveGroupQuery_ctor(self, param1);

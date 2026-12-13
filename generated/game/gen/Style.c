@@ -14,11 +14,13 @@ Number Style_fontSize = 8;
 
 const As3Class Style_class = {
 	"Style", NULL, (void *(*)(void))Style_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 Style *Style_new(void)
 {
-	Style *self = as3_alloc_obj(sizeof *self);
+	Style *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Style_class;
 	Style_ctor(self);
 	return self;

@@ -43,6 +43,8 @@ static const GameVT HB_GameResources_image_enemy_test_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT HB_GameResources_image_enemy_test_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef HB_GameResources_image_enemy_test_gcRefs[] = {
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _listeners), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _dispatchTarget), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, name), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _mask), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _maskOwner), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _parent), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, loadedBy), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, blendMode), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, filters), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, scrollRect), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, opaqueBackground), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, accessibilityProperties), 1},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, scale9Grid), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _cacheBd), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _cacheM), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _ct), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, bitmapData), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, pixelSnapping), 0},
+};
 const As3Class HB_GameResources_image_enemy_test_class = {
 	"HB_GameResources_image_enemy_test", &BitmapAsset_class, (void *(*)(void))HB_GameResources_image_enemy_test_new,
 	.gvt = &HB_GameResources_image_enemy_test_gvt,
+	.gcRefs = HB_GameResources_image_enemy_test_gcRefs,
+	.gcRefCount = 18,
 };
 
 HB_GameResources_image_enemy_test *HB_GameResources_image_enemy_test_new(void)
 {
 	if (!HB_GameResources_image_enemy_test_inited)
 		HB_GameResources_image_enemy_test_static_init();
-	HB_GameResources_image_enemy_test *self = as3_alloc_obj(sizeof *self);
+	HB_GameResources_image_enemy_test *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HB_GameResources_image_enemy_test_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

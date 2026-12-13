@@ -43,6 +43,8 @@ static const GameVT BlocksGameScreen_ImgTwitterBig_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT BlocksGameScreen_ImgTwitterBig_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef BlocksGameScreen_ImgTwitterBig_gcRefs[] = {
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _listeners), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, name), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _mask), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _maskOwner), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _parent), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, loadedBy), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, blendMode), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, filters), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, scrollRect), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, opaqueBackground), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, accessibilityProperties), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, scale9Grid), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _cacheBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _cacheM), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _ct), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, bitmapData), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, pixelSnapping), 0},
+};
 const As3Class BlocksGameScreen_ImgTwitterBig_class = {
 	"BlocksGameScreen_ImgTwitterBig", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgTwitterBig_new,
 	.gvt = &BlocksGameScreen_ImgTwitterBig_gvt,
+	.gcRefs = BlocksGameScreen_ImgTwitterBig_gcRefs,
+	.gcRefCount = 18,
 };
 
 BlocksGameScreen_ImgTwitterBig *BlocksGameScreen_ImgTwitterBig_new(void)
 {
 	if (!BlocksGameScreen_ImgTwitterBig_inited)
 		BlocksGameScreen_ImgTwitterBig_static_init();
-	BlocksGameScreen_ImgTwitterBig *self = as3_alloc_obj(sizeof *self);
+	BlocksGameScreen_ImgTwitterBig *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlocksGameScreen_ImgTwitterBig_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

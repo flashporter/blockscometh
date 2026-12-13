@@ -45,6 +45,8 @@ static const GameVT titleScreen_trans_gvt = {
 	.DisplayObject_set_width = (void *)MovieClipLoaderAsset_set_width,
 	.DisplayObject_get_height = (void *)MovieClipLoaderAsset_get_height,
 	.DisplayObject_set_height = (void *)MovieClipLoaderAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -115,16 +117,52 @@ static const GameVT titleScreen_trans_gvt = {
 	.MovieClipAsset_get_measuredWidth = (void *)MovieClipLoaderAsset_get_measuredWidth,
 	.MovieClipAsset_get_measuredHeight = (void *)MovieClipLoaderAsset_get_measuredHeight,
 };
+static const As3GcRef titleScreen_trans_gcRefs[] = {
+	{(uint16_t)offsetof(titleScreen_trans, _dyn), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _listeners), 1},
+	{(uint16_t)offsetof(titleScreen_trans, _dispatchTarget), 1},
+	{(uint16_t)offsetof(titleScreen_trans, name), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _mask), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _maskOwner), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _parent), 0},
+	{(uint16_t)offsetof(titleScreen_trans, loadedBy), 0},
+	{(uint16_t)offsetof(titleScreen_trans, blendMode), 0},
+	{(uint16_t)offsetof(titleScreen_trans, filters), 0},
+	{(uint16_t)offsetof(titleScreen_trans, scrollRect), 0},
+	{(uint16_t)offsetof(titleScreen_trans, opaqueBackground), 1},
+	{(uint16_t)offsetof(titleScreen_trans, accessibilityProperties), 1},
+	{(uint16_t)offsetof(titleScreen_trans, scale9Grid), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _cacheBd), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _cacheM), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _ct), 0},
+	{(uint16_t)offsetof(titleScreen_trans, focusRect), 1},
+	{(uint16_t)offsetof(titleScreen_trans, contextMenu), 1},
+	{(uint16_t)offsetof(titleScreen_trans, _children), 0},
+	{(uint16_t)offsetof(titleScreen_trans, hitArea), 0},
+	{(uint16_t)offsetof(titleScreen_trans, soundTransform), 1},
+	{(uint16_t)offsetof(titleScreen_trans, _graphics), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _swfShow), 1},
+	{(uint16_t)offsetof(titleScreen_trans, _swfDraw), 1},
+	{(uint16_t)offsetof(titleScreen_trans, _labelNames), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _labelFrames), 0},
+	{(uint16_t)offsetof(titleScreen_trans, _scripts), 1},
+	{(uint16_t)offsetof(titleScreen_trans, currentScene), 1},
+	{(uint16_t)offsetof(titleScreen_trans, scenes), 0},
+	{(uint16_t)offsetof(titleScreen_trans, loader), 0},
+	{(uint16_t)offsetof(titleScreen_trans, dataClass), 0},
+};
 const As3Class titleScreen_trans_class = {
 	"titleScreen_trans", &MovieClipLoaderAsset_class, (void *(*)(void))titleScreen_trans_new,
 	.gvt = &titleScreen_trans_gvt,
+	.gcRefs = titleScreen_trans_gcRefs,
+	.gcRefCount = 32,
 };
 
 titleScreen_trans *titleScreen_trans_new(void)
 {
 	if (!titleScreen_trans_inited)
 		titleScreen_trans_static_init();
-	titleScreen_trans *self = as3_alloc_obj(sizeof *self);
+	titleScreen_trans *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &titleScreen_trans_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

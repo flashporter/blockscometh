@@ -1,13 +1,21 @@
 /* com/newgrounds/Score.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef Score_gcRefs[] = {
+	{(uint16_t)offsetof(Score, _board), 0},
+	{(uint16_t)offsetof(Score, _username), 0},
+	{(uint16_t)offsetof(Score, _value), 0},
+	{(uint16_t)offsetof(Score, _tag), 0},
+};
 const As3Class Score_class = {
 	"Score", NULL, NULL,
+	.gcRefs = Score_gcRefs,
+	.gcRefCount = 4,
 };
 
 Score *Score_new(ScoreBoard *param1, Number param2, const char *param3, const char *param4, uint32_t param5, const char *param6)
 {
-	Score *self = as3_alloc_obj(sizeof *self);
+	Score *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Score_class;
 	Score_ctor(self, param1, param2, param3, param4, param5, param6);
 	return self;

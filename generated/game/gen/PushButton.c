@@ -14,6 +14,8 @@ static const GameVT PushButton_gvt = {
 	.DisplayObject_set_width = (void *)Component_set_width,
 	.DisplayObject_get_height = (void *)Component_get_height,
 	.DisplayObject_set_height = (void *)Component_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -29,16 +31,47 @@ static const GameVT PushButton_gvt = {
 	.Component_draw = (void *)PushButton_draw,
 	.Component_init = (void *)PushButton_init,
 };
+static const As3GcRef PushButton_gcRefs[] = {
+	{(uint16_t)offsetof(PushButton, _listeners), 1},
+	{(uint16_t)offsetof(PushButton, _dispatchTarget), 1},
+	{(uint16_t)offsetof(PushButton, name), 0},
+	{(uint16_t)offsetof(PushButton, _mask), 0},
+	{(uint16_t)offsetof(PushButton, _maskOwner), 0},
+	{(uint16_t)offsetof(PushButton, _parent), 0},
+	{(uint16_t)offsetof(PushButton, loadedBy), 0},
+	{(uint16_t)offsetof(PushButton, blendMode), 0},
+	{(uint16_t)offsetof(PushButton, filters), 0},
+	{(uint16_t)offsetof(PushButton, scrollRect), 0},
+	{(uint16_t)offsetof(PushButton, opaqueBackground), 1},
+	{(uint16_t)offsetof(PushButton, accessibilityProperties), 1},
+	{(uint16_t)offsetof(PushButton, scale9Grid), 0},
+	{(uint16_t)offsetof(PushButton, _cacheBd), 0},
+	{(uint16_t)offsetof(PushButton, _cacheM), 0},
+	{(uint16_t)offsetof(PushButton, _ct), 0},
+	{(uint16_t)offsetof(PushButton, focusRect), 1},
+	{(uint16_t)offsetof(PushButton, contextMenu), 1},
+	{(uint16_t)offsetof(PushButton, _children), 0},
+	{(uint16_t)offsetof(PushButton, hitArea), 0},
+	{(uint16_t)offsetof(PushButton, soundTransform), 1},
+	{(uint16_t)offsetof(PushButton, _graphics), 0},
+	{(uint16_t)offsetof(PushButton, Ronda), 0},
+	{(uint16_t)offsetof(PushButton, _labelText), 0},
+	{(uint16_t)offsetof(PushButton, _back), 0},
+	{(uint16_t)offsetof(PushButton, _label), 0},
+	{(uint16_t)offsetof(PushButton, _face), 0},
+};
 const As3Class PushButton_class = {
 	"PushButton", &Component_class, NULL,
 	.gvt = &PushButton_gvt,
+	.gcRefs = PushButton_gcRefs,
+	.gcRefCount = 27,
 };
 
 PushButton *PushButton_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4, Any param5)
 {
 	if (!PushButton_inited)
 		PushButton_static_init();
-	PushButton *self = as3_alloc_obj(sizeof *self);
+	PushButton *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &PushButton_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

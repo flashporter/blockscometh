@@ -43,6 +43,8 @@ static const GameVT FlxPreloader_ImgLogoLight_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPreloader_ImgLogoLight_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPreloader_ImgLogoLight_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _listeners), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, name), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _mask), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _parent), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, blendMode), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, filters), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, _ct), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoLight, pixelSnapping), 0},
+};
 const As3Class FlxPreloader_ImgLogoLight_class = {
 	"FlxPreloader_ImgLogoLight", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgLogoLight_new,
 	.gvt = &FlxPreloader_ImgLogoLight_gvt,
+	.gcRefs = FlxPreloader_ImgLogoLight_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPreloader_ImgLogoLight *FlxPreloader_ImgLogoLight_new(void)
 {
 	if (!FlxPreloader_ImgLogoLight_inited)
 		FlxPreloader_ImgLogoLight_static_init();
-	FlxPreloader_ImgLogoLight *self = as3_alloc_obj(sizeof *self);
+	FlxPreloader_ImgLogoLight *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPreloader_ImgLogoLight_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

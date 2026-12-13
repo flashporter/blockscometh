@@ -24,14 +24,24 @@ const char *APIEvent_VOTE_COMPLETE = "voteComplete";
 static const GameVT APIEvent_gvt = {
 	.Event_clone = (void *)Event_clone,
 };
+static const As3GcRef APIEvent_gcRefs[] = {
+	{(uint16_t)offsetof(APIEvent, type), 0},
+	{(uint16_t)offsetof(APIEvent, target), 1},
+	{(uint16_t)offsetof(APIEvent, currentTarget), 1},
+	{(uint16_t)offsetof(APIEvent, _data), 1},
+	{(uint16_t)offsetof(APIEvent, _target), 1},
+	{(uint16_t)offsetof(APIEvent, _error), 0},
+};
 const As3Class APIEvent_class = {
 	"APIEvent", &Event_class, NULL,
 	.gvt = &APIEvent_gvt,
+	.gcRefs = APIEvent_gcRefs,
+	.gcRefCount = 6,
 };
 
 APIEvent *APIEvent_new(const char *param1, bool param2, Any param3)
 {
-	APIEvent *self = as3_alloc_obj(sizeof *self);
+	APIEvent *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &APIEvent_class;
 	Event_fields((Event *)self);
 	APIEvent_ctor(self, param1, param2, param3);

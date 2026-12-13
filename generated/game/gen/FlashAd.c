@@ -57,6 +57,8 @@ static const GameVT FlashAd_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -69,16 +71,47 @@ static const GameVT FlashAd_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlashAd_gcRefs[] = {
+	{(uint16_t)offsetof(FlashAd, _listeners), 1},
+	{(uint16_t)offsetof(FlashAd, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlashAd, name), 0},
+	{(uint16_t)offsetof(FlashAd, _mask), 0},
+	{(uint16_t)offsetof(FlashAd, _maskOwner), 0},
+	{(uint16_t)offsetof(FlashAd, _parent), 0},
+	{(uint16_t)offsetof(FlashAd, loadedBy), 0},
+	{(uint16_t)offsetof(FlashAd, blendMode), 0},
+	{(uint16_t)offsetof(FlashAd, filters), 0},
+	{(uint16_t)offsetof(FlashAd, scrollRect), 0},
+	{(uint16_t)offsetof(FlashAd, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlashAd, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlashAd, scale9Grid), 0},
+	{(uint16_t)offsetof(FlashAd, _cacheBd), 0},
+	{(uint16_t)offsetof(FlashAd, _cacheM), 0},
+	{(uint16_t)offsetof(FlashAd, _ct), 0},
+	{(uint16_t)offsetof(FlashAd, focusRect), 1},
+	{(uint16_t)offsetof(FlashAd, contextMenu), 1},
+	{(uint16_t)offsetof(FlashAd, _children), 0},
+	{(uint16_t)offsetof(FlashAd, hitArea), 0},
+	{(uint16_t)offsetof(FlashAd, soundTransform), 1},
+	{(uint16_t)offsetof(FlashAd, _graphics), 0},
+	{(uint16_t)offsetof(FlashAd, background), 0},
+	{(uint16_t)offsetof(FlashAd, _adURLLoader), 0},
+	{(uint16_t)offsetof(FlashAd, _adRect), 0},
+	{(uint16_t)offsetof(FlashAd, FlashAd___mask), 0},
+	{(uint16_t)offsetof(FlashAd, _ad), 0},
+};
 const As3Class FlashAd_class = {
 	"FlashAd", &Sprite_class, NULL,
 	.gvt = &FlashAd_gvt,
+	.gcRefs = FlashAd_gcRefs,
+	.gcRefCount = 27,
 };
 
 FlashAd *FlashAd_new(bool param1)
 {
 	if (!FlashAd_inited)
 		FlashAd_static_init();
-	FlashAd *self = as3_alloc_obj(sizeof *self);
+	FlashAd *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlashAd_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

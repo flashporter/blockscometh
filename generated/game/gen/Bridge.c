@@ -4,13 +4,20 @@
 static As3DynSite _dx1; /* a dynamic access's site */
 static As3DynSite _dx2; /* a dynamic access's site */
 
+static const As3GcRef Bridge_gcRefs[] = {
+	{(uint16_t)offsetof(Bridge, _inConnection), 0},
+	{(uint16_t)offsetof(Bridge, _outConnection), 0},
+	{(uint16_t)offsetof(Bridge, _widgetId), 0},
+};
 const As3Class Bridge_class = {
 	"Bridge", NULL, NULL,
+	.gcRefs = Bridge_gcRefs,
+	.gcRefCount = 3,
 };
 
 Bridge *Bridge_new(const char *param1)
 {
-	Bridge *self = as3_alloc_obj(sizeof *self);
+	Bridge *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Bridge_class;
 	Bridge_ctor(self, param1);
 	return self;

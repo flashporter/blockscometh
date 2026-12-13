@@ -43,6 +43,8 @@ static const GameVT crate_ImgCrate32x16_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT crate_ImgCrate32x16_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef crate_ImgCrate32x16_gcRefs[] = {
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _listeners), 1},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _dispatchTarget), 1},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, name), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _mask), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _maskOwner), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _parent), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, loadedBy), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, blendMode), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, filters), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, scrollRect), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, opaqueBackground), 1},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, accessibilityProperties), 1},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, scale9Grid), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _cacheBd), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _cacheM), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, _ct), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, bitmapData), 0},
+	{(uint16_t)offsetof(crate_ImgCrate32x16, pixelSnapping), 0},
+};
 const As3Class crate_ImgCrate32x16_class = {
 	"crate_ImgCrate32x16", &BitmapAsset_class, (void *(*)(void))crate_ImgCrate32x16_new,
 	.gvt = &crate_ImgCrate32x16_gvt,
+	.gcRefs = crate_ImgCrate32x16_gcRefs,
+	.gcRefCount = 18,
 };
 
 crate_ImgCrate32x16 *crate_ImgCrate32x16_new(void)
 {
 	if (!crate_ImgCrate32x16_inited)
 		crate_ImgCrate32x16_static_init();
-	crate_ImgCrate32x16 *self = as3_alloc_obj(sizeof *self);
+	crate_ImgCrate32x16 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &crate_ImgCrate32x16_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

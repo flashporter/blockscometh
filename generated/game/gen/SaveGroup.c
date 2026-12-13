@@ -34,15 +34,24 @@ uint32_t SaveGroup_TYPE_MODERATED = 3;
 As3List *SaveGroup_KEY_TYPES;
 Any SaveGroup_TYPES = {.tag = ANY_T_NULL};
 
+static const As3GcRef SaveGroup_gcRefs[] = {
+	{(uint16_t)offsetof(SaveGroup, _name), 0},
+	{(uint16_t)offsetof(SaveGroup, _keys), 0},
+	{(uint16_t)offsetof(SaveGroup, _ratings), 0},
+	{(uint16_t)offsetof(SaveGroup, _files), 0},
+	{(uint16_t)offsetof(SaveGroup, _query), 0},
+};
 const As3Class SaveGroup_class = {
 	"SaveGroup", NULL, NULL,
+	.gcRefs = SaveGroup_gcRefs,
+	.gcRefCount = 5,
 };
 
 SaveGroup *SaveGroup_new(uint32_t param1, const char *param2, uint32_t param3)
 {
 	if (!SaveGroup_inited)
 		SaveGroup_static_init();
-	SaveGroup *self = as3_alloc_obj(sizeof *self);
+	SaveGroup *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &SaveGroup_class;
 	SaveGroup_ctor(self, param1, param2, param3);
 	return self;

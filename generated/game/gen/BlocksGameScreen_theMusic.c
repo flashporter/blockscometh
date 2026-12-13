@@ -12,16 +12,25 @@ static const GameVT BlocksGameScreen_theMusic_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef BlocksGameScreen_theMusic_gcRefs[] = {
+	{(uint16_t)offsetof(BlocksGameScreen_theMusic, _listeners), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_theMusic, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_theMusic, _pcm), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_theMusic, url), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_theMusic, id3), 1},
+};
 const As3Class BlocksGameScreen_theMusic_class = {
 	"BlocksGameScreen_theMusic", &SoundAsset_class, (void *(*)(void))BlocksGameScreen_theMusic_new,
 	.gvt = &BlocksGameScreen_theMusic_gvt,
+	.gcRefs = BlocksGameScreen_theMusic_gcRefs,
+	.gcRefCount = 5,
 };
 
 BlocksGameScreen_theMusic *BlocksGameScreen_theMusic_new(void)
 {
 	if (!BlocksGameScreen_theMusic_inited)
 		BlocksGameScreen_theMusic_static_init();
-	BlocksGameScreen_theMusic *self = as3_alloc_obj(sizeof *self);
+	BlocksGameScreen_theMusic *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlocksGameScreen_theMusic_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

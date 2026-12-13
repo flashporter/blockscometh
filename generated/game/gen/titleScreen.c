@@ -34,6 +34,8 @@ static const GameVT titleScreen_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -46,16 +48,60 @@ static const GameVT titleScreen_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef titleScreen_gcRefs[] = {
+	{(uint16_t)offsetof(titleScreen, _listeners), 1},
+	{(uint16_t)offsetof(titleScreen, _dispatchTarget), 1},
+	{(uint16_t)offsetof(titleScreen, name), 0},
+	{(uint16_t)offsetof(titleScreen, _mask), 0},
+	{(uint16_t)offsetof(titleScreen, _maskOwner), 0},
+	{(uint16_t)offsetof(titleScreen, _parent), 0},
+	{(uint16_t)offsetof(titleScreen, loadedBy), 0},
+	{(uint16_t)offsetof(titleScreen, blendMode), 0},
+	{(uint16_t)offsetof(titleScreen, filters), 0},
+	{(uint16_t)offsetof(titleScreen, scrollRect), 0},
+	{(uint16_t)offsetof(titleScreen, opaqueBackground), 1},
+	{(uint16_t)offsetof(titleScreen, accessibilityProperties), 1},
+	{(uint16_t)offsetof(titleScreen, scale9Grid), 0},
+	{(uint16_t)offsetof(titleScreen, _cacheBd), 0},
+	{(uint16_t)offsetof(titleScreen, _cacheM), 0},
+	{(uint16_t)offsetof(titleScreen, _ct), 0},
+	{(uint16_t)offsetof(titleScreen, focusRect), 1},
+	{(uint16_t)offsetof(titleScreen, contextMenu), 1},
+	{(uint16_t)offsetof(titleScreen, _children), 0},
+	{(uint16_t)offsetof(titleScreen, hitArea), 0},
+	{(uint16_t)offsetof(titleScreen, soundTransform), 1},
+	{(uint16_t)offsetof(titleScreen, _graphics), 0},
+	{(uint16_t)offsetof(titleScreen, defaultGroup), 0},
+	{(uint16_t)offsetof(titleScreen, ImgHelp), 0},
+	{(uint16_t)offsetof(titleScreen, loader), 0},
+	{(uint16_t)offsetof(titleScreen, mc), 0},
+	{(uint16_t)offsetof(titleScreen, errorGame), 0},
+	{(uint16_t)offsetof(titleScreen, nextGameState), 0},
+	{(uint16_t)offsetof(titleScreen, ImgMore), 0},
+	{(uint16_t)offsetof(titleScreen, trans), 0},
+	{(uint16_t)offsetof(titleScreen, waitforload), 1},
+	{(uint16_t)offsetof(titleScreen, ImgGB), 0},
+	{(uint16_t)offsetof(titleScreen, theMusic), 0},
+	{(uint16_t)offsetof(titleScreen, startGameShadow), 0},
+	{(uint16_t)offsetof(titleScreen, errorGameShadow), 0},
+	{(uint16_t)offsetof(titleScreen, controlesGame), 0},
+	{(uint16_t)offsetof(titleScreen, controlesGameShadow), 0},
+	{(uint16_t)offsetof(titleScreen, l), 0},
+	{(uint16_t)offsetof(titleScreen, animations), 0},
+	{(uint16_t)offsetof(titleScreen, startGame), 0},
+};
 const As3Class titleScreen_class = {
 	"titleScreen", &FlxState_class, (void *(*)(void))titleScreen_new,
 	.gvt = &titleScreen_gvt,
+	.gcRefs = titleScreen_gcRefs,
+	.gcRefCount = 40,
 };
 
 titleScreen *titleScreen_new(void)
 {
 	if (!titleScreen_inited)
 		titleScreen_static_init();
-	titleScreen *self = as3_alloc_obj(sizeof *self);
+	titleScreen *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &titleScreen_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

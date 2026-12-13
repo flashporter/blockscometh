@@ -11,13 +11,15 @@ GTweener *GTweener_instance;
 
 const As3Class GTweener_class = {
 	"GTweener", NULL, (void *(*)(void))GTweener_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 GTweener *GTweener_new(void)
 {
 	if (!GTweener_inited)
 		GTweener_static_init();
-	GTweener *self = as3_alloc_obj(sizeof *self);
+	GTweener *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GTweener_class;
 	GTweener_ctor(self);
 	return self;

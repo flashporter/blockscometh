@@ -39,11 +39,13 @@ int32_t HB_Data_Engine_lastScoreObtain = 0;
 
 const As3Class HB_Data_Engine_class = {
 	"HB_Data_Engine", NULL, (void *(*)(void))HB_Data_Engine_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 HB_Data_Engine *HB_Data_Engine_new(void)
 {
-	HB_Data_Engine *self = as3_alloc_obj(sizeof *self);
+	HB_Data_Engine *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HB_Data_Engine_class;
 	HB_Data_Engine_ctor(self);
 	return self;

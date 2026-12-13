@@ -27,6 +27,8 @@ static const GameVT creditsScreen_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -39,16 +41,60 @@ static const GameVT creditsScreen_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef creditsScreen_gcRefs[] = {
+	{(uint16_t)offsetof(creditsScreen, _listeners), 1},
+	{(uint16_t)offsetof(creditsScreen, _dispatchTarget), 1},
+	{(uint16_t)offsetof(creditsScreen, name), 0},
+	{(uint16_t)offsetof(creditsScreen, _mask), 0},
+	{(uint16_t)offsetof(creditsScreen, _maskOwner), 0},
+	{(uint16_t)offsetof(creditsScreen, _parent), 0},
+	{(uint16_t)offsetof(creditsScreen, loadedBy), 0},
+	{(uint16_t)offsetof(creditsScreen, blendMode), 0},
+	{(uint16_t)offsetof(creditsScreen, filters), 0},
+	{(uint16_t)offsetof(creditsScreen, scrollRect), 0},
+	{(uint16_t)offsetof(creditsScreen, opaqueBackground), 1},
+	{(uint16_t)offsetof(creditsScreen, accessibilityProperties), 1},
+	{(uint16_t)offsetof(creditsScreen, scale9Grid), 0},
+	{(uint16_t)offsetof(creditsScreen, _cacheBd), 0},
+	{(uint16_t)offsetof(creditsScreen, _cacheM), 0},
+	{(uint16_t)offsetof(creditsScreen, _ct), 0},
+	{(uint16_t)offsetof(creditsScreen, focusRect), 1},
+	{(uint16_t)offsetof(creditsScreen, contextMenu), 1},
+	{(uint16_t)offsetof(creditsScreen, _children), 0},
+	{(uint16_t)offsetof(creditsScreen, hitArea), 0},
+	{(uint16_t)offsetof(creditsScreen, soundTransform), 1},
+	{(uint16_t)offsetof(creditsScreen, _graphics), 0},
+	{(uint16_t)offsetof(creditsScreen, defaultGroup), 0},
+	{(uint16_t)offsetof(creditsScreen, trans), 0},
+	{(uint16_t)offsetof(creditsScreen, loader), 0},
+	{(uint16_t)offsetof(creditsScreen, backtogame), 1},
+	{(uint16_t)offsetof(creditsScreen, mc), 0},
+	{(uint16_t)offsetof(creditsScreen, errorGame), 0},
+	{(uint16_t)offsetof(creditsScreen, nextGameState), 0},
+	{(uint16_t)offsetof(creditsScreen, controlesGame), 0},
+	{(uint16_t)offsetof(creditsScreen, errorGameShadow), 0},
+	{(uint16_t)offsetof(creditsScreen, controlesGameShadow), 0},
+	{(uint16_t)offsetof(creditsScreen, ImgBack), 0},
+	{(uint16_t)offsetof(creditsScreen, l), 0},
+	{(uint16_t)offsetof(creditsScreen, startGameShadow), 0},
+	{(uint16_t)offsetof(creditsScreen, waitforload), 1},
+	{(uint16_t)offsetof(creditsScreen, startGame), 0},
+	{(uint16_t)offsetof(creditsScreen, animations), 0},
+	{(uint16_t)offsetof(creditsScreen, theMusic), 0},
+	{(uint16_t)offsetof(creditsScreen, ImgGB), 0},
+};
 const As3Class creditsScreen_class = {
 	"creditsScreen", &FlxState_class, (void *(*)(void))creditsScreen_new,
 	.gvt = &creditsScreen_gvt,
+	.gcRefs = creditsScreen_gcRefs,
+	.gcRefCount = 40,
 };
 
 creditsScreen *creditsScreen_new(void)
 {
 	if (!creditsScreen_inited)
 		creditsScreen_static_init();
-	creditsScreen *self = as3_alloc_obj(sizeof *self);
+	creditsScreen *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &creditsScreen_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

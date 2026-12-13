@@ -43,6 +43,8 @@ static const GameVT blockPause_ImgKeyMinus_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT blockPause_ImgKeyMinus_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef blockPause_ImgKeyMinus_gcRefs[] = {
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _listeners), 1},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _dispatchTarget), 1},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, name), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _mask), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _maskOwner), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _parent), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, loadedBy), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, blendMode), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, filters), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, scrollRect), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, opaqueBackground), 1},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, accessibilityProperties), 1},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, scale9Grid), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _cacheBd), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _cacheM), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, _ct), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, bitmapData), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyMinus, pixelSnapping), 0},
+};
 const As3Class blockPause_ImgKeyMinus_class = {
 	"blockPause_ImgKeyMinus", &BitmapAsset_class, (void *(*)(void))blockPause_ImgKeyMinus_new,
 	.gvt = &blockPause_ImgKeyMinus_gvt,
+	.gcRefs = blockPause_ImgKeyMinus_gcRefs,
+	.gcRefCount = 18,
 };
 
 blockPause_ImgKeyMinus *blockPause_ImgKeyMinus_new(void)
 {
 	if (!blockPause_ImgKeyMinus_inited)
 		blockPause_ImgKeyMinus_static_init();
-	blockPause_ImgKeyMinus *self = as3_alloc_obj(sizeof *self);
+	blockPause_ImgKeyMinus *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &blockPause_ImgKeyMinus_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

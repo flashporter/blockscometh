@@ -43,6 +43,8 @@ static const GameVT FlxPreloader_ImgLogo_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT FlxPreloader_ImgLogo_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef FlxPreloader_ImgLogo_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _listeners), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, name), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _mask), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _parent), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, loadedBy), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, blendMode), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, filters), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, scrollRect), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _cacheM), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _ct), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, bitmapData), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, pixelSnapping), 0},
+};
 const As3Class FlxPreloader_ImgLogo_class = {
 	"FlxPreloader_ImgLogo", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgLogo_new,
 	.gvt = &FlxPreloader_ImgLogo_gvt,
+	.gcRefs = FlxPreloader_ImgLogo_gcRefs,
+	.gcRefCount = 18,
 };
 
 FlxPreloader_ImgLogo *FlxPreloader_ImgLogo_new(void)
 {
 	if (!FlxPreloader_ImgLogo_inited)
 		FlxPreloader_ImgLogo_static_init();
-	FlxPreloader_ImgLogo *self = as3_alloc_obj(sizeof *self);
+	FlxPreloader_ImgLogo *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPreloader_ImgLogo_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

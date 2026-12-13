@@ -7,11 +7,13 @@ Any HighScores_SubmitCallback = {.tag = ANY_T_NULL};
 
 const As3Class HighScores_class = {
 	"HighScores", NULL, (void *(*)(void))HighScores_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 HighScores *HighScores_new(void)
 {
-	HighScores *self = as3_alloc_obj(sizeof *self);
+	HighScores *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HighScores_class;
 	HighScores_ctor(self);
 	return self;

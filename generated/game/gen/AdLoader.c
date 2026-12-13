@@ -14,6 +14,8 @@ static const GameVT AdLoader_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,44 @@ static const GameVT AdLoader_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef AdLoader_gcRefs[] = {
+	{(uint16_t)offsetof(AdLoader, _listeners), 1},
+	{(uint16_t)offsetof(AdLoader, _dispatchTarget), 1},
+	{(uint16_t)offsetof(AdLoader, name), 0},
+	{(uint16_t)offsetof(AdLoader, _mask), 0},
+	{(uint16_t)offsetof(AdLoader, _maskOwner), 0},
+	{(uint16_t)offsetof(AdLoader, _parent), 0},
+	{(uint16_t)offsetof(AdLoader, loadedBy), 0},
+	{(uint16_t)offsetof(AdLoader, blendMode), 0},
+	{(uint16_t)offsetof(AdLoader, filters), 0},
+	{(uint16_t)offsetof(AdLoader, scrollRect), 0},
+	{(uint16_t)offsetof(AdLoader, opaqueBackground), 1},
+	{(uint16_t)offsetof(AdLoader, accessibilityProperties), 1},
+	{(uint16_t)offsetof(AdLoader, scale9Grid), 0},
+	{(uint16_t)offsetof(AdLoader, _cacheBd), 0},
+	{(uint16_t)offsetof(AdLoader, _cacheM), 0},
+	{(uint16_t)offsetof(AdLoader, _ct), 0},
+	{(uint16_t)offsetof(AdLoader, focusRect), 1},
+	{(uint16_t)offsetof(AdLoader, contextMenu), 1},
+	{(uint16_t)offsetof(AdLoader, _children), 0},
+	{(uint16_t)offsetof(AdLoader, hitArea), 0},
+	{(uint16_t)offsetof(AdLoader, soundTransform), 1},
+	{(uint16_t)offsetof(AdLoader, _graphics), 0},
+	{(uint16_t)offsetof(AdLoader, cpmstarLoader), 0},
+	{(uint16_t)offsetof(AdLoader, contentspotid), 0},
+};
 const As3Class AdLoader_class = {
 	"AdLoader", &Sprite_class, NULL,
 	.gvt = &AdLoader_gvt,
+	.gcRefs = AdLoader_gcRefs,
+	.gcRefCount = 24,
 };
 
 AdLoader *AdLoader_new(const char *param1)
 {
 	if (!AdLoader_inited)
 		AdLoader_static_init();
-	AdLoader *self = as3_alloc_obj(sizeof *self);
+	AdLoader *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &AdLoader_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

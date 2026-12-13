@@ -19,16 +19,47 @@ static const GameVT game_object_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef game_object_gcRefs[] = {
+	{(uint16_t)offsetof(game_object, acceleration), 0},
+	{(uint16_t)offsetof(game_object, _point), 0},
+	{(uint16_t)offsetof(game_object, colHullX), 0},
+	{(uint16_t)offsetof(game_object, colHullY), 0},
+	{(uint16_t)offsetof(game_object, _flashPoint), 0},
+	{(uint16_t)offsetof(game_object, colOffsets), 0},
+	{(uint16_t)offsetof(game_object, origin), 0},
+	{(uint16_t)offsetof(game_object, drag), 0},
+	{(uint16_t)offsetof(game_object, _rect), 0},
+	{(uint16_t)offsetof(game_object, velocity), 0},
+	{(uint16_t)offsetof(game_object, maxVelocity), 0},
+	{(uint16_t)offsetof(game_object, colVector), 0},
+	{(uint16_t)offsetof(game_object, scrollFactor), 0},
+	{(uint16_t)offsetof(game_object, _mtx), 0},
+	{(uint16_t)offsetof(game_object, _animations), 0},
+	{(uint16_t)offsetof(game_object, _ct), 0},
+	{(uint16_t)offsetof(game_object, offset), 0},
+	{(uint16_t)offsetof(game_object, _callback), 1},
+	{(uint16_t)offsetof(game_object, _curAnim), 0},
+	{(uint16_t)offsetof(game_object, _framePixels), 0},
+	{(uint16_t)offsetof(game_object, scale), 0},
+	{(uint16_t)offsetof(game_object, _pixels), 0},
+	{(uint16_t)offsetof(game_object, blend), 0},
+	{(uint16_t)offsetof(game_object, _flashRect2), 0},
+	{(uint16_t)offsetof(game_object, _bbb), 0},
+	{(uint16_t)offsetof(game_object, _flashPointZero), 0},
+	{(uint16_t)offsetof(game_object, _flashRect), 0},
+};
 const As3Class game_object_class = {
 	"game_object", &FlxSprite_class, NULL,
 	.gvt = &game_object_gvt,
+	.gcRefs = game_object_gcRefs,
+	.gcRefCount = 27,
 };
 
 game_object *game_object_new(Number param1, Number param2, const void *param3)
 {
 	if (!game_object_inited)
 		game_object_static_init();
-	game_object *self = as3_alloc_obj(sizeof *self);
+	game_object *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &game_object_class;
 	self->x = NAN;
 	self->y = NAN;

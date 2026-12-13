@@ -12,16 +12,25 @@ static const GameVT crate_SoundEffect1_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef crate_SoundEffect1_gcRefs[] = {
+	{(uint16_t)offsetof(crate_SoundEffect1, _listeners), 1},
+	{(uint16_t)offsetof(crate_SoundEffect1, _dispatchTarget), 1},
+	{(uint16_t)offsetof(crate_SoundEffect1, _pcm), 0},
+	{(uint16_t)offsetof(crate_SoundEffect1, url), 0},
+	{(uint16_t)offsetof(crate_SoundEffect1, id3), 1},
+};
 const As3Class crate_SoundEffect1_class = {
 	"crate_SoundEffect1", &SoundAsset_class, (void *(*)(void))crate_SoundEffect1_new,
 	.gvt = &crate_SoundEffect1_gvt,
+	.gcRefs = crate_SoundEffect1_gcRefs,
+	.gcRefCount = 5,
 };
 
 crate_SoundEffect1 *crate_SoundEffect1_new(void)
 {
 	if (!crate_SoundEffect1_inited)
 		crate_SoundEffect1_static_init();
-	crate_SoundEffect1 *self = as3_alloc_obj(sizeof *self);
+	crate_SoundEffect1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &crate_SoundEffect1_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

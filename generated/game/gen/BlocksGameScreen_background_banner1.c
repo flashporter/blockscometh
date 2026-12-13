@@ -43,6 +43,8 @@ static const GameVT BlocksGameScreen_background_banner1_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT BlocksGameScreen_background_banner1_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef BlocksGameScreen_background_banner1_gcRefs[] = {
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _listeners), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, name), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _mask), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _maskOwner), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _parent), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, loadedBy), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, blendMode), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, filters), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, scrollRect), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, opaqueBackground), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, accessibilityProperties), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, scale9Grid), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _cacheBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _cacheM), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, _ct), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, bitmapData), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner1, pixelSnapping), 0},
+};
 const As3Class BlocksGameScreen_background_banner1_class = {
 	"BlocksGameScreen_background_banner1", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_background_banner1_new,
 	.gvt = &BlocksGameScreen_background_banner1_gvt,
+	.gcRefs = BlocksGameScreen_background_banner1_gcRefs,
+	.gcRefCount = 18,
 };
 
 BlocksGameScreen_background_banner1 *BlocksGameScreen_background_banner1_new(void)
 {
 	if (!BlocksGameScreen_background_banner1_inited)
 		BlocksGameScreen_background_banner1_static_init();
-	BlocksGameScreen_background_banner1 *self = as3_alloc_obj(sizeof *self);
+	BlocksGameScreen_background_banner1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlocksGameScreen_background_banner1_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

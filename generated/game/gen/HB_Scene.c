@@ -18,16 +18,34 @@ static const GameVT HB_Scene_gvt = {
 	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
 	.FlxObject_hitRight = (void *)FlxObject_hitRight,
 };
+static const As3GcRef HB_Scene_gcRefs[] = {
+	{(uint16_t)offsetof(HB_Scene, acceleration), 0},
+	{(uint16_t)offsetof(HB_Scene, _point), 0},
+	{(uint16_t)offsetof(HB_Scene, colHullX), 0},
+	{(uint16_t)offsetof(HB_Scene, colHullY), 0},
+	{(uint16_t)offsetof(HB_Scene, _flashPoint), 0},
+	{(uint16_t)offsetof(HB_Scene, colOffsets), 0},
+	{(uint16_t)offsetof(HB_Scene, origin), 0},
+	{(uint16_t)offsetof(HB_Scene, drag), 0},
+	{(uint16_t)offsetof(HB_Scene, _rect), 0},
+	{(uint16_t)offsetof(HB_Scene, velocity), 0},
+	{(uint16_t)offsetof(HB_Scene, maxVelocity), 0},
+	{(uint16_t)offsetof(HB_Scene, colVector), 0},
+	{(uint16_t)offsetof(HB_Scene, scrollFactor), 0},
+	{(uint16_t)offsetof(HB_Scene, grid), 0},
+};
 const As3Class HB_Scene_class = {
 	"HB_Scene", &FlxObject_class, NULL,
 	.gvt = &HB_Scene_gvt,
+	.gcRefs = HB_Scene_gcRefs,
+	.gcRefCount = 14,
 };
 
 HB_Scene *HB_Scene_new(Number param1, Number param2, Number param3, Number param4)
 {
 	if (!HB_Scene_inited)
 		HB_Scene_static_init();
-	HB_Scene *self = as3_alloc_obj(sizeof *self);
+	HB_Scene *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &HB_Scene_class;
 	self->x = NAN;
 	self->y = NAN;

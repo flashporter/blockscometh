@@ -3,11 +3,13 @@
 
 const As3Class FlxPoint_class = {
 	"FlxPoint", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 FlxPoint *FlxPoint_new(Number param1, Number param2)
 {
-	FlxPoint *self = as3_alloc_obj(sizeof *self);
+	FlxPoint *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPoint_class;
 	self->x = NAN;
 	self->y = NAN;

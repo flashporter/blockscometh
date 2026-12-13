@@ -45,6 +45,8 @@ static const GameVT MovieClipAsset_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -114,16 +116,50 @@ static const GameVT MovieClipAsset_gvt = {
 	.MovieClipAsset_get_measuredWidth = (void *)MovieClipAsset_get_measuredWidth,
 	.MovieClipAsset_get_measuredHeight = (void *)MovieClipAsset_get_measuredHeight,
 };
+static const As3GcRef MovieClipAsset_gcRefs[] = {
+	{(uint16_t)offsetof(MovieClipAsset, _dyn), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _listeners), 1},
+	{(uint16_t)offsetof(MovieClipAsset, _dispatchTarget), 1},
+	{(uint16_t)offsetof(MovieClipAsset, name), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _mask), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _maskOwner), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _parent), 0},
+	{(uint16_t)offsetof(MovieClipAsset, loadedBy), 0},
+	{(uint16_t)offsetof(MovieClipAsset, blendMode), 0},
+	{(uint16_t)offsetof(MovieClipAsset, filters), 0},
+	{(uint16_t)offsetof(MovieClipAsset, scrollRect), 0},
+	{(uint16_t)offsetof(MovieClipAsset, opaqueBackground), 1},
+	{(uint16_t)offsetof(MovieClipAsset, accessibilityProperties), 1},
+	{(uint16_t)offsetof(MovieClipAsset, scale9Grid), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _cacheBd), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _cacheM), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _ct), 0},
+	{(uint16_t)offsetof(MovieClipAsset, focusRect), 1},
+	{(uint16_t)offsetof(MovieClipAsset, contextMenu), 1},
+	{(uint16_t)offsetof(MovieClipAsset, _children), 0},
+	{(uint16_t)offsetof(MovieClipAsset, hitArea), 0},
+	{(uint16_t)offsetof(MovieClipAsset, soundTransform), 1},
+	{(uint16_t)offsetof(MovieClipAsset, _graphics), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _swfShow), 1},
+	{(uint16_t)offsetof(MovieClipAsset, _swfDraw), 1},
+	{(uint16_t)offsetof(MovieClipAsset, _labelNames), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _labelFrames), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _scripts), 1},
+	{(uint16_t)offsetof(MovieClipAsset, currentScene), 1},
+	{(uint16_t)offsetof(MovieClipAsset, scenes), 0},
+};
 const As3Class MovieClipAsset_class = {
 	"MovieClipAsset", &FlexMovieClip_class, (void *(*)(void))MovieClipAsset_new,
 	.gvt = &MovieClipAsset_gvt,
+	.gcRefs = MovieClipAsset_gcRefs,
+	.gcRefCount = 30,
 };
 
 MovieClipAsset *MovieClipAsset_new(void)
 {
 	if (!MovieClipAsset_inited)
 		MovieClipAsset_static_init();
-	MovieClipAsset *self = as3_alloc_obj(sizeof *self);
+	MovieClipAsset *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &MovieClipAsset_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

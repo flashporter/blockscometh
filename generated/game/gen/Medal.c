@@ -11,15 +11,23 @@ static As3DynSite _dx6; /* a dynamic access's site */
 BitmapData *Medal_DEFAULT_ICON;
 As3List *Medal_DIFFICULT_NAMES;
 
+static const As3GcRef Medal_gcRefs[] = {
+	{(uint16_t)offsetof(Medal, _name), 0},
+	{(uint16_t)offsetof(Medal, _iconUrl), 0},
+	{(uint16_t)offsetof(Medal, _iconLoader), 0},
+	{(uint16_t)offsetof(Medal, _icon), 0},
+};
 const As3Class Medal_class = {
 	"Medal", NULL, NULL,
+	.gcRefs = Medal_gcRefs,
+	.gcRefCount = 4,
 };
 
 Medal *Medal_new(uint32_t param1, const char *param2, uint32_t param3, uint32_t param4, bool param5, const char *param6)
 {
 	if (!Medal_inited)
 		Medal_static_init();
-	Medal *self = as3_alloc_obj(sizeof *self);
+	Medal *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Medal_class;
 	self->_unlocked = false;
 	Medal_ctor(self, param1, param2, param3, param4, param5, param6);

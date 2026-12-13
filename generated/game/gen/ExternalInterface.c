@@ -7,11 +7,13 @@ const char *ExternalInterface_objectID = NULL;
 
 const As3Class ExternalInterface_class = {
 	"ExternalInterface", NULL, (void *(*)(void))ExternalInterface_new,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 ExternalInterface *ExternalInterface_new(void)
 {
-	ExternalInterface *self = as3_alloc_obj(sizeof *self);
+	ExternalInterface *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &ExternalInterface_class;
 	ExternalInterface_fields((ExternalInterface *)self);
 	ExternalInterface_ctor(self);

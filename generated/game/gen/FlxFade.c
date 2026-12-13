@@ -19,16 +19,48 @@ static const GameVT FlxFade_gvt = {
 	.FlxSprite_calcFrame = (void *)FlxSprite_calcFrame,
 	.FlxSprite_set_color = (void *)FlxSprite_set_color,
 };
+static const As3GcRef FlxFade_gcRefs[] = {
+	{(uint16_t)offsetof(FlxFade, acceleration), 0},
+	{(uint16_t)offsetof(FlxFade, _point), 0},
+	{(uint16_t)offsetof(FlxFade, colHullX), 0},
+	{(uint16_t)offsetof(FlxFade, colHullY), 0},
+	{(uint16_t)offsetof(FlxFade, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxFade, colOffsets), 0},
+	{(uint16_t)offsetof(FlxFade, origin), 0},
+	{(uint16_t)offsetof(FlxFade, drag), 0},
+	{(uint16_t)offsetof(FlxFade, _rect), 0},
+	{(uint16_t)offsetof(FlxFade, velocity), 0},
+	{(uint16_t)offsetof(FlxFade, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxFade, colVector), 0},
+	{(uint16_t)offsetof(FlxFade, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxFade, _mtx), 0},
+	{(uint16_t)offsetof(FlxFade, _animations), 0},
+	{(uint16_t)offsetof(FlxFade, _ct), 0},
+	{(uint16_t)offsetof(FlxFade, offset), 0},
+	{(uint16_t)offsetof(FlxFade, _callback), 1},
+	{(uint16_t)offsetof(FlxFade, _curAnim), 0},
+	{(uint16_t)offsetof(FlxFade, _framePixels), 0},
+	{(uint16_t)offsetof(FlxFade, scale), 0},
+	{(uint16_t)offsetof(FlxFade, _pixels), 0},
+	{(uint16_t)offsetof(FlxFade, blend), 0},
+	{(uint16_t)offsetof(FlxFade, _flashRect2), 0},
+	{(uint16_t)offsetof(FlxFade, _bbb), 0},
+	{(uint16_t)offsetof(FlxFade, _flashPointZero), 0},
+	{(uint16_t)offsetof(FlxFade, _flashRect), 0},
+	{(uint16_t)offsetof(FlxFade, _complete), 1},
+};
 const As3Class FlxFade_class = {
 	"FlxFade", &FlxSprite_class, (void *(*)(void))FlxFade_new,
 	.gvt = &FlxFade_gvt,
+	.gcRefs = FlxFade_gcRefs,
+	.gcRefCount = 28,
 };
 
 FlxFade *FlxFade_new(void)
 {
 	if (!FlxFade_inited)
 		FlxFade_static_init();
-	FlxFade *self = as3_alloc_obj(sizeof *self);
+	FlxFade *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxFade_class;
 	self->x = NAN;
 	self->y = NAN;

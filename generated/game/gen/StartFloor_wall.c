@@ -43,6 +43,8 @@ static const GameVT StartFloor_wall_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT StartFloor_wall_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef StartFloor_wall_gcRefs[] = {
+	{(uint16_t)offsetof(StartFloor_wall, _listeners), 1},
+	{(uint16_t)offsetof(StartFloor_wall, _dispatchTarget), 1},
+	{(uint16_t)offsetof(StartFloor_wall, name), 0},
+	{(uint16_t)offsetof(StartFloor_wall, _mask), 0},
+	{(uint16_t)offsetof(StartFloor_wall, _maskOwner), 0},
+	{(uint16_t)offsetof(StartFloor_wall, _parent), 0},
+	{(uint16_t)offsetof(StartFloor_wall, loadedBy), 0},
+	{(uint16_t)offsetof(StartFloor_wall, blendMode), 0},
+	{(uint16_t)offsetof(StartFloor_wall, filters), 0},
+	{(uint16_t)offsetof(StartFloor_wall, scrollRect), 0},
+	{(uint16_t)offsetof(StartFloor_wall, opaqueBackground), 1},
+	{(uint16_t)offsetof(StartFloor_wall, accessibilityProperties), 1},
+	{(uint16_t)offsetof(StartFloor_wall, scale9Grid), 0},
+	{(uint16_t)offsetof(StartFloor_wall, _cacheBd), 0},
+	{(uint16_t)offsetof(StartFloor_wall, _cacheM), 0},
+	{(uint16_t)offsetof(StartFloor_wall, _ct), 0},
+	{(uint16_t)offsetof(StartFloor_wall, bitmapData), 0},
+	{(uint16_t)offsetof(StartFloor_wall, pixelSnapping), 0},
+};
 const As3Class StartFloor_wall_class = {
 	"StartFloor_wall", &BitmapAsset_class, (void *(*)(void))StartFloor_wall_new,
 	.gvt = &StartFloor_wall_gvt,
+	.gcRefs = StartFloor_wall_gcRefs,
+	.gcRefCount = 18,
 };
 
 StartFloor_wall *StartFloor_wall_new(void)
 {
 	if (!StartFloor_wall_inited)
 		StartFloor_wall_static_init();
-	StartFloor_wall *self = as3_alloc_obj(sizeof *self);
+	StartFloor_wall *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &StartFloor_wall_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

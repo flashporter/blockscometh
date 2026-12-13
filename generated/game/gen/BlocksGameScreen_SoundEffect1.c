@@ -12,16 +12,25 @@ static const GameVT BlocksGameScreen_SoundEffect1_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef BlocksGameScreen_SoundEffect1_gcRefs[] = {
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffect1, _listeners), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffect1, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffect1, _pcm), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffect1, url), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffect1, id3), 1},
+};
 const As3Class BlocksGameScreen_SoundEffect1_class = {
 	"BlocksGameScreen_SoundEffect1", &SoundAsset_class, (void *(*)(void))BlocksGameScreen_SoundEffect1_new,
 	.gvt = &BlocksGameScreen_SoundEffect1_gvt,
+	.gcRefs = BlocksGameScreen_SoundEffect1_gcRefs,
+	.gcRefCount = 5,
 };
 
 BlocksGameScreen_SoundEffect1 *BlocksGameScreen_SoundEffect1_new(void)
 {
 	if (!BlocksGameScreen_SoundEffect1_inited)
 		BlocksGameScreen_SoundEffect1_static_init();
-	BlocksGameScreen_SoundEffect1 *self = as3_alloc_obj(sizeof *self);
+	BlocksGameScreen_SoundEffect1 *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlocksGameScreen_SoundEffect1_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

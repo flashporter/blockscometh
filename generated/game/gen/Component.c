@@ -16,6 +16,8 @@ static const GameVT Component_gvt = {
 	.DisplayObject_set_width = (void *)Component_set_width,
 	.DisplayObject_get_height = (void *)Component_get_height,
 	.DisplayObject_set_height = (void *)Component_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -31,16 +33,43 @@ static const GameVT Component_gvt = {
 	.Component_draw = (void *)Component_draw,
 	.Component_init = (void *)Component_init,
 };
+static const As3GcRef Component_gcRefs[] = {
+	{(uint16_t)offsetof(Component, _listeners), 1},
+	{(uint16_t)offsetof(Component, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Component, name), 0},
+	{(uint16_t)offsetof(Component, _mask), 0},
+	{(uint16_t)offsetof(Component, _maskOwner), 0},
+	{(uint16_t)offsetof(Component, _parent), 0},
+	{(uint16_t)offsetof(Component, loadedBy), 0},
+	{(uint16_t)offsetof(Component, blendMode), 0},
+	{(uint16_t)offsetof(Component, filters), 0},
+	{(uint16_t)offsetof(Component, scrollRect), 0},
+	{(uint16_t)offsetof(Component, opaqueBackground), 1},
+	{(uint16_t)offsetof(Component, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Component, scale9Grid), 0},
+	{(uint16_t)offsetof(Component, _cacheBd), 0},
+	{(uint16_t)offsetof(Component, _cacheM), 0},
+	{(uint16_t)offsetof(Component, _ct), 0},
+	{(uint16_t)offsetof(Component, focusRect), 1},
+	{(uint16_t)offsetof(Component, contextMenu), 1},
+	{(uint16_t)offsetof(Component, _children), 0},
+	{(uint16_t)offsetof(Component, hitArea), 0},
+	{(uint16_t)offsetof(Component, soundTransform), 1},
+	{(uint16_t)offsetof(Component, _graphics), 0},
+	{(uint16_t)offsetof(Component, Ronda), 0},
+};
 const As3Class Component_class = {
 	"Component", &Sprite_class, NULL,
 	.gvt = &Component_gvt,
+	.gcRefs = Component_gcRefs,
+	.gcRefCount = 23,
 };
 
 Component *Component_new(DisplayObjectContainer *param1, Number param2, Number param3)
 {
 	if (!Component_inited)
 		Component_static_init();
-	Component *self = as3_alloc_obj(sizeof *self);
+	Component *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Component_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

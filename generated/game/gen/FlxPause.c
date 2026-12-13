@@ -17,16 +17,39 @@ static const GameVT FlxPause_gvt = {
 	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
 	.FlxObject_hitRight = (void *)FlxObject_hitRight,
 };
+static const As3GcRef FlxPause_gcRefs[] = {
+	{(uint16_t)offsetof(FlxPause, acceleration), 0},
+	{(uint16_t)offsetof(FlxPause, _point), 0},
+	{(uint16_t)offsetof(FlxPause, colHullX), 0},
+	{(uint16_t)offsetof(FlxPause, colHullY), 0},
+	{(uint16_t)offsetof(FlxPause, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxPause, colOffsets), 0},
+	{(uint16_t)offsetof(FlxPause, origin), 0},
+	{(uint16_t)offsetof(FlxPause, drag), 0},
+	{(uint16_t)offsetof(FlxPause, _rect), 0},
+	{(uint16_t)offsetof(FlxPause, velocity), 0},
+	{(uint16_t)offsetof(FlxPause, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxPause, colVector), 0},
+	{(uint16_t)offsetof(FlxPause, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxPause, members), 0},
+	{(uint16_t)offsetof(FlxPause, _last), 0},
+	{(uint16_t)offsetof(FlxPause, ImgKeyP), 0},
+	{(uint16_t)offsetof(FlxPause, ImgKey0), 0},
+	{(uint16_t)offsetof(FlxPause, ImgKeyPlus), 0},
+	{(uint16_t)offsetof(FlxPause, ImgKeyMinus), 0},
+};
 const As3Class FlxPause_class = {
 	"FlxPause", &FlxGroup_class, (void *(*)(void))FlxPause_new,
 	.gvt = &FlxPause_gvt,
+	.gcRefs = FlxPause_gcRefs,
+	.gcRefCount = 19,
 };
 
 FlxPause *FlxPause_new(void)
 {
 	if (!FlxPause_inited)
 		FlxPause_static_init();
-	FlxPause *self = as3_alloc_obj(sizeof *self);
+	FlxPause *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxPause_class;
 	self->x = NAN;
 	self->y = NAN;

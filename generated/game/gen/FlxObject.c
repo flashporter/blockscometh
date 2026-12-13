@@ -19,16 +19,33 @@ static const GameVT FlxObject_gvt = {
 	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
 	.FlxObject_hitRight = (void *)FlxObject_hitRight,
 };
+static const As3GcRef FlxObject_gcRefs[] = {
+	{(uint16_t)offsetof(FlxObject, acceleration), 0},
+	{(uint16_t)offsetof(FlxObject, _point), 0},
+	{(uint16_t)offsetof(FlxObject, colHullX), 0},
+	{(uint16_t)offsetof(FlxObject, colHullY), 0},
+	{(uint16_t)offsetof(FlxObject, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxObject, colOffsets), 0},
+	{(uint16_t)offsetof(FlxObject, origin), 0},
+	{(uint16_t)offsetof(FlxObject, drag), 0},
+	{(uint16_t)offsetof(FlxObject, _rect), 0},
+	{(uint16_t)offsetof(FlxObject, velocity), 0},
+	{(uint16_t)offsetof(FlxObject, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxObject, colVector), 0},
+	{(uint16_t)offsetof(FlxObject, scrollFactor), 0},
+};
 const As3Class FlxObject_class = {
 	"FlxObject", &FlxRect_class, NULL,
 	.gvt = &FlxObject_gvt,
+	.gcRefs = FlxObject_gcRefs,
+	.gcRefCount = 13,
 };
 
 FlxObject *FlxObject_new(Number param1, Number param2, Number param3, Number param4)
 {
 	if (!FlxObject_inited)
 		FlxObject_static_init();
-	FlxObject *self = as3_alloc_obj(sizeof *self);
+	FlxObject *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxObject_class;
 	self->x = NAN;
 	self->y = NAN;

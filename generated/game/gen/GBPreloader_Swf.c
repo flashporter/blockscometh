@@ -45,6 +45,8 @@ static const GameVT GBPreloader_Swf_gvt = {
 	.DisplayObject_set_width = (void *)MovieClipLoaderAsset_set_width,
 	.DisplayObject_get_height = (void *)MovieClipLoaderAsset_get_height,
 	.DisplayObject_set_height = (void *)MovieClipLoaderAsset_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -115,16 +117,52 @@ static const GameVT GBPreloader_Swf_gvt = {
 	.MovieClipAsset_get_measuredWidth = (void *)MovieClipLoaderAsset_get_measuredWidth,
 	.MovieClipAsset_get_measuredHeight = (void *)MovieClipLoaderAsset_get_measuredHeight,
 };
+static const As3GcRef GBPreloader_Swf_gcRefs[] = {
+	{(uint16_t)offsetof(GBPreloader_Swf, _dyn), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _listeners), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, _dispatchTarget), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, name), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _mask), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _maskOwner), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _parent), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, loadedBy), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, blendMode), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, filters), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, scrollRect), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, opaqueBackground), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, accessibilityProperties), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, scale9Grid), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _cacheBd), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _cacheM), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _ct), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, focusRect), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, contextMenu), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, _children), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, hitArea), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, soundTransform), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, _graphics), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _swfShow), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, _swfDraw), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, _labelNames), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _labelFrames), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, _scripts), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, currentScene), 1},
+	{(uint16_t)offsetof(GBPreloader_Swf, scenes), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, loader), 0},
+	{(uint16_t)offsetof(GBPreloader_Swf, dataClass), 0},
+};
 const As3Class GBPreloader_Swf_class = {
 	"GBPreloader_Swf", &MovieClipLoaderAsset_class, (void *(*)(void))GBPreloader_Swf_new,
 	.gvt = &GBPreloader_Swf_gvt,
+	.gcRefs = GBPreloader_Swf_gcRefs,
+	.gcRefCount = 32,
 };
 
 GBPreloader_Swf *GBPreloader_Swf_new(void)
 {
 	if (!GBPreloader_Swf_inited)
 		GBPreloader_Swf_static_init();
-	GBPreloader_Swf *self = as3_alloc_obj(sizeof *self);
+	GBPreloader_Swf *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &GBPreloader_Swf_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

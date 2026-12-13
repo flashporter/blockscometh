@@ -14,6 +14,8 @@ static const GameVT Blocks_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,55 @@ static const GameVT Blocks_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Blocks_gcRefs[] = {
+	{(uint16_t)offsetof(Blocks, _listeners), 1},
+	{(uint16_t)offsetof(Blocks, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Blocks, name), 0},
+	{(uint16_t)offsetof(Blocks, _mask), 0},
+	{(uint16_t)offsetof(Blocks, _maskOwner), 0},
+	{(uint16_t)offsetof(Blocks, _parent), 0},
+	{(uint16_t)offsetof(Blocks, loadedBy), 0},
+	{(uint16_t)offsetof(Blocks, blendMode), 0},
+	{(uint16_t)offsetof(Blocks, filters), 0},
+	{(uint16_t)offsetof(Blocks, scrollRect), 0},
+	{(uint16_t)offsetof(Blocks, opaqueBackground), 1},
+	{(uint16_t)offsetof(Blocks, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Blocks, scale9Grid), 0},
+	{(uint16_t)offsetof(Blocks, _cacheBd), 0},
+	{(uint16_t)offsetof(Blocks, _cacheM), 0},
+	{(uint16_t)offsetof(Blocks, _ct), 0},
+	{(uint16_t)offsetof(Blocks, focusRect), 1},
+	{(uint16_t)offsetof(Blocks, contextMenu), 1},
+	{(uint16_t)offsetof(Blocks, _children), 0},
+	{(uint16_t)offsetof(Blocks, hitArea), 0},
+	{(uint16_t)offsetof(Blocks, soundTransform), 1},
+	{(uint16_t)offsetof(Blocks, _graphics), 0},
+	{(uint16_t)offsetof(Blocks, SndFlixel), 0},
+	{(uint16_t)offsetof(Blocks, _screen), 0},
+	{(uint16_t)offsetof(Blocks, _state), 0},
+	{(uint16_t)offsetof(Blocks, SndBeep), 0},
+	{(uint16_t)offsetof(Blocks, _console), 0},
+	{(uint16_t)offsetof(Blocks, _soundTrayBars), 0},
+	{(uint16_t)offsetof(Blocks, _iState), 0},
+	{(uint16_t)offsetof(Blocks, junk), 0},
+	{(uint16_t)offsetof(Blocks, _zeroPoint), 0},
+	{(uint16_t)offsetof(Blocks, _buffer), 0},
+	{(uint16_t)offsetof(Blocks, _soundTray), 0},
+	{(uint16_t)offsetof(Blocks, _frame), 0},
+	{(uint16_t)offsetof(Blocks, pause), 0},
+};
 const As3Class Blocks_class = {
 	"Blocks", &FlxGame_class, (void *(*)(void))Blocks_new,
 	.gvt = &Blocks_gvt,
+	.gcRefs = Blocks_gcRefs,
+	.gcRefCount = 35,
 };
 
 Blocks *Blocks_new(void)
 {
 	if (!Blocks_inited)
 		Blocks_static_init();
-	Blocks *self = as3_alloc_obj(sizeof *self);
+	Blocks *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Blocks_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

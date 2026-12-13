@@ -43,6 +43,8 @@ static const GameVT BlocksGameScreen_ImgBG_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT BlocksGameScreen_ImgBG_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef BlocksGameScreen_ImgBG_gcRefs[] = {
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _listeners), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, name), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _mask), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _maskOwner), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _parent), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, loadedBy), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, blendMode), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, filters), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, scrollRect), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, opaqueBackground), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, accessibilityProperties), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, scale9Grid), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _cacheBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _cacheM), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _ct), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, bitmapData), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, pixelSnapping), 0},
+};
 const As3Class BlocksGameScreen_ImgBG_class = {
 	"BlocksGameScreen_ImgBG", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgBG_new,
 	.gvt = &BlocksGameScreen_ImgBG_gvt,
+	.gcRefs = BlocksGameScreen_ImgBG_gcRefs,
+	.gcRefCount = 18,
 };
 
 BlocksGameScreen_ImgBG *BlocksGameScreen_ImgBG_new(void)
 {
 	if (!BlocksGameScreen_ImgBG_inited)
 		BlocksGameScreen_ImgBG_static_init();
-	BlocksGameScreen_ImgBG *self = as3_alloc_obj(sizeof *self);
+	BlocksGameScreen_ImgBG *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlocksGameScreen_ImgBG_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

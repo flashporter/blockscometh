@@ -43,6 +43,8 @@ static const GameVT bullet_ImgBullet_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)DisplayObject_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObject_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)DisplayObject_contentCacheKey,
@@ -109,16 +111,38 @@ static const GameVT bullet_ImgBullet_gvt = {
 	.IFlexDisplayObject_set_rotation = (void *)DisplayObject_set_rotation,
 	.IFlexDisplayObject_get_stage = (void *)DisplayObject_get_stage,
 };
+static const As3GcRef bullet_ImgBullet_gcRefs[] = {
+	{(uint16_t)offsetof(bullet_ImgBullet, _listeners), 1},
+	{(uint16_t)offsetof(bullet_ImgBullet, _dispatchTarget), 1},
+	{(uint16_t)offsetof(bullet_ImgBullet, name), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, _mask), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, _maskOwner), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, _parent), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, loadedBy), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, blendMode), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, filters), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, scrollRect), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, opaqueBackground), 1},
+	{(uint16_t)offsetof(bullet_ImgBullet, accessibilityProperties), 1},
+	{(uint16_t)offsetof(bullet_ImgBullet, scale9Grid), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, _cacheBd), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, _cacheM), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, _ct), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, bitmapData), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, pixelSnapping), 0},
+};
 const As3Class bullet_ImgBullet_class = {
 	"bullet_ImgBullet", &BitmapAsset_class, (void *(*)(void))bullet_ImgBullet_new,
 	.gvt = &bullet_ImgBullet_gvt,
+	.gcRefs = bullet_ImgBullet_gcRefs,
+	.gcRefCount = 18,
 };
 
 bullet_ImgBullet *bullet_ImgBullet_new(void)
 {
 	if (!bullet_ImgBullet_inited)
 		bullet_ImgBullet_static_init();
-	bullet_ImgBullet *self = as3_alloc_obj(sizeof *self);
+	bullet_ImgBullet *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &bullet_ImgBullet_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

@@ -12,16 +12,25 @@ static const GameVT BlocksGameScreen_SoundEffectQuake_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef BlocksGameScreen_SoundEffectQuake_gcRefs[] = {
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffectQuake, _listeners), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffectQuake, _dispatchTarget), 1},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffectQuake, _pcm), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffectQuake, url), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_SoundEffectQuake, id3), 1},
+};
 const As3Class BlocksGameScreen_SoundEffectQuake_class = {
 	"BlocksGameScreen_SoundEffectQuake", &SoundAsset_class, (void *(*)(void))BlocksGameScreen_SoundEffectQuake_new,
 	.gvt = &BlocksGameScreen_SoundEffectQuake_gvt,
+	.gcRefs = BlocksGameScreen_SoundEffectQuake_gcRefs,
+	.gcRefCount = 5,
 };
 
 BlocksGameScreen_SoundEffectQuake *BlocksGameScreen_SoundEffectQuake_new(void)
 {
 	if (!BlocksGameScreen_SoundEffectQuake_inited)
 		BlocksGameScreen_SoundEffectQuake_static_init();
-	BlocksGameScreen_SoundEffectQuake *self = as3_alloc_obj(sizeof *self);
+	BlocksGameScreen_SoundEffectQuake *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &BlocksGameScreen_SoundEffectQuake_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

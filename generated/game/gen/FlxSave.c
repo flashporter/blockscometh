@@ -1,13 +1,20 @@
 /* org/flixel/FlxSave.as (translated by as2c: do not edit, fix the tool) */
 #include "../game.h"
 
+static const As3GcRef FlxSave_gcRefs[] = {
+	{(uint16_t)offsetof(FlxSave, _so), 0},
+	{(uint16_t)offsetof(FlxSave, data), 1},
+	{(uint16_t)offsetof(FlxSave, name), 0},
+};
 const As3Class FlxSave_class = {
 	"FlxSave", NULL, (void *(*)(void))FlxSave_new,
+	.gcRefs = FlxSave_gcRefs,
+	.gcRefCount = 3,
 };
 
 FlxSave *FlxSave_new(void)
 {
-	FlxSave *self = as3_alloc_obj(sizeof *self);
+	FlxSave *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxSave_class;
 	AS3_STORE_WB_ANY(self->data, ANY_NULL);
 	FlxSave_ctor(self);

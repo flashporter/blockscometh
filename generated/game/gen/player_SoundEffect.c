@@ -12,16 +12,25 @@ static const GameVT player_SoundEffect_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef player_SoundEffect_gcRefs[] = {
+	{(uint16_t)offsetof(player_SoundEffect, _listeners), 1},
+	{(uint16_t)offsetof(player_SoundEffect, _dispatchTarget), 1},
+	{(uint16_t)offsetof(player_SoundEffect, _pcm), 0},
+	{(uint16_t)offsetof(player_SoundEffect, url), 0},
+	{(uint16_t)offsetof(player_SoundEffect, id3), 1},
+};
 const As3Class player_SoundEffect_class = {
 	"player_SoundEffect", &SoundAsset_class, (void *(*)(void))player_SoundEffect_new,
 	.gvt = &player_SoundEffect_gvt,
+	.gcRefs = player_SoundEffect_gcRefs,
+	.gcRefCount = 5,
 };
 
 player_SoundEffect *player_SoundEffect_new(void)
 {
 	if (!player_SoundEffect_inited)
 		player_SoundEffect_static_init();
-	player_SoundEffect *self = as3_alloc_obj(sizeof *self);
+	player_SoundEffect *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &player_SoundEffect_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	Sound_fields((Sound *)self);

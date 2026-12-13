@@ -17,16 +17,41 @@ static const GameVT FlxButton_gvt = {
 	.FlxObject_overlapsPoint = (void *)FlxObject_overlapsPoint,
 	.FlxObject_hitRight = (void *)FlxObject_hitRight,
 };
+static const As3GcRef FlxButton_gcRefs[] = {
+	{(uint16_t)offsetof(FlxButton, acceleration), 0},
+	{(uint16_t)offsetof(FlxButton, _point), 0},
+	{(uint16_t)offsetof(FlxButton, colHullX), 0},
+	{(uint16_t)offsetof(FlxButton, colHullY), 0},
+	{(uint16_t)offsetof(FlxButton, _flashPoint), 0},
+	{(uint16_t)offsetof(FlxButton, colOffsets), 0},
+	{(uint16_t)offsetof(FlxButton, origin), 0},
+	{(uint16_t)offsetof(FlxButton, drag), 0},
+	{(uint16_t)offsetof(FlxButton, _rect), 0},
+	{(uint16_t)offsetof(FlxButton, velocity), 0},
+	{(uint16_t)offsetof(FlxButton, maxVelocity), 0},
+	{(uint16_t)offsetof(FlxButton, colVector), 0},
+	{(uint16_t)offsetof(FlxButton, scrollFactor), 0},
+	{(uint16_t)offsetof(FlxButton, members), 0},
+	{(uint16_t)offsetof(FlxButton, _last), 0},
+	{(uint16_t)offsetof(FlxButton, _on), 0},
+	{(uint16_t)offsetof(FlxButton, _offT), 0},
+	{(uint16_t)offsetof(FlxButton, _onT), 0},
+	{(uint16_t)offsetof(FlxButton, _callback), 1},
+	{(uint16_t)offsetof(FlxButton, _off), 0},
+	{(uint16_t)offsetof(FlxButton, _sf), 0},
+};
 const As3Class FlxButton_class = {
 	"FlxButton", &FlxGroup_class, NULL,
 	.gvt = &FlxButton_gvt,
+	.gcRefs = FlxButton_gcRefs,
+	.gcRefCount = 21,
 };
 
 FlxButton *FlxButton_new(int32_t param1, int32_t param2, Any param3)
 {
 	if (!FlxButton_inited)
 		FlxButton_static_init();
-	FlxButton *self = as3_alloc_obj(sizeof *self);
+	FlxButton *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxButton_class;
 	self->x = NAN;
 	self->y = NAN;

@@ -17,6 +17,8 @@ static const GameVT gameScreen_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -29,16 +31,49 @@ static const GameVT gameScreen_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef gameScreen_gcRefs[] = {
+	{(uint16_t)offsetof(gameScreen, _listeners), 1},
+	{(uint16_t)offsetof(gameScreen, _dispatchTarget), 1},
+	{(uint16_t)offsetof(gameScreen, name), 0},
+	{(uint16_t)offsetof(gameScreen, _mask), 0},
+	{(uint16_t)offsetof(gameScreen, _maskOwner), 0},
+	{(uint16_t)offsetof(gameScreen, _parent), 0},
+	{(uint16_t)offsetof(gameScreen, loadedBy), 0},
+	{(uint16_t)offsetof(gameScreen, blendMode), 0},
+	{(uint16_t)offsetof(gameScreen, filters), 0},
+	{(uint16_t)offsetof(gameScreen, scrollRect), 0},
+	{(uint16_t)offsetof(gameScreen, opaqueBackground), 1},
+	{(uint16_t)offsetof(gameScreen, accessibilityProperties), 1},
+	{(uint16_t)offsetof(gameScreen, scale9Grid), 0},
+	{(uint16_t)offsetof(gameScreen, _cacheBd), 0},
+	{(uint16_t)offsetof(gameScreen, _cacheM), 0},
+	{(uint16_t)offsetof(gameScreen, _ct), 0},
+	{(uint16_t)offsetof(gameScreen, focusRect), 1},
+	{(uint16_t)offsetof(gameScreen, contextMenu), 1},
+	{(uint16_t)offsetof(gameScreen, _children), 0},
+	{(uint16_t)offsetof(gameScreen, hitArea), 0},
+	{(uint16_t)offsetof(gameScreen, soundTransform), 1},
+	{(uint16_t)offsetof(gameScreen, _graphics), 0},
+	{(uint16_t)offsetof(gameScreen, defaultGroup), 0},
+	{(uint16_t)offsetof(gameScreen, cannon_shadow), 0},
+	{(uint16_t)offsetof(gameScreen, scene2D), 0},
+	{(uint16_t)offsetof(gameScreen, cannon_smoke_array), 0},
+	{(uint16_t)offsetof(gameScreen, backgroundSprite), 0},
+	{(uint16_t)offsetof(gameScreen, lastPoint), 0},
+	{(uint16_t)offsetof(gameScreen, ball), 0},
+};
 const As3Class gameScreen_class = {
 	"gameScreen", &FlxState_class, (void *(*)(void))gameScreen_new,
 	.gvt = &gameScreen_gvt,
+	.gcRefs = gameScreen_gcRefs,
+	.gcRefCount = 29,
 };
 
 gameScreen *gameScreen_new(void)
 {
 	if (!gameScreen_inited)
 		gameScreen_static_init();
-	gameScreen *self = as3_alloc_obj(sizeof *self);
+	gameScreen *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &gameScreen_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);

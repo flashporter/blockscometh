@@ -8,11 +8,13 @@ static const GameVT DropShadowFilter_gvt = {
 const As3Class DropShadowFilter_class = {
 	"DropShadowFilter", &BitmapFilter_class, NULL,
 	.gvt = &DropShadowFilter_gvt,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 DropShadowFilter *DropShadowFilter_new(Number distance, Number angle, uint32_t color, Number alpha, Number blurX, Number blurY, Number strength, int32_t quality, bool inner, bool knockout, bool hideObject)
 {
-	DropShadowFilter *self = as3_alloc_obj(sizeof *self);
+	DropShadowFilter *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &DropShadowFilter_class;
 	BitmapFilter_fields((BitmapFilter *)self);
 	DropShadowFilter_fields((DropShadowFilter *)self);

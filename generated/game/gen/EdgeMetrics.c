@@ -6,13 +6,15 @@ EdgeMetrics *EdgeMetrics_EMPTY;
 
 const As3Class EdgeMetrics_class = {
 	"EdgeMetrics", NULL, NULL,
+	.gcRefs = as3_gc_no_refs,
+	.gcRefCount = 0,
 };
 
 EdgeMetrics *EdgeMetrics_new(Number param1, Number param2, Number param3, Number param4)
 {
 	if (!EdgeMetrics_inited)
 		EdgeMetrics_static_init();
-	EdgeMetrics *self = as3_alloc_obj(sizeof *self);
+	EdgeMetrics *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &EdgeMetrics_class;
 	self->top = NAN;
 	self->left = NAN;

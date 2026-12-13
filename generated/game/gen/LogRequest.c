@@ -3,13 +3,18 @@
 
 int32_t LogRequest_Failed = 0;
 
+static const As3GcRef LogRequest_gcRefs[] = {
+	{(uint16_t)offsetof(LogRequest, Data), 0},
+};
 const As3Class LogRequest_class = {
 	"LogRequest", NULL, (void *(*)(void))LogRequest_new,
+	.gcRefs = LogRequest_gcRefs,
+	.gcRefCount = 1,
 };
 
 LogRequest *LogRequest_new(void)
 {
-	LogRequest *self = as3_alloc_obj(sizeof *self);
+	LogRequest *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &LogRequest_class;
 	AS3_STORE_FIELD(const char *, self, self->Data, "");
 	self->Ready = false;
