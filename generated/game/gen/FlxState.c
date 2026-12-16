@@ -83,12 +83,13 @@ FlxState *FlxState_new(void)
 
 void FlxState_ctor(FlxState *self)
 {
+	FlxPoint *_t1;
 	SUPER(Sprite_ctor((Sprite *)self));
 	AS3_STORE_FIELD(FlxGroup *, self, self->defaultGroup, FlxGroup_new());
 	if (FlxState_screen == NULL) {
 		FlxState_screen = FlxSprite_new(0, 0, NULL);
 		FlxSprite_createGraphic((FlxSprite *)FlxState_screen, FlxG_width, FlxG_height, 0, true, NULL);
-		AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, FlxState_screen)->origin)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, FlxState_screen)->origin)->y = 0);
+		_t1 = AS3_NN(FlxSprite *, FlxState_screen)->origin, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, FlxState_screen)->origin)->y = 0);
 		AS3_NN(FlxSprite *, FlxState_screen)->antialiasing = true;
 		AS3_NN(FlxSprite *, FlxState_screen)->exists = false;
 		V_FlxObject_set_solid(FlxState_screen, false);

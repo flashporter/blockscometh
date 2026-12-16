@@ -42,7 +42,7 @@ Number FlxU_random(bool param1)
 {
 	Number _loc2_ = NAN;
 	_loc2_ = NAN;
-	if (param1 && !(isnan(FlxU__seed))) {
+	if (param1 && !(isnan((Number)FlxU__seed))) {
 		_loc2_ = FlxU_randomize(FlxU__seed);
 		FlxU__seed = FlxU_mutate(FlxU__seed, _loc2_);
 		return _loc2_;
@@ -95,7 +95,8 @@ uint32_t FlxU_endProfile(uint32_t param1, const char *param2, bool param3)
 
 const void *FlxU_getClass(const char *param1)
 {
-	return (const void *)as3_getDefinitionByName(param1);
+	Any _t1;
+	return ((_t1 = any_classref(as3_getDefinitionByName(param1))), _t1.tag == ANY_T_CLASS ? any_to_classref(_t1) : NULL);
 	return NULL;
 }
 
@@ -368,18 +369,20 @@ FlxPoint *FlxU_rotatePoint(Number param1, Number param2, Number param3, Number p
 	Number _loc7_ = NAN;
 	Number _loc8_ = NAN;
 	Number _loc9_ = NAN;
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
 	Number _t3;
-	Number _t4;
+	FlxPoint *_t4;
+	Number _t5;
+	Number _t6;
 	if (param6 == NULL) {
 		param6 = FlxPoint_new(0, 0);
 	}
 	_loc7_ = (((Number)(-param5) / 180) * Math_PI);
 	_loc8_ = (param1 - param3);
 	_loc9_ = (param4 - param2);
-	AS3_NN(FlxPoint *, param6)->x = (_t2 = (_t1 = param3, (_t1 + (cos(_loc7_) * _loc8_))), (_t2 - (sin(_loc7_) * _loc9_)));
-	AS3_NN(FlxPoint *, param6)->y = (_t3 = param4, (_t3 - ((_t4 = (sin(_loc7_) * _loc8_), (_t4 + (cos(_loc7_) * _loc9_))))));
+	_t1 = param6, AS3_NN(FlxPoint *, _t1)->x = (_t3 = (_t2 = param3, (_t2 + (cos(_loc7_) * _loc8_))), (_t3 - (sin(_loc7_) * _loc9_)));
+	_t4 = param6, AS3_NN(FlxPoint *, _t4)->y = (_t5 = param4, (_t5 - ((_t6 = (sin(_loc7_) * _loc8_), (_t6 + (cos(_loc7_) * _loc9_))))));
 	return param6;
 	return NULL;
 }

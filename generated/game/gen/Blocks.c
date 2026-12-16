@@ -92,7 +92,8 @@ Blocks *Blocks_new(void)
 
 void Blocks_ctor(Blocks *self)
 {
-	HB_GameData_GAME_RES = HB_GameResources_new();
+	const void *_t1;
+	_t1 = &HB_GameData_class, AS3_STORE_WB(HB_GameResources *, HB_GameData_GAME_RES, HB_GameResources_new());
 	SUPER(FlxGame_ctor((FlxGame *)self, AS3_UINT(HB_SCREEN_WIDTH), AS3_UINT(HB_SCREEN_HEIGHT), &titleScreen_class, 1));
 	AS3_STORE_FIELD(FlxGroup *, self, self->pause, (FlxGroup *)blockPause_new());
 }

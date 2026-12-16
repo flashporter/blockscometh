@@ -116,6 +116,7 @@ GBPreloader *GBPreloader_new(void)
 void GBPreloader_ctor(GBPreloader *self)
 {
 	RegExp *volatile re = NULL;
+	const void *_t2;
 	re = NULL;
 	AS3_STORE_FIELD(const void *, self, self->Swf, &GBPreloader_Swf_class);
 	AS3_STORE_FIELD(const void *, self, self->bg, &GBPreloader_bg_class);
@@ -150,8 +151,8 @@ void GBPreloader_ctor(GBPreloader *self)
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
 			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)e;
-			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), "");
-			HB_DEBUG = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)e));
+			re = RegExp_new(any_str("\\[.*:[0-9]+\\]"), any_str(""));
+			_t2 = &HB_class, HB_DEBUG = RegExp_test((RegExp *)re, Error_getStackTrace((Error *)e));
 		}
 		else
 			_try1_pass = true; /* no catch for this error: on to the next try, after finally */

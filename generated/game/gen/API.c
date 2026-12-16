@@ -991,13 +991,12 @@ const char *API_compressHex(const char *param1)
 	const char *_loc3_ = NULL;
 	uint32_t _loc4_ = 0;
 	Number _t1;
-	Number _t2;
 	_loc2_ = AS3_UINT(as3_mod(as3_strlen(AS3_NN(const char *, param1)), 6));
 	_loc3_ = "";
 	_loc4_ = 0;
 	while ((int64_t)_loc4_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1)))) {
 		_loc3_ = AS3_CAT(_loc3_, (_t1 = (Number)(AS3_UINT(as3_str_num(AS3_CAT("0x", as3_str_substr(AS3_NN(const char *, param1), (Number)(_loc4_), 6))))), BaseN_encode((BaseN *)API_compressor, _t1, 4)));
-		_t2 = ((int64_t)_loc4_ + 6), _loc4_ = AS3_UINT(_t2), _t2;
+		_loc4_ = (uint32_t)(((int64_t)_loc4_ + 6));
 	}
 	return AS3_CAT(as3_num_toString(_loc2_, 10), _loc3_);
 	return NULL;
@@ -1013,7 +1012,6 @@ const char *API_uncompressHex(const char *param1)
 	const char *_loc3_ = NULL;
 	uint32_t _loc5_ = 0;
 	As3StrOwn _loc3__own = {0};
-	Number _t1;
 	_loc4_ = 0;
 	_loc6_ = NULL;
 	_loc7_ = 0;
@@ -1034,7 +1032,7 @@ const char *API_uncompressHex(const char *param1)
 			_loc8_ = AS3_CAT("0", _loc8_);
 		}
 		_loc3_ = AS3_CAT_OWN(&_loc3__own, _loc3_, _loc8_);
-		_t1 = ((int64_t)_loc5_ + 4), _loc5_ = AS3_UINT(_t1), _t1;
+		_loc5_ = (uint32_t)(((int64_t)_loc5_ + 4));
 	}
 	return _loc3_;
 	return NULL;
@@ -1140,6 +1138,7 @@ void API_saveFile(SaveFile *param1, bool param2, bool param3)
 	Any _loc4_ = ANY_NULL;
 	As3Bytes *_loc5_ = NULL;
 	Any _loc6_ = ANY_NULL;
+	Any _t1;
 	_loc4_ = SaveFile_toObject((SaveFile *)param1);
 	dyn_set_site(&_dx34, &API_class, _loc4_, "user_name", any_str(API_user_name));
 	if (SaveFile_get_id(param1) != 0) {
@@ -1161,7 +1160,7 @@ void API_saveFile(SaveFile *param1, bool param2, bool param3)
 	_loc6_ = any_obj(Dict_new());
 	dyn_set_site(&_dx38, &API_class, _loc6_, "file", any_obj(_loc5_));
 	if (SaveFile_get_thumbnail(param1) != NULL) {
-		dyn_set_site(&_dx39, &API_class, _loc6_, "thumbnail", any_obj(PNGEncoder_encode(SaveFile_get_thumbnail(param1))));
+		_t1 = _loc6_, dyn_set_site(&_dx39, &API_class, _t1, "thumbnail", any_obj(PNGEncoder_encode(SaveFile_get_thumbnail(param1))));
 	}
 	API_save_file = param1;
 	API_sendSecureCommand("saveFile", _loc4_, any_obj(NULL), _loc6_, any_obj(param1));
@@ -1718,7 +1717,9 @@ void API_sendSecureCommand(const char *param1, Any param2, Any param3, Any param
 	const char *_loc9_ = NULL;
 	const char *_loc10_ = NULL;
 	Any _t1;
-	const char *_t2;
+	Any _t2;
+	const char *_t3;
+	Any _t4;
 	if ((!(API_get_debugMode()) && !(API_hasUserSession())) && !(API_hasUserEmail())) {
 		_t1 = any_obj(Dict_of(1, "command_id", any_str(API_getCommandID(param1)))), API_sendError(_t1, APIError_new(any_str("IDENTIFICATION_REQUIRED"), AS3_CAT("You must be logged in or provide an e-mail address ( using NewgroundsAPI.setUserEmail(\"name@domain.com\"); ) to use ", param1, "().")));
 		return;
@@ -1747,11 +1748,11 @@ void API_sendSecureCommand(const char *param1, Any param2, Any param3, Any param
 	dyn_set_site(&_dx263, &API_class, param2, "user_email", any_str(API_user_email));
 	dyn_set_site(&_dx264, &API_class, param2, "publisher_id", any_num(API_publisher_id));
 	dyn_set_site(&_dx265, &API_class, param2, "seed", any_str(_loc6_));
-	dyn_set_site(&_dx266, &API_class, param2, "command_id", any_str(API_getCommandID(param1)));
+	_t2 = param2, dyn_set_site(&_dx266, &API_class, _t2, "command_id", any_str(API_getCommandID(param1)));
 	_loc8_ = MD5_hash(_loc6_);
-	_loc9_ = (_t2 = com_adobe_serialization_json_JSON_encode(param2), ((RC4_inited ? (void)0 : RC4_static_init()), RC4_encrypt(_t2, API__encryptionKey)));
+	_loc9_ = (_t3 = com_adobe_serialization_json_JSON_encode(param2), ((RC4_inited ? (void)0 : RC4_static_init()), RC4_encrypt(_t3, API__encryptionKey)));
 	_loc10_ = AS3_CAT(_loc8_, _loc9_);
-	dyn_set_site(&_dx267, &API_class, param3, "secure", any_str(API_compressHex(_loc10_)));
+	_t4 = param3, dyn_set_site(&_dx267, &API_class, _t4, "secure", any_str(API_compressHex(_loc10_)));
 	API_secureCommand = param1;
 	API_sendCommand("securePacket", param3, false, param4, param5);
 }
@@ -1851,6 +1852,7 @@ void API_sendCommand(const char *param1, Any param2, bool param3, Any param4, An
 	As3List *_l1;
 	uint32_t _i2;
 	As3List *_l2;
+	SmartURLLoader *_t3;
 	_loc7_ = NULL;
 	_loc8_ = NULL;
 	_loc9_ = NULL;
@@ -1894,7 +1896,7 @@ void API_sendCommand(const char *param1, Any param2, bool param3, Any param4, An
 	if (dyn_bool_site(&_dx277, &API_class, param2, "secure")) {
 		AS3_STORE_FIELD(const char *, AS3_NN(SmartURLLoader *, _loc6_), AS3_NN(SmartURLLoader *, _loc6_)->_command, API_secureCommand);
 	} else {
-		AS3_STORE_FIELD(const char *, AS3_NN(SmartURLLoader *, _loc6_), AS3_NN(SmartURLLoader *, _loc6_)->_command, API_getCommandID(param1));
+		_t3 = _loc6_, AS3_STORE_FIELD(const char *, AS3_NN(SmartURLLoader *, _t3), AS3_NN(SmartURLLoader *, _t3)->_command, API_getCommandID(param1));
 	}
 	AS3_STORE_WB_ANY(AS3_NN(SmartURLLoader *, _loc6_)->owner, param5);
 	SmartURLLoader_load((SmartURLLoader *)_loc6_, API_GATEWAY_URL);

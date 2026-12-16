@@ -42,7 +42,9 @@ void Medal_ctor(Medal *self, uint32_t volatile param1, const char *volatile para
 	uint32_t volatile difficulty = 0;
 	bool volatile unlocked = false;
 	const char *volatile iconUrl = NULL;
-	URLRequest *_t2;
+	Medal *_t1;
+	Medal *_t2;
+	URLRequest *_t4;
 	id = param1;
 	name = param2;
 	value = param3;
@@ -57,29 +59,29 @@ void Medal_ctor(Medal *self, uint32_t volatile param1, const char *volatile para
 	self->_difficultyId = difficulty;
 	self->_unlocked = unlocked;
 	if (as3_str_truthy(iconUrl)) {
-		AS3_STORE_FIELD(URLRequest *, self, self->_iconUrl, URLRequest_new(iconUrl));
-		AS3_STORE_FIELD(Loader *, self, self->_iconLoader, Loader_new());
+		_t1 = self, AS3_STORE_FIELD(URLRequest *, AS3_NN(Medal *, _t1), AS3_NN(Medal *, _t1)->_iconUrl, URLRequest_new(iconUrl));
+		_t2 = self, AS3_STORE_FIELD(Loader *, AS3_NN(Medal *, _t2), AS3_NN(Medal *, _t2)->_iconLoader, Loader_new());
 		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), Event_INIT, any_fn(self, (void *)Medal_onIconLoaderInit), false, 0, false);
 		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), IOErrorEvent_IO_ERROR, any_fn(self, (void *)Medal_onIconLoaderError), false, 0, false);
 		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)Medal_onIconLoaderError), false, 0, false);
 		V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_iconLoader), Event_COMPLETE, any_fn(self, (void *)Medal_onIconLoaderComplete), false, 0, false);
 		{
-			As3Try _try1;
-			bool _try1_pass = false;
-			as3_try_enter(&_try1);
-			if (setjmp(_try1.jb) == 0) {
-				_t2 = self->_iconUrl, Loader_load((Loader *)self->_iconLoader, _t2, any_obj(LoaderContext_new(true, NULL, any_obj(NULL))));
+			As3Try _try3;
+			bool _try3_pass = false;
+			as3_try_enter(&_try3);
+			if (setjmp(_try3.jb) == 0) {
+				_t4 = self->_iconUrl, Loader_load((Loader *)self->_iconLoader, _t4, any_obj(LoaderContext_new(true, NULL, any_obj(NULL))));
 				as3_try_leave();
 			}
-			else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-				Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
+			else if (as3_is(any_to_inst(_try3.error), &Error_class)) {
+				Error *e = AS3_ANY_TO(Error *, _try3.error, &Error_class);
 				(void)e;
 				Medal_onIconLoaderError((Medal *)self, NULL);
 			}
 			else
-				_try1_pass = true; /* no catch for this error: on to the next try, after finally */
-			if (_try1_pass)
-				as3_throw(_try1.error);
+				_try3_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try3_pass)
+				as3_throw(_try3.error);
 		}
 	}
 }
@@ -201,8 +203,9 @@ void Medal_onIconLoaderInit(Medal *self, Event *param1)
 
 void Medal_onIconLoaderError(Medal *self, IOErrorEvent *param1)
 {
+	const char *_t1;
 	AS3_SELF(self);
-	As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPI WARNING] :: Failed to load medal icon for ", Medal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")")) : (void)0;
+	_t1 = AS3_CAT("[NewgroundsAPI WARNING] :: Failed to load medal icon for ", Medal_get_name(self), " (", any_to_str(List_pop(AS3_NN(As3List *, as3_str_split(AS3_NN(const char *, AS3_NN(URLRequest *, self->_iconUrl)->url), "/", 0x7fffffff)))), ")"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 	Loader_unload((Loader *)self->_iconLoader);
 	AS3_STORE_FIELD(Loader *, self, self->_iconLoader, NULL);
 }

@@ -51,9 +51,11 @@ SmartURLLoader *SmartURLLoader_new(void)
 
 void SmartURLLoader_ctor(SmartURLLoader *self)
 {
+	SmartURLLoader *_t1;
+	SmartURLLoader *_t2;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_FIELD(URLRequest *, self, self->_urlRequest, URLRequest_new(NULL));
-	AS3_STORE_FIELD(As3Dict *, self, self->_variables, Dict_new());
+	_t1 = self, AS3_STORE_FIELD(URLRequest *, AS3_NN(SmartURLLoader *, _t1), AS3_NN(SmartURLLoader *, _t1)->_urlRequest, URLRequest_new(NULL));
+	_t2 = self, AS3_STORE_FIELD(As3Dict *, AS3_NN(SmartURLLoader *, _t2), AS3_NN(SmartURLLoader *, _t2)->_variables, Dict_new());
 }
 
 void SmartURLLoader_closeAll(void)
@@ -167,21 +169,23 @@ void SmartURLLoader_addVariable(SmartURLLoader *self, const char *param1, Any pa
 
 void SmartURLLoader_addFile(SmartURLLoader *self, const char *param1, As3Bytes *param2, const char *param3, const char *param4)
 {
-	As3Dict *_t1;
-	const char *_t2;
-	com_newgrounds_File *_t3;
+	SmartURLLoader *_t1;
+	As3Dict *_t2;
+	const char *_t3;
+	com_newgrounds_File *_t4;
 	AS3_SELF(self);
 	SmartURLLoader_set_method(self, URLRequestMethod_POST);
 	if (!(self->_files != NULL)) {
-		AS3_STORE_FIELD(As3Dict *, self, self->_files, Dict_new());
+		_t1 = self, AS3_STORE_FIELD(As3Dict *, AS3_NN(SmartURLLoader *, _t1), AS3_NN(SmartURLLoader *, _t1)->_files, Dict_new());
 	}
-	_t1 = self->_files, _t2 = param1, _t3 = com_newgrounds_File_new(param1, param2, param3, param4), Dict_set(_t1, any_str(_t2), any_obj(_t3));
+	_t2 = self->_files, _t3 = param1, _t4 = com_newgrounds_File_new(param1, param2, param3, param4), Dict_set(_t2, any_str(_t3), any_obj(_t4));
 }
 
 void SmartURLLoader_clearVariables(SmartURLLoader *self)
 {
+	SmartURLLoader *_t1;
 	AS3_SELF(self);
-	AS3_STORE_FIELD(As3Dict *, self, self->_variables, Dict_new());
+	_t1 = self, AS3_STORE_FIELD(As3Dict *, AS3_NN(SmartURLLoader *, _t1), AS3_NN(SmartURLLoader *, _t1)->_variables, Dict_new());
 }
 
 void SmartURLLoader_clearFiles(SmartURLLoader *self)
@@ -200,6 +204,8 @@ void SmartURLLoader_load(SmartURLLoader *self, const char *volatile param1)
 	const char *volatile url = NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	URLRequest *_t2;
+	SmartURLLoader *_t3;
 	AS3_SELF(self);
 	urlVariables = NULL;
 	key = NULL;
@@ -233,12 +239,12 @@ void SmartURLLoader_load(SmartURLLoader *self, const char *volatile param1)
 			i++;
 		}
 		AS3_STORE_WB(const char *, AS3_NN(URLRequest *, self->_urlRequest)->contentType, AS3_CAT("multipart/form-data; boundary=\"", boundary, "\""));
-		AS3_STORE_WB_ANY(AS3_NN(URLRequest *, self->_urlRequest)->data, any_obj(SmartURLLoader_buildMultipartData((SmartURLLoader *)self, boundary)));
+		_t2 = self->_urlRequest, AS3_STORE_WB_ANY(AS3_NN(URLRequest *, _t2)->data, any_obj(SmartURLLoader_buildMultipartData((SmartURLLoader *)self, boundary)));
 	}
 	if (SmartURLLoader_get_openBrowser(self)) {
 		pkgfn_navigateToURL_call(self->_urlRequest, "_blank");
 	} else {
-		AS3_STORE_FIELD(URLLoader *, self, self->_urlLoader, URLLoader_new(NULL));
+		_t3 = self, AS3_STORE_FIELD(URLLoader *, AS3_NN(SmartURLLoader *, _t3), AS3_NN(SmartURLLoader *, _t3)->_urlLoader, URLLoader_new(NULL));
 		AS3_STORE_WB(const char *, AS3_NN(URLLoader *, self->_urlLoader)->dataFormat, self->_dataFormat);
 		V_EventDispatcher_addEventListener(self->_urlLoader, Event_COMPLETE, any_fn(self, (void *)SmartURLLoader_onComplete), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_urlLoader, ProgressEvent_PROGRESS, any_fn(self, (void *)SmartURLLoader_onProgress), false, 0, false);
@@ -247,23 +253,23 @@ void SmartURLLoader_load(SmartURLLoader *self, const char *volatile param1)
 		V_EventDispatcher_addEventListener(self->_urlLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)SmartURLLoader_onSecurityError), false, 0, false);
 		Dict_set(SmartURLLoader__loaders, any_obj(self->_urlLoader), any_obj(self));
 		{
-			As3Try _try2;
-			bool _try2_pass = false;
-			as3_try_enter(&_try2);
-			if (setjmp(_try2.jb) == 0) {
+			As3Try _try4;
+			bool _try4_pass = false;
+			as3_try_enter(&_try4);
+			if (setjmp(_try4.jb) == 0) {
 				URLLoader_load((URLLoader *)self->_urlLoader, self->_urlRequest);
 				as3_try_leave();
 			}
-			else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
-				Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
+			else if (as3_is(any_to_inst(_try4.error), &Error_class)) {
+				Error *error = AS3_ANY_TO(Error *, _try4.error, &Error_class);
 				(void)error;
 				event = SecurityErrorEvent_new(SecurityErrorEvent_SECURITY_ERROR, false, false, AS3_NN(Error *, error)->message, 0);
 				SmartURLLoader_onSecurityError((SmartURLLoader *)self, event);
 			}
 			else
-				_try2_pass = true; /* no catch for this error: on to the next try, after finally */
-			if (_try2_pass)
-				as3_throw(_try2.error);
+				_try4_pass = true; /* no catch for this error: on to the next try, after finally */
+			if (_try4_pass)
+				as3_throw(_try4.error);
 		}
 	}
 }

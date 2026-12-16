@@ -124,12 +124,14 @@ FlashAd *FlashAd_new(bool param1)
 
 void FlashAd_ctor(FlashAd *self, bool param1)
 {
+	FlashAd *_t1;
+	FlashAd *_t2;
 	SUPER(Sprite_ctor((Sprite *)self));
 	if ((DisplayObject_get_parent((DisplayObject *)self) != NULL) && as3_streq(any_className(any_obj(DisplayObject_get_parent((DisplayObject *)self))), "fl.livepreview::LivePreviewParent")) {
 		return;
 	}
 	Security_allowDomain(LIST(any_str("server.cpmstar.com")));
-	AS3_STORE_FIELD(Sprite *, self, self->_adRect, Sprite_new());
+	_t1 = self, AS3_STORE_FIELD(Sprite *, AS3_NN(FlashAd *, _t1), AS3_NN(FlashAd *, _t1)->_adRect, Sprite_new());
 	Graphics_beginFill((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 1);
 	Graphics_moveTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 0);
 	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 300, 0);
@@ -137,7 +139,7 @@ void FlashAd_ctor(FlashAd *self, bool param1)
 	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 250);
 	Graphics_lineTo((Graphics *)(Sprite_get_graphics(self->_adRect)), 0, 0);
 	Graphics_endFill((Graphics *)(Sprite_get_graphics(self->_adRect)));
-	AS3_STORE_FIELD(Shape *, self, self->FlashAd___mask, Shape_new());
+	_t2 = self, AS3_STORE_FIELD(Shape *, AS3_NN(FlashAd *, _t2), AS3_NN(FlashAd *, _t2)->FlashAd___mask, Shape_new());
 	Graphics_beginFill((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 1);
 	Graphics_moveTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 0, 0);
 	Graphics_lineTo((Graphics *)(Shape_get_graphics(self->FlashAd___mask)), 300, 0);
@@ -276,9 +278,10 @@ void FlashAd_onAdsApproved(FlashAd *self, APIEvent *param1)
 void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
 {
 	const char *volatile adFeedURL = NULL;
+	FlashAd *_t1;
 	AS3_SELF(self);
 	adFeedURL = param1;
-	AS3_STORE_FIELD(URLLoader *, self, self->_adURLLoader, URLLoader_new(NULL));
+	_t1 = self, AS3_STORE_FIELD(URLLoader *, AS3_NN(FlashAd *, _t1), AS3_NN(FlashAd *, _t1)->_adURLLoader, URLLoader_new(NULL));
 	V_EventDispatcher_addEventListener(self->_adURLLoader, Event_COMPLETE, any_fn(self, (void *)FlashAd_onAdFeedLoaded), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_adURLLoader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
 	V_EventDispatcher_addEventListener(self->_adURLLoader, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
@@ -294,22 +297,22 @@ void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
 		}
 	}
 	{
-		As3Try _try1;
-		bool _try1_pass = false;
-		as3_try_enter(&_try1);
-		if (setjmp(_try1.jb) == 0) {
+		As3Try _try2;
+		bool _try2_pass = false;
+		as3_try_enter(&_try2);
+		if (setjmp(_try2.jb) == 0) {
 			URLLoader_load((URLLoader *)self->_adURLLoader, FlashAd__adURL);
 			as3_try_leave();
 		}
-		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *e = AS3_ANY_TO(Error *, _try1.error, &Error_class);
+		else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
+			Error *e = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 			(void)e;
 			FlashAd_onAdError((FlashAd *)self, NULL);
 		}
 		else
-			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
-		if (_try1_pass)
-			as3_throw(_try1.error);
+			_try2_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try2_pass)
+			as3_throw(_try2.error);
 	}
 	if ((self->background != NULL) && dyn_bool_site(&_dx12, &FlashAd_class, any_obj(self->background), "loadingClip")) {
 		dyn_set_site(&_dx14, &FlashAd_class, dyn_get_site(&_dx13, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
@@ -319,7 +322,8 @@ void FlashAd_loadAdFeed(FlashAd *self, const char *volatile param1)
 void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 {
 	const char *volatile url = NULL;
-	URLRequest *_t2;
+	FlashAd *_t1;
+	URLRequest *_t3;
 	AS3_SELF(self);
 	FlashAd_loadAd_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
@@ -328,27 +332,27 @@ void FlashAd_loadAd(FlashAd *self, const char *volatile param1)
 	if (self->_ad != NULL) {
 		FlashAd_removeAd((FlashAd *)self);
 	}
-	AS3_STORE_FIELD(Loader *, self, self->_ad, Loader_new());
+	_t1 = self, AS3_STORE_FIELD(Loader *, AS3_NN(FlashAd *, _t1), AS3_NN(FlashAd *, _t1)->_ad, Loader_new());
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_ad), Event_COMPLETE, any_fn(self, (void *)FlashAd_onAdLoaded), false, 0, false);
 	V_EventDispatcher_addEventListener(Loader_get_contentLoaderInfo(self->_ad), IOErrorEvent_IO_ERROR, any_fn(self, (void *)FlashAd_onAdError), false, 0, false);
 	{
-		As3Try _try1;
-		bool _try1_pass = false;
-		as3_try_enter(&_try1);
-		if (setjmp(_try1.jb) == 0) {
+		As3Try _try2;
+		bool _try2_pass = false;
+		as3_try_enter(&_try2);
+		if (setjmp(_try2.jb) == 0) {
 			dyn_callv_site(&_dx16, &FlashAd_class, dyn_get_site(&_dx15, &FlashAd_class, any_obj(Loader_get_contentLoaderInfo(self->_ad)), "uncaughtErrorEvents"), "addEventListener", 2, (Any[]){any_str("uncaughtError"), any_fn4(_env, (void *)FlashAd_fn1, FlashAd_fn1_thunk, 1)});
 			as3_try_leave();
 		}
-		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
-			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
+		else if (as3_is(any_to_inst(_try2.error), &Error_class)) {
+			Error *error = AS3_ANY_TO(Error *, _try2.error, &Error_class);
 			(void)error;
 		}
 		else
-			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
-		if (_try1_pass)
-			as3_throw(_try1.error);
+			_try2_pass = true; /* no catch for this error: on to the next try, after finally */
+		if (_try2_pass)
+			as3_throw(_try2.error);
 	}
-	_t2 = URLRequest_new(url), Loader_load((Loader *)self->_ad, _t2, any_obj(LoaderContext_new(false, ApplicationDomain_new(NULL), any_obj(NULL))));
+	_t3 = URLRequest_new(url), Loader_load((Loader *)self->_ad, _t3, any_obj(LoaderContext_new(false, ApplicationDomain_new(NULL), any_obj(NULL))));
 	if ((self->background != NULL) && dyn_bool_site(&_dx17, &FlashAd_class, any_obj(self->background), "loadingClip")) {
 		dyn_set_site(&_dx19, &FlashAd_class, dyn_get_site(&_dx18, &FlashAd_class, any_obj(self->background), "loadingClip"), "visible", any_bool(true));
 	}

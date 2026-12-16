@@ -59,13 +59,14 @@ void LogRequest_StatusChange(LogRequest *self, HTTPStatusEvent *param1)
 void LogRequest_Send(LogRequest *self)
 {
 	URLLoader *_loc1_ = NULL;
+	const char *_t1;
 	AS3_SELF(self);
 	_loc1_ = URLLoader_new(NULL);
 	V_EventDispatcher_addEventListener(_loc1_, IOErrorEvent_IO_ERROR, any_fn(self, (void *)LogRequest_IOErrorHandler), false, 0, false);
 	V_EventDispatcher_addEventListener(_loc1_, HTTPStatusEvent_HTTP_STATUS, any_fn(self, (void *)LogRequest_StatusChange), false, 0, false);
 	V_EventDispatcher_addEventListener(_loc1_, SecurityErrorEvent_SECURITY_ERROR, any_fn(self, (void *)LogRequest_SecurityErrorHandler), false, 0, false);
 	URLLoader_load((URLLoader *)_loc1_, URLRequest_new(AS3_CAT("http://tracker.swfstats.com/Games/q.aspx?guid=", Log_GUID, "&swfid=", as3_num_str(Log_SWFID), "&q=", self->Data, "&url=", Log_SourceUrl, "&", as3_num_str(Math_random()), "z")));
-	As3_traceOn ? as3_trace(AS3_CAT("http://tracker.swfstats.com/Games/q.aspx?guid=", Log_GUID, "&swfid=", as3_num_str(Log_SWFID), "&q=", self->Data, "&url=", Log_SourceUrl, "&", as3_num_str(Math_random()), "z")) : (void)0;
+	_t1 = AS3_CAT("http://tracker.swfstats.com/Games/q.aspx?guid=", Log_GUID, "&swfid=", as3_num_str(Log_SWFID), "&q=", self->Data, "&url=", Log_SourceUrl, "&", as3_num_str(Math_random()), "z"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 }
 
 void LogRequest_static_init(void)

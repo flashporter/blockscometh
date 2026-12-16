@@ -88,6 +88,12 @@ FlxConsole *FlxConsole_new(uint32_t param1, uint32_t param2, uint32_t param3)
 void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_t param3)
 {
 	Bitmap *_loc4_ = NULL;
+	TextField *_t1;
+	TextFormat *_t2;
+	TextField *_t3;
+	TextFormat *_t4;
+	TextField *_t5;
+	TextFormat *_t6;
 	_loc4_ = NULL;
 	SUPER(Sprite_ctor((Sprite *)self));
 	self->visible = false;
@@ -109,7 +115,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_NN(TextField *, self->_text)->selectable = false;
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_text)->antiAliasType, AntiAliasType_NORMAL);
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_text)->gridFitType, GridFitType_PIXEL);
-	TextField_set_defaultTextFormat(self->_text, TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t1 = self->_text, TextField_set_defaultTextFormat(_t1, (_t2 = TextFormat_new("system", any_num(8), any_num(16777215), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_text);
 	AS3_STORE_FIELD(TextField *, self, self->_fpsDisplay, TextField_new());
 	V_DisplayObject_set_width(self->_fpsDisplay, 100);
@@ -121,7 +127,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_NN(TextField *, self->_fpsDisplay)->selectable = false;
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_fpsDisplay)->antiAliasType, AntiAliasType_NORMAL);
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_fpsDisplay)->gridFitType, GridFitType_PIXEL);
-	TextField_set_defaultTextFormat(self->_fpsDisplay, TextFormat_new("system", any_num(16), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t3 = self->_fpsDisplay, TextField_set_defaultTextFormat(_t3, (_t4 = TextFormat_new("system", any_num(16), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_fpsDisplay);
 	AS3_STORE_FIELD(TextField *, self, self->_extraDisplay, TextField_new());
 	V_DisplayObject_set_width(self->_extraDisplay, 100);
@@ -135,7 +141,7 @@ void FlxConsole_ctor(FlxConsole *self, uint32_t param1, uint32_t param2, uint32_
 	AS3_NN(TextField *, self->_extraDisplay)->selectable = false;
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_extraDisplay)->antiAliasType, AntiAliasType_NORMAL);
 	AS3_STORE_WB(const char *, AS3_NN(TextField *, self->_extraDisplay)->gridFitType, GridFitType_PIXEL);
-	TextField_set_defaultTextFormat(self->_extraDisplay, TextFormat_new("system", any_num(8), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t5 = self->_extraDisplay, TextField_set_defaultTextFormat(_t5, (_t6 = TextFormat_new("system", any_num(8), any_num(16777215), any_bool(true), any_obj(NULL), any_obj(NULL), NULL, NULL, "right", any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_extraDisplay);
 	AS3_STORE_FIELD(As3List *, self, self->_lines, List_new());
 }
@@ -174,9 +180,11 @@ void FlxConsole_update(FlxConsole *self)
 	uint32_t _loc3_ = 0;
 	uint32_t _loc4_ = 0;
 	uint32_t _loc5_ = 0;
+	TextField *_t1;
+	const char *_t2;
 	AS3_SELF(self);
 	_loc1_ = FlxMonitor_average((FlxMonitor *)self->mtrTotal);
-	TextField_set_text(self->_fpsDisplay, AS3_CAT(as3_num_str(AS3_UINT(((Number)1000 / _loc1_))), " fps"));
+	_t1 = self->_fpsDisplay, TextField_set_text(_t1, (_t2 = AS3_CAT(as3_num_str(AS3_UINT(((Number)1000 / _loc1_))), " fps")));
 	_loc2_ = AS3_UINT(FlxMonitor_average((FlxMonitor *)self->mtrUpdate));
 	_loc3_ = AS3_UINT(FlxMonitor_average((FlxMonitor *)self->mtrRender));
 	_loc4_ = (uint32_t)(((int64_t)_loc2_ + _loc3_));

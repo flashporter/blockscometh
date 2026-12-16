@@ -102,14 +102,16 @@ void PushButton_ctor(PushButton *self, DisplayObjectContainer *param1, Number pa
 
 void PushButton_addChildren(PushButton *self)
 {
+	Sprite *_t1;
+	Sprite *_t2;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(Sprite *, self, self->_back, Sprite_new());
-	AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_back)->filters, LIST(any_obj(Component_getShadow((Component *)self, 2, true))));
+	_t1 = self->_back, AS3_STORE_FIELD(As3List *, AS3_NN(Sprite *, _t1), AS3_NN(Sprite *, _t1)->filters, LIST(any_obj(Component_getShadow((Component *)self, 2, true))));
 	AS3_NN(Sprite *, self->_back)->mouseEnabled = false;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_back);
 	AS3_STORE_FIELD(Sprite *, self, self->_face, Sprite_new());
 	AS3_NN(Sprite *, self->_face)->mouseEnabled = false;
-	AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_face)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, false))));
+	_t2 = self->_face, AS3_STORE_FIELD(As3List *, AS3_NN(Sprite *, _t2), AS3_NN(Sprite *, _t2)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, false))));
 	AS3_NN(Sprite *, self->_face)->x = 1;
 	AS3_NN(Sprite *, self->_face)->y = 1;
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_face);
@@ -121,9 +123,10 @@ void PushButton_addChildren(PushButton *self)
 
 void PushButton_onMouseDown(PushButton *self, MouseEvent *param1)
 {
+	Sprite *_t1;
 	AS3_SELF(self);
 	self->_down = true;
-	AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_face)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, true))));
+	_t1 = self->_face, AS3_STORE_FIELD(As3List *, AS3_NN(Sprite *, _t1), AS3_NN(Sprite *, _t1)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, true))));
 	V_EventDispatcher_addEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_UP, any_fn(self, (void *)PushButton_onMouseUp), false, 0, false);
 }
 
@@ -176,12 +179,13 @@ bool PushButton_get_toggle(PushButton *self)
 
 void PushButton_onMouseUp(PushButton *self, MouseEvent *param1)
 {
+	Sprite *_t1;
 	AS3_SELF(self);
 	if (self->_toggle && self->_over) {
 		self->_selected = !self->_selected;
 	}
 	self->_down = self->_selected;
-	AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_face)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, self->_selected))));
+	_t1 = self->_face, AS3_STORE_FIELD(As3List *, AS3_NN(Sprite *, _t1), AS3_NN(Sprite *, _t1)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, self->_selected))));
 	V_EventDispatcher_removeEventListener(DisplayObject_get_stage((DisplayObject *)self), MouseEvent_MOUSE_UP, any_fn(self, (void *)PushButton_onMouseUp), false);
 }
 
@@ -194,10 +198,11 @@ bool PushButton_get_selected(PushButton *self)
 
 void PushButton_onMouseOut(PushButton *self, MouseEvent *param1)
 {
+	Sprite *_t1;
 	AS3_SELF(self);
 	self->_over = false;
 	if (!self->_down) {
-		AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_face)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, false))));
+		_t1 = self->_face, AS3_STORE_FIELD(As3List *, AS3_NN(Sprite *, _t1), AS3_NN(Sprite *, _t1)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, false))));
 	}
 	V_EventDispatcher_removeEventListener(self, MouseEvent_ROLL_OUT, any_fn(self, (void *)PushButton_onMouseOut), false);
 }
@@ -211,13 +216,14 @@ void PushButton_set_label(PushButton *self, const char *param1)
 
 void PushButton_set_selected(PushButton *self, bool param1)
 {
+	Sprite *_t1;
 	AS3_SELF(self);
 	if (!self->_toggle) {
 		param1 = false;
 	}
 	self->_selected = param1;
 	self->_down = self->_selected;
-	AS3_STORE_WB(As3List *, AS3_NN(Sprite *, self->_face)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, self->_selected))));
+	_t1 = self->_face, AS3_STORE_FIELD(As3List *, AS3_NN(Sprite *, _t1), AS3_NN(Sprite *, _t1)->filters, LIST(any_obj(Component_getShadow((Component *)self, 1, self->_selected))));
 }
 
 void PushButton_set_toggle(PushButton *self, bool param1)

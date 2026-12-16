@@ -94,6 +94,8 @@ void Label_ctor(Label *self, DisplayObjectContainer *param1, Number param2, Numb
 
 void Label_addChildren(Label *self)
 {
+	TextField *_t1;
+	TextFormat *_t2;
 	AS3_SELF(self);
 	self->_height = 18;
 	AS3_STORE_FIELD(TextField *, self, self->_tf, TextField_new());
@@ -101,7 +103,7 @@ void Label_addChildren(Label *self)
 	AS3_NN(TextField *, self->_tf)->embedFonts = Style_embedFonts;
 	AS3_NN(TextField *, self->_tf)->selectable = false;
 	AS3_NN(TextField *, self->_tf)->mouseEnabled = false;
-	TextField_set_defaultTextFormat(self->_tf, TextFormat_new(Style_fontName, any_num(Style_fontSize), any_num(Style_LABEL_TEXT), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL)));
+	_t1 = self->_tf, TextField_set_defaultTextFormat(_t1, (_t2 = TextFormat_new(Style_fontName, any_num(Style_fontSize), any_num(Style_LABEL_TEXT), any_obj(NULL), any_obj(NULL), any_obj(NULL), NULL, NULL, NULL, any_obj(NULL), any_obj(NULL), any_obj(NULL), any_obj(NULL))));
 	TextField_set_text(self->_tf, self->_text);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)self->_tf);
 	V_Component_draw(self);

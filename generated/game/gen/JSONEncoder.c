@@ -20,8 +20,9 @@ JSONEncoder *JSONEncoder_new(Any param1)
 
 void JSONEncoder_ctor(JSONEncoder *self, Any param1)
 {
+	JSONEncoder *_t1;
 	/* super() */ (void)0;
-	AS3_STORE_FIELD(const char *, self, self->jsonString, JSONEncoder_convertToString((JSONEncoder *)self, param1));
+	_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(JSONEncoder *, _t1), AS3_NN(JSONEncoder *, _t1)->jsonString, JSONEncoder_convertToString((JSONEncoder *)self, param1));
 }
 
 const char *JSONEncoder_getString(JSONEncoder *self)
@@ -38,13 +39,13 @@ const char *JSONEncoder_convertToString(JSONEncoder *self, Any param1)
 		return JSONEncoder_escapeString((JSONEncoder *)self, any_coerce_str(any_as_prim(param1, 's')));
 	}
 	if (any_is_num(param1)) {
-		return (isfinite(any_to_num(any_as_prim(param1, 'n'))) ? any_to_str(param1) : "null");
+		return (isfinite((Number)(any_to_num(any_as_prim(param1, 'n')))) ? any_to_str(param1) : "null");
 	}
 	if (any_is_bool(param1)) {
 		return (any_to_bool(param1) ? "true" : "false");
 	}
 	if (as3_is(any_to_inst(param1), &As3List_class)) {
-		return JSONEncoder_arrayToString((JSONEncoder *)self, ((As3List *)any_to_obj(param1)));
+		return JSONEncoder_arrayToString((JSONEncoder *)self, (As3List *)as3_as(any_to_inst(param1), &As3List_class));
 	}
 	if ((!any_is_null(param1)) && !any_is_null(param1)) {
 		return JSONEncoder_objectToString((JSONEncoder *)self, param1);

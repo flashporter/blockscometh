@@ -76,12 +76,13 @@ GTween *GTween_new(Any param1, Number param2, Any param3, Any param4, Any param5
 void GTween_ctor(GTween *self, Any param1, Number param2, Any param3, Any param4, Any param5)
 {
 	bool _loc6_ = false;
+	GTween *_t1;
 	_loc6_ = false;
 	/* super() */ (void)0;
 	AS3_STORE_WB_ANY(self->ease, GTween_defaultEase);
 	AS3_STORE_WB_ANY(self->target, param1);
 	self->duration = param2;
-	AS3_STORE_WB_ANY(self->pluginData, GTween_copy((GTween *)self, param5, any_obj(Dict_new()), false));
+	_t1 = self, AS3_STORE_WB_ANY(AS3_NN(GTween *, _t1)->pluginData, GTween_copy((GTween *)self, param5, any_obj(Dict_new()), false));
 	if (any_to_bool(param4)) {
 		_loc6_ = dyn_bool_site(&_dx1, NULL, param4, "swapValues");
 		dyn_delete(param4, any_str("swapValues"));
@@ -211,7 +212,7 @@ void GTween_init(GTween *self)
 				_loc4_ = any_to_num(dyn_callv_site(&_dx4, NULL, List_get(_loc2_, (int32_t)(_loc5_)), "init", 3, (Any[]){any_obj(self), any_str(_loc1_), any_num(_loc4_)}));
 				_loc5_++;
 			}
-			if (!(isnan(_loc4_))) {
+			if (!(isnan((Number)_loc4_))) {
 				_t2 = self->_rangeValues, _t3 = _loc1_, _t4 = (any_to_num(dyn_index_in(NULL, self->_values, any_str(_loc1_))) - any_to_num((dyn_index_set_in(NULL, self->_initValues, any_str(_loc1_), any_num(_loc4_))))), dyn_index_set_in(NULL, _t2, any_str(_t3), any_num(_t4));
 			}
 		} else {
@@ -425,7 +426,7 @@ void GTween_set_position(GTween *self, Number param1)
 					_loc7_ = any_to_num(dyn_callv_site(&_dx8, NULL, List_get(_loc8_, (int32_t)(_loc10_)), "tween", 7, (Any[]){any_obj(self), any_str(_loc4_), any_num(_loc7_), any_num(_loc5_), any_num(_loc6_), any_num(self->ratio), any_bool(_loc3_)}));
 					_loc10_++;
 				}
-				if (!(isnan(_loc7_))) {
+				if (!(isnan((Number)_loc7_))) {
 					dyn_index_set_in(NULL, self->target, any_str(_loc4_), any_num(_loc7_));
 				}
 			} else {

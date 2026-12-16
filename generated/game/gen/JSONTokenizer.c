@@ -254,7 +254,7 @@ JSONToken *JSONTokenizer_readNumber(JSONTokenizer *self)
 		}
 	}
 	_loc3_ = as3_str_num(_loc2_);
-	if (isfinite(_loc3_) && !(isnan(_loc3_))) {
+	if (isfinite((Number)_loc3_) && !(isnan((Number)_loc3_))) {
 		JSONToken_set_value(_loc1_, any_num(_loc3_));
 		return _loc1_;
 	}
@@ -265,8 +265,9 @@ JSONToken *JSONTokenizer_readNumber(JSONTokenizer *self)
 
 const char *JSONTokenizer_nextChar(JSONTokenizer *self)
 {
+	JSONTokenizer *_t1;
 	AS3_SELF(self);
-	return (AS3_STORE_FIELD(const char *, self, self->ch, as3_str_charAt(AS3_NN(const char *, self->jsonString), self->loc++)));
+	return ((_t1 = self, AS3_STORE_FIELD(const char *, AS3_NN(JSONTokenizer *, _t1), AS3_NN(JSONTokenizer *, _t1)->ch, as3_str_charAt(AS3_NN(const char *, self->jsonString), self->loc++))));
 	return NULL;
 }
 

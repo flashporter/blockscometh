@@ -68,9 +68,11 @@ SaveFile *SaveFile_new(SaveGroup *param1)
 
 void SaveFile_ctor(SaveFile *self, SaveGroup *param1)
 {
+	SaveFile *_t1;
+	SaveFile *_t2;
 	SUPER(EventDispatcher_ctor((EventDispatcher *)self, NULL));
-	AS3_STORE_FIELD(As3Dict *, self, self->_keys, Dict_new());
-	AS3_STORE_FIELD(As3Dict *, self, self->_ratings, Dict_new());
+	_t1 = self, AS3_STORE_FIELD(As3Dict *, AS3_NN(SaveFile *, _t1), AS3_NN(SaveFile *, _t1)->_keys, Dict_new());
+	_t2 = self, AS3_STORE_FIELD(As3Dict *, AS3_NN(SaveFile *, _t2), AS3_NN(SaveFile *, _t2)->_ratings, Dict_new());
 	AS3_STORE_FIELD(SaveGroup *, self, self->_group, param1);
 	AS3_STORE_FIELD(const char *, self, self->_description, "");
 }
@@ -163,11 +165,12 @@ BitmapData *SaveFile_get_thumbnail(SaveFile *self)
 
 void SaveFile_set_thumbnail(SaveFile *self, BitmapData *param1)
 {
+	SaveFile *_t1;
 	AS3_SELF(self);
 	if (self->_thumbnail != NULL) {
 		BitmapData_dispose((BitmapData *)self->_thumbnail);
 	}
-	AS3_STORE_FIELD(BitmapData *, self, self->_thumbnail, BitmapData_clone((BitmapData *)param1));
+	_t1 = self, AS3_STORE_FIELD(BitmapData *, AS3_NN(SaveFile *, _t1), AS3_NN(SaveFile *, _t1)->_thumbnail, BitmapData_clone((BitmapData *)param1));
 }
 
 Loader *SaveFile_loadThumbnail(SaveFile *self)
@@ -487,6 +490,7 @@ Any SaveFile_getRating(SaveFile *self, Any param1)
 void SaveFile_sendRating(SaveFile *self, const char *param1, Number param2)
 {
 	SaveRating *_loc3_ = NULL;
+	const char *_t1;
 	AS3_SELF(self);
 	_loc3_ = SaveGroup_getRatingName((SaveGroup *)self->_group, param1);
 	if (!(_loc3_ != NULL)) {
@@ -494,7 +498,7 @@ void SaveFile_sendRating(SaveFile *self, const char *param1, Number param2)
 		return;
 	}
 	if ((param2 < SaveRating_get_minValue(_loc3_)) || (param2 > SaveRating_get_maxValue(_loc3_))) {
-		As3_traceOn ? as3_trace(AS3_CAT("[NewgroundsAPISaveFile] Vote must be between ", as3_num_str(SaveRating_get_minValue(_loc3_)), " and ", as3_num_str(SaveRating_get_maxValue(_loc3_)))) : (void)0;
+		_t1 = AS3_CAT("[NewgroundsAPISaveFile] Vote must be between ", as3_num_str(SaveRating_get_minValue(_loc3_)), " and ", as3_num_str(SaveRating_get_maxValue(_loc3_))), (As3_traceOn ? as3_trace(_t1) : (void)0);
 		return;
 	}
 	SaveRating_set_voted(_loc3_, true);
@@ -559,9 +563,10 @@ void SaveFile_save(SaveFile *self, bool param1, bool param2)
 
 void SaveFile_loadContents(SaveFile *self)
 {
+	SaveFile *_t1;
 	AS3_SELF(self);
 	if (as3_str_truthy(self->_fileUrl)) {
-		AS3_STORE_FIELD(SmartURLLoader *, self, self->_loader, SmartURLLoader_new());
+		_t1 = self, AS3_STORE_FIELD(SmartURLLoader *, AS3_NN(SaveFile *, _t1), AS3_NN(SaveFile *, _t1)->_loader, SmartURLLoader_new());
 		SmartURLLoader_set_responseFormat(self->_loader, URLLoaderDataFormat_BINARY);
 		V_EventDispatcher_addEventListener(self->_loader, Event_COMPLETE, any_fn(self, (void *)SaveFile_onContentsLoaded), false, 0, false);
 		V_EventDispatcher_addEventListener(self->_loader, IOErrorEvent_IO_ERROR, any_fn(self, (void *)SaveFile_onContentsError), false, 0, false);
@@ -582,16 +587,18 @@ void SaveFile_onContentsLoaded(SaveFile *self, Event *param1)
 {
 	As3Bytes *_loc2_ = NULL;
 	uint32_t _loc3_ = 0;
+	SaveFile *_t1;
+	SaveFile *_t2;
 	AS3_SELF(self);
 	_loc2_ = ((As3Bytes *)any_to_obj(dyn_get_site(&_dx11, &SaveFile_class, AS3_NN(Event *, param1)->target, "response")));
 	self->_contentSize = AS3_NN(As3Bytes *, _loc2_)->length;
 	As3Bytes_uncompress(_loc2_, NULL);
 	_loc3_ = As3Bytes_readUnsignedByte(_loc2_);
 	if ((int64_t)_loc3_ == (int64_t)0) {
-		AS3_STORE_WB_ANY(self->_contents, any_obj(As3Bytes_new()));
+		_t1 = self, AS3_STORE_WB_ANY(AS3_NN(SaveFile *, _t1)->_contents, any_obj(As3Bytes_new()));
 		dyn_callv_site(&_dx12, &SaveFile_class, self->_contents, "writeBytes", 2, (Any[]){any_obj(_loc2_), any_num(1)});
 	} else {
-		AS3_STORE_WB_ANY(self->_contents, As3Bytes_readObject(_loc2_));
+		_t2 = self, AS3_STORE_WB_ANY(AS3_NN(SaveFile *, _t2)->_contents, As3Bytes_readObject(_loc2_));
 	}
 	AS3_STORE_FIELD(SmartURLLoader *, self, self->_loader, NULL);
 	EventDispatcher_dispatchEvent((EventDispatcher *)self, (Event *)APIEvent_new(APIEvent_FILE_LOADED, true, any_obj(Dict_of(1, "file", any_obj(self)))));

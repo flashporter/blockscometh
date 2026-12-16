@@ -25,10 +25,12 @@ Bridge *Bridge_new(const char *param1)
 
 void Bridge_ctor(Bridge *self, const char *param1)
 {
+	Bridge *_t1;
+	Bridge *_t2;
 	/* super() */ (void)0;
 	AS3_STORE_FIELD(const char *, self, self->_widgetId, param1);
-	AS3_STORE_FIELD(LocalConnection *, self, self->_inConnection, LocalConnection_new());
-	AS3_STORE_FIELD(LocalConnection *, self, self->_outConnection, LocalConnection_new());
+	_t1 = self, AS3_STORE_FIELD(LocalConnection *, AS3_NN(Bridge *, _t1), AS3_NN(Bridge *, _t1)->_inConnection, LocalConnection_new());
+	_t2 = self, AS3_STORE_FIELD(LocalConnection *, AS3_NN(Bridge *, _t2), AS3_NN(Bridge *, _t2)->_outConnection, LocalConnection_new());
 	AS3_STORE_WB_ANY(AS3_NN(LocalConnection *, self->_inConnection)->client, any_obj(self));
 	LocalConnection_connect((LocalConnection *)self->_inConnection, AS3_CAT("rec_", self->_widgetId));
 	V_EventDispatcher_addEventListener(self->_outConnection, StatusEvent_STATUS, any_fn(self, (void *)Bridge_onStatus), false, 0, false);

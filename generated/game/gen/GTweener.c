@@ -175,7 +175,7 @@ GTween *GTweener_getTween(Any param1, const char *param2)
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
 		_loc6_ = AS3_ITEM_TO(GTween *, List_get(_loc3_, (int32_t)(_loc5_)), List_getObj(_loc3_, (int32_t)(_loc5_)), &GTween_class);
-		if (!(isnan(GTween_getValue((GTween *)_loc6_, param2)))) {
+		if (!(isnan((Number)(GTween_getValue((GTween *)_loc6_, param2))))) {
 			return _loc6_;
 		}
 		_loc5_++;

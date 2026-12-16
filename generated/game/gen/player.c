@@ -177,8 +177,6 @@ void player_update(player *self)
 	int32_t _loc2_ = 0;
 	int32_t _loc3_ = 0;
 	int32_t _loc4_ = 0;
-	Number _t1;
-	Number _t2;
 	AS3_SELF(self);
 	_loc1_ = 0;
 	_loc2_ = 0;
@@ -241,10 +239,10 @@ void player_update(player *self)
 			_loc3_ = AS3_INT(self->x);
 			_loc4_ = AS3_INT((self->y + 4));
 			if (FlxSprite_get_facing((FlxSprite *)self) == FlxSprite_RIGHT) {
-				_t1 = (_loc3_ + (self->width - 4)), _loc3_ = AS3_INT(_t1), _t1;
+				_loc3_ = AS3_INT((_loc3_ + (self->width - 4)));
 				_loc1_ = self->_bulletVel;
 			} else {
-				_t2 = (_loc3_ - (any_to_num(dyn_get_site(&_dx1, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "width")) - 4)), _loc3_ = AS3_INT(_t2), _t2;
+				_loc3_ = AS3_INT((_loc3_ - (any_to_num(dyn_get_site(&_dx1, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "width")) - 4)));
 				_loc1_ = AS3_INT((-(Number)self->_bulletVel));
 			}
 			dyn_callv_site(&_dx2, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "shoot", 4, (Any[]){any_num(_loc3_), any_num(_loc4_), any_num(_loc1_), any_num(_loc2_)});

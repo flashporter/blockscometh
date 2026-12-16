@@ -59,6 +59,7 @@ SaveGroup *SaveGroup_new(uint32_t param1, const char *param2, uint32_t param3)
 
 void SaveGroup_ctor(SaveGroup *self, uint32_t param1, const char *param2, uint32_t param3)
 {
+	SaveGroup *_t1;
 	/* super() */ (void)0;
 	AS3_STORE_FIELD(const char *, self, self->_name, param2);
 	self->_id = param1;
@@ -66,7 +67,7 @@ void SaveGroup_ctor(SaveGroup *self, uint32_t param1, const char *param2, uint32
 	AS3_STORE_FIELD(As3List *, self, self->_ratings, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->_keys, List_new());
 	AS3_STORE_FIELD(As3List *, self, self->_files, List_new());
-	AS3_STORE_FIELD(SaveGroupQuery *, self, self->_query, SaveGroupQuery_new(self));
+	_t1 = self, AS3_STORE_FIELD(SaveGroupQuery *, AS3_NN(SaveGroup *, _t1), AS3_NN(SaveGroup *, _t1)->_query, SaveGroupQuery_new(self));
 }
 
 SaveGroup *SaveGroup_createFromObject(Any param1)

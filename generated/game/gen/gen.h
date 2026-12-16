@@ -52,6 +52,7 @@ typedef struct Date Date;
 typedef struct DisplayObject DisplayObject;
 typedef struct DisplayObjectContainer DisplayObjectContainer;
 typedef struct DropShadowFilter DropShadowFilter;
+typedef struct EOFError EOFError;
 typedef struct EdgeMetrics EdgeMetrics;
 typedef struct Encode Encode;
 typedef struct Endian Endian;
@@ -188,6 +189,7 @@ typedef struct NameUtil NameUtil;
 typedef struct PNGEncoder PNGEncoder;
 typedef struct Panel Panel;
 typedef struct PerspectiveProjection PerspectiveProjection;
+typedef struct PngDecoder PngDecoder;
 typedef struct Program3D Program3D;
 typedef struct ProgressEvent ProgressEvent;
 typedef struct PushButton PushButton;
@@ -195,6 +197,7 @@ typedef struct RC4 RC4;
 typedef struct RangeError RangeError;
 typedef struct ReferenceError ReferenceError;
 typedef struct RegExp RegExp;
+typedef struct RegExpParser RegExpParser;
 typedef struct SampleDataEvent SampleDataEvent;
 typedef struct SaveFile SaveFile;
 typedef struct SaveGroup SaveGroup;
@@ -229,15 +232,19 @@ typedef struct StartFloor StartFloor;
 typedef struct StartFloor_wall StartFloor_wall;
 typedef struct StatusEvent StatusEvent;
 typedef struct Style Style;
+typedef struct SwfHeader SwfHeader;
 typedef struct SwfSound SwfSound;
 typedef struct SyntaxError SyntaxError;
 typedef struct TargetProxy TargetProxy;
 typedef struct TextEvent TextEvent;
 typedef struct TextField TextField;
 typedef struct TextFieldAutoSize TextFieldAutoSize;
+typedef struct TextFieldBox TextFieldBox;
 typedef struct TextFieldType TextFieldType;
 typedef struct TextFormat TextFormat;
+typedef struct TextHtml TextHtml;
 typedef struct TextLineMetrics TextLineMetrics;
+typedef struct TextRestrict TextRestrict;
 typedef struct Texture Texture;
 typedef struct Timer Timer;
 typedef struct TimerEvent TimerEvent;
@@ -251,6 +258,7 @@ typedef struct URLLoaderDataFormat URLLoaderDataFormat;
 typedef struct URLRequest URLRequest;
 typedef struct URLRequestMethod URLRequestMethod;
 typedef struct URLVariables URLVariables;
+typedef struct UnicodeFold UnicodeFold;
 typedef struct Vector3D Vector3D;
 typedef struct VertexBuffer3D VertexBuffer3D;
 typedef struct Window Window;
@@ -1096,6 +1104,7 @@ typedef struct GameVT {
 	int32_t _frame; \
 	int32_t _frames; \
 	bool _listed; \
+	bool _isOffStage; \
 	Any _swfShow; \
 	Any _swfDraw; \
 	bool _swfQuiet; \
@@ -1105,6 +1114,8 @@ typedef struct GameVT {
 	Any currentScene; \
 	As3List *scenes; \
 	bool trackAsMenu;
+#define PNGDECODER_FIELDS \
+	AS3_OBJECT_FIELDS
 #define SHADER_FIELDS \
 	AS3_OBJECT_FIELDS \
 	ShaderData *data; \
@@ -1162,6 +1173,8 @@ typedef struct GameVT {
 	AS3_OBJECT_FIELDS
 #define STAGESCALEMODE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define SWFHEADER_FIELDS \
+	AS3_OBJECT_FIELDS
 #define CONTEXT3D_FIELDS \
 	EVENTDISPATCHER_FIELDS \
 	bool enableErrorChecking; \
@@ -1206,6 +1219,8 @@ typedef struct GameVT {
 	As3List *data; \
 	int32_t numVertices; \
 	int32_t data32PerVertex;
+#define EOFERROR_FIELDS \
+	IOERROR_FIELDS
 #define ILLEGALOPERATIONERROR_FIELDS \
 	ERROR_FIELDS
 #define IOERROR_FIELDS \
@@ -1483,6 +1498,8 @@ typedef struct GameVT {
 	bool _dragging;
 #define TEXTFIELDAUTOSIZE_FIELDS \
 	AS3_OBJECT_FIELDS
+#define TEXTFIELDBOX_FIELDS \
+	AS3_OBJECT_FIELDS
 #define TEXTFIELDTYPE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define TEXTFORMAT_FIELDS \
@@ -1506,6 +1523,8 @@ typedef struct GameVT {
 	Any bullet; \
 	As3List *tabStops; \
 	const char *display;
+#define TEXTHTML_FIELDS \
+	AS3_OBJECT_FIELDS
 #define TEXTLINEMETRICS_FIELDS \
 	AS3_OBJECT_FIELDS \
 	Number x; \
@@ -1514,6 +1533,8 @@ typedef struct GameVT {
 	Number ascent; \
 	Number descent; \
 	Number leading;
+#define TEXTRESTRICT_FIELDS \
+	AS3_OBJECT_FIELDS
 #define MOUSE_FIELDS \
 	AS3_OBJECT_FIELDS
 #define ENDIAN_FIELDS \
@@ -1548,9 +1569,14 @@ typedef struct GameVT {
 	int32_t lastIndex; \
 	As3List *_tree; \
 	int32_t _groups; \
-	int32_t _p; \
 	const char *_s; \
 	As3List *_caps;
+#define REGEXPPARSER_FIELDS \
+	AS3_OBJECT_FIELDS \
+	As3List *tree; \
+	int32_t groups; \
+	int32_t _p; \
+	const char *_pattern;
 #define SECURITYERROR_FIELDS \
 	ERROR_FIELDS
 #define SOFTKEYBOARD_FIELDS \
@@ -1560,6 +1586,8 @@ typedef struct GameVT {
 #define TYPEERROR_FIELDS \
 	ERROR_FIELDS
 #define PKGFN_UNESCAPE_FIELDS \
+	AS3_OBJECT_FIELDS
+#define UNICODEFOLD_FIELDS \
 	AS3_OBJECT_FIELDS
 #define URICODEC_FIELDS \
 	AS3_OBJECT_FIELDS
@@ -3385,6 +3413,7 @@ const char *Date_toDateString(Date *self);
 const char *Date_toString(Date *self);
 const char *Date_toUTCString(Date *self);
 const char *Date_toLocaleString(Date *self);
+Any Date_toJSON(Date *self, const char *k);
 const char *Date_toLocaleDateString(Date *self);
 const char *Date_toLocaleTimeString(Date *self);
 void Date_static_init(void);
@@ -3504,6 +3533,12 @@ extern Rectangle *DisplayObject__scratchRect;
 extern Point *DisplayObject__scratchPt;
 extern As3List *DisplayObject__gM;
 extern As3List *DisplayObject__gCT;
+extern Number DisplayObject_iA;
+extern Number DisplayObject_iB;
+extern Number DisplayObject_iC;
+extern Number DisplayObject_iD;
+extern Number DisplayObject_iX;
+extern Number DisplayObject_iY;
 extern Number DisplayObject_cA;
 extern Number DisplayObject_cB;
 extern Number DisplayObject_cC;
@@ -3549,6 +3584,7 @@ LoaderInfo *DisplayObject_get_loaderInfo(DisplayObject *self);
 bool DisplayObject_isBroadcast(const char *type);
 void DisplayObject_addEventListener(DisplayObject *self, const char *type, Any listener, bool useCapture, int32_t priority, bool useWeakReference);
 void DisplayObject_removeEventListener(DisplayObject *self, const char *type, Any listener, bool useCapture);
+void DisplayObject_updateBroadcast(DisplayObject *self, const char *type);
 void DisplayObject_broadcast(const char *type);
 Number DisplayObject_get_mouseX(DisplayObject *self);
 Number DisplayObject_get_mouseY(DisplayObject *self);
@@ -3572,6 +3608,7 @@ void DisplayObject_renderRoot(DisplayObject *self, BitmapData *target, Number s,
 Matrix *DisplayObject_matrixInTo(DisplayObject *self, Matrix *m, Matrix *dst);
 As3List *DisplayObject_concatMatrix(As3List *m1, As3List *m2);
 As3List *DisplayObject_invertMatrix(As3List *m);
+void DisplayObject_invertInto(Number a, Number b, Number c, Number d, Number tx, Number ty);
 As3List *DisplayObject_concatenatedMatrix(DisplayObject *self);
 void DisplayObject_localNow(DisplayObject *self);
 void DisplayObject_concatenatedNow(DisplayObject *self);
@@ -3675,6 +3712,8 @@ void Graphics_ctor(Graphics *self);
 int32_t Graphics_contentKey(Graphics *self);
 bool Graphics_hasPaths(Graphics *self);
 void Graphics_clear(Graphics *self);
+As3List *Graphics_takePath(Graphics *self);
+As3List *Graphics_takePoints(Graphics *self);
 void Graphics_flush(Graphics *self);
 void Graphics_start(Graphics *self);
 void Graphics_beginFill(Graphics *self, uint32_t color, Number alpha);
@@ -3841,9 +3880,6 @@ void Loader_failSoon(Loader *self, const char *url);
 void Loader_load(Loader *self, URLRequest *request, Any context);
 void Loader_loadBytes(Loader *self, Any bytes, Any context);
 BitmapData *Loader_decodePng(As3Bytes *b);
-int32_t Loader_pngSample(As3List *row, int32_t n, int32_t depth);
-int32_t Loader_ctypeScale(int32_t v, int32_t depth);
-uint32_t Loader_pngPixel(As3List *row, int32_t x, int32_t ctype, int32_t depth, As3List *palette, As3List *alphas, int32_t trnsGrey);
 int32_t Loader_swfFrames(As3Bytes *b);
 void Loader_finish(Loader *self, DisplayObject *c, As3List *sounds);
 void Loader_unload(Loader *self);
@@ -3870,6 +3906,7 @@ struct MovieClip {
 };
 extern const As3Class MovieClip_class;
 extern As3List *MovieClip__moving;
+extern As3Dict *MovieClip__offStage;
 extern As3List *MovieClip__due;
 MovieClip *MovieClip_new(void);
 void MovieClip_ctor(MovieClip *self);
@@ -3894,12 +3931,27 @@ void MovieClip_prevFrame(MovieClip *self);
 void MovieClip_gotoAndStop(MovieClip *self, Any frame, const char *scene);
 void MovieClip_gotoAndPlay(MovieClip *self, Any frame, const char *scene);
 void MovieClip_advanceAll(void);
+bool MovieClip_advance(MovieClip *self);
 void MovieClip_addFrameScript(MovieClip *self, As3List *args);
 const char *MovieClip_get_currentLabel(MovieClip *self);
 const char *MovieClip_get_currentFrameLabel(MovieClip *self);
 void MovieClip_static_init(void);
 void MovieClip_fields(MovieClip *self);
 extern bool MovieClip_inited;
+
+/* ---- flash/display/PngDecoder.as ---- */
+struct PngDecoder {
+	PNGDECODER_FIELDS
+};
+extern const As3Class PngDecoder_class;
+PngDecoder *PngDecoder_new(void);
+void PngDecoder_ctor(PngDecoder *self);
+BitmapData *PngDecoder_decode(As3Bytes *b);
+int32_t PngDecoder_pngSample(As3List *row, int32_t n, int32_t depth);
+int32_t PngDecoder_ctypeScale(int32_t v, int32_t depth);
+uint32_t PngDecoder_pngPixel(As3List *row, int32_t x, int32_t ctype, int32_t depth, As3List *palette, As3List *alphas, int32_t trnsGrey);
+void PngDecoder_static_init(void);
+void PngDecoder_fields(PngDecoder *self);
 
 /* ---- flash/display/Shader.as ---- */
 struct Shader {
@@ -3946,6 +3998,12 @@ struct Sprite {
 };
 extern const As3Class Sprite_class;
 extern Any Sprite_swfAttach;
+extern Sprite *Sprite__drag;
+extern Number Sprite__dragDX;
+extern Number Sprite__dragDY;
+extern Rectangle *Sprite__dragBounds;
+extern Number Sprite__dragX;
+extern Number Sprite__dragY;
 Sprite *Sprite_new(void);
 Graphics *Sprite_get_graphics(Sprite *self);
 Number Sprite_sigOf(Sprite *self, Number h);
@@ -3958,6 +4016,8 @@ bool Sprite_contentRecordable(Sprite *self, BitmapData *target, Matrix *m, Color
 int32_t Sprite_contentCacheKey(Sprite *self);
 void Sprite_startDrag(Sprite *self, bool lockCenter, Any bounds);
 void Sprite_stopDrag(Sprite *self);
+Point *Sprite__dragPointer(Sprite *self);
+void Sprite_followDrag(void);
 void Sprite_ctor(Sprite *self);
 void Sprite_static_init(void);
 void Sprite_fields(Sprite *self);
@@ -4022,6 +4082,17 @@ StageScaleMode *StageScaleMode_new(void);
 void StageScaleMode_ctor(StageScaleMode *self);
 void StageScaleMode_static_init(void);
 void StageScaleMode_fields(StageScaleMode *self);
+
+/* ---- flash/display/SwfHeader.as ---- */
+struct SwfHeader {
+	SWFHEADER_FIELDS
+};
+extern const As3Class SwfHeader_class;
+SwfHeader *SwfHeader_new(void);
+void SwfHeader_ctor(SwfHeader *self);
+int32_t SwfHeader_frames(As3Bytes *b);
+void SwfHeader_static_init(void);
+void SwfHeader_fields(SwfHeader *self);
 
 /* ---- flash/display3D/Context3D.as ---- */
 struct Context3D {
@@ -4171,6 +4242,16 @@ void VertexBuffer3D_dispose(VertexBuffer3D *self);
 void VertexBuffer3D_static_init(void);
 void VertexBuffer3D_fields(VertexBuffer3D *self);
 
+/* ---- flash/errors/EOFError.as ---- */
+struct EOFError {
+	EOFERROR_FIELDS
+};
+extern const As3Class EOFError_class;
+EOFError *EOFError_new(const char *message, int32_t id);
+void EOFError_ctor(EOFError *self, const char *message, int32_t id);
+void EOFError_static_init(void);
+void EOFError_fields(EOFError *self);
+
 /* ---- flash/errors/IllegalOperationError.as ---- */
 struct IllegalOperationError {
 	ILLEGALOPERATIONERROR_FIELDS
@@ -4271,6 +4352,7 @@ void EventDispatcher_fireListeners(EventDispatcher *self, Event *event, bool cap
 void EventDispatcher_fireOne(EventDispatcher *self, As3List *list, ListenerEntry *e, Event *event, bool capture);
 bool EventDispatcher_dispatchEvent(EventDispatcher *self, Event *event);
 bool EventDispatcher_hasEventListener(EventDispatcher *self, const char *type);
+bool EventDispatcher_hasStrongListener(EventDispatcher *self, const char *type);
 bool EventDispatcher_willTrigger(EventDispatcher *self, const char *type);
 void EventDispatcher_static_init(void);
 void EventDispatcher_fields(EventDispatcher *self);
@@ -4810,6 +4892,7 @@ void SharedObject_setProperty(SharedObject *self, const char *propertyName, Any 
 void SharedObject_setDirty(SharedObject *self, const char *propertyName);
 uint32_t SharedObject_get_size(SharedObject *self);
 const char *SharedObject_encode(Any v);
+const char *SharedObject_encodeValue(Any v, As3List *stack);
 Any SharedObject_decode(const char *s, As3List *at);
 void SharedObject_static_init(void);
 void SharedObject_fields(SharedObject *self);
@@ -5034,6 +5117,9 @@ void TextField_insertXMLText(TextField *self, int32_t beginIndex, int32_t endInd
 void TextField_replaceText(TextField *self, int32_t beginIndex, int32_t endIndex, const char *newText);
 const char *TextField_get_htmlText(TextField *self);
 void TextField_set_htmlText(TextField *self, const char *value);
+bool TextField_sameFormat(TextFormat *a, TextFormat *b);
+TextFormat *TextField_htmlTag(TextField *self, const char *raw, const char *tag, TextFormat *cur, As3List *open);
+const char *TextField_htmlAttr(const char *raw, const char *tag, const char *name);
 int32_t TextField_get_length(TextField *self);
 uint32_t TextField_get_textColor(TextField *self);
 void TextField_set_textColor(TextField *self, uint32_t value);
@@ -5083,12 +5169,9 @@ void TextField_edited(TextField *self, bool back);
 void TextField_moveCaret(TextField *self, int32_t by);
 void TextField_insert(TextField *self, const char *ch);
 bool TextField_allowed(TextField *self, const char *s);
-bool TextField_allowedOne(const char *ch, const char *pat);
 Number TextField_lineX(TextField *self, Number lineWidth);
 bool TextField_pixelContent(TextField *self);
 void TextField_renderContent(TextField *self, BitmapData *target, Matrix *m, ColorTransform *ct);
-void TextField_fillBox(BitmapData *target, Matrix *m, ColorTransform *ct, Number x, Number y, Number w, Number h, uint32_t color);
-uint32_t TextField_blend(uint32_t src, uint32_t dst);
 void TextField_static_init(void);
 void TextField_fields(TextField *self);
 extern bool TextField_inited;
@@ -5106,6 +5189,18 @@ TextFieldAutoSize *TextFieldAutoSize_new(void);
 void TextFieldAutoSize_ctor(TextFieldAutoSize *self);
 void TextFieldAutoSize_static_init(void);
 void TextFieldAutoSize_fields(TextFieldAutoSize *self);
+
+/* ---- flash/text/TextFieldBox.as ---- */
+struct TextFieldBox {
+	TEXTFIELDBOX_FIELDS
+};
+extern const As3Class TextFieldBox_class;
+TextFieldBox *TextFieldBox_new(void);
+void TextFieldBox_ctor(TextFieldBox *self);
+void TextFieldBox_fill(BitmapData *target, Matrix *m, ColorTransform *ct, Number x, Number y, Number w, Number h, uint32_t color);
+uint32_t TextFieldBox_blend(uint32_t src, uint32_t dst);
+void TextFieldBox_static_init(void);
+void TextFieldBox_fields(TextFieldBox *self);
 
 /* ---- flash/text/TextFieldType.as ---- */
 struct TextFieldType {
@@ -5131,6 +5226,18 @@ TextFormat *TextFormat_copy(TextFormat *self);
 void TextFormat_static_init(void);
 void TextFormat_fields(TextFormat *self);
 
+/* ---- flash/text/TextHtml.as ---- */
+struct TextHtml {
+	TEXTHTML_FIELDS
+};
+extern const As3Class TextHtml_class;
+TextHtml *TextHtml_new(void);
+void TextHtml_ctor(TextHtml *self);
+const char *TextHtml_toHtml(const char *text, Any formatAlign);
+const char *TextHtml_toText(const char *value);
+void TextHtml_static_init(void);
+void TextHtml_fields(TextHtml *self);
+
 /* ---- flash/text/TextLineMetrics.as ---- */
 struct TextLineMetrics {
 	TEXTLINEMETRICS_FIELDS
@@ -5140,6 +5247,18 @@ TextLineMetrics *TextLineMetrics_new(Number x, Number width, Number height, Numb
 void TextLineMetrics_ctor(TextLineMetrics *self, Number x, Number width, Number height, Number ascent, Number descent, Number leading);
 void TextLineMetrics_static_init(void);
 void TextLineMetrics_fields(TextLineMetrics *self);
+
+/* ---- flash/text/TextRestrict.as ---- */
+struct TextRestrict {
+	TEXTRESTRICT_FIELDS
+};
+extern const As3Class TextRestrict_class;
+TextRestrict *TextRestrict_new(void);
+void TextRestrict_ctor(TextRestrict *self);
+bool TextRestrict_allows(const char *restrict_, const char *s);
+bool TextRestrict_allowedOne(const char *ch, const char *pat);
+void TextRestrict_static_init(void);
+void TextRestrict_fields(TextRestrict *self);
 
 /* ---- flash/ui/Mouse.as ---- */
 struct Mouse {
@@ -5214,18 +5333,16 @@ struct JSON {
 	JSON_FIELDS
 };
 extern const As3Class JSON_class;
-extern As3List *JSON_open;
 JSON *JSON_new(void);
 void JSON_ctor(JSON *self);
 Any JSON_parse(const char *text, Any reviver);
 Any JSON_walk(Any holder, const char *key, Any reviver);
 const char *JSON_stringify(Any value, Any replacer, Any space);
 const char *JSON_quote(const char *s);
-Any JSON_write(Any value, Any fn, As3List *keys, const char *indent, const char *gap, Any holder, const char *key);
-Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const char *gap);
+Any JSON_write(Any value, Any fn, As3List *keys, const char *indent, const char *gap, Any holder, const char *key, As3List *seen);
+Any JSON_writeObject(Any value, Any fn, As3List *keys, const char *indent, const char *gap, As3List *seen);
 void JSON_static_init(void);
 void JSON_fields(JSON *self);
-extern bool JSON_inited;
 
 /* ---- JSONParser.as ---- */
 struct JSONParser {
@@ -5270,26 +5387,11 @@ struct RegExp {
 	REGEXP_FIELDS
 };
 extern const As3Class RegExp_class;
-extern As3List *RegExp_FOLD;
-RegExp *RegExp_new(Any re, const char *flags);
-void RegExp_ctor(RegExp *self, Any re, const char *flags);
+RegExp *RegExp_new(Any re, Any flags);
+void RegExp_ctor(RegExp *self, Any re, Any flags);
 const char *RegExp_flagText(RegExp *self);
 void RegExp_init(RegExp *self, const char *pattern, const char *flags);
 const char *RegExp_toString(RegExp *self);
-const char *RegExp_peek(RegExp *self);
-bool RegExp_atEnd(RegExp *self);
-As3List *RegExp_parseAlternatives(RegExp *self);
-As3List *RegExp_parseSequence(RegExp *self);
-As3List *RegExp_parseQuantifier(RegExp *self, As3List *atom);
-bool RegExp_isCount(const char *b);
-As3List *RegExp_parseAtom(RegExp *self);
-As3List *RegExp_classEscape(RegExp *self, const char *e);
-int32_t RegExp_escapeCode(RegExp *self, const char *e);
-As3List *RegExp_parseEscape(RegExp *self, bool inClass);
-As3List *RegExp_parseClass(RegExp *self);
-As3List *RegExp_complement(As3List *r);
-int32_t RegExp_fold(int32_t c);
-bool RegExp_sameFolded(const char *a, const char *b);
 bool RegExp_inClass(RegExp *self, As3List *node, int32_t c);
 bool RegExp_isWord(RegExp *self, int32_t i);
 bool RegExp_isLineEnd(RegExp *self, int32_t c);
@@ -5310,7 +5412,29 @@ const char *RegExp_expand(const char *t, As3List *r, const char *s, int32_t star
 As3List *RegExp_stringSplit(const char *s, RegExp *re, uint32_t limit);
 void RegExp_static_init(void);
 void RegExp_fields(RegExp *self);
-extern bool RegExp_inited;
+
+/* ---- RegExpParser.as ---- */
+struct RegExpParser {
+	REGEXPPARSER_FIELDS
+};
+extern const As3Class RegExpParser_class;
+RegExpParser *RegExpParser_new(const char *pattern, bool extended);
+void RegExpParser_ctor(RegExpParser *self, const char *pattern, bool extended);
+const char *RegExpParser_stripExtended(const char *src);
+const char *RegExpParser_peek(RegExpParser *self);
+bool RegExpParser_atEnd(RegExpParser *self);
+As3List *RegExpParser_parseAlternatives(RegExpParser *self);
+As3List *RegExpParser_parseSequence(RegExpParser *self);
+As3List *RegExpParser_parseQuantifier(RegExpParser *self, As3List *atom);
+bool RegExpParser_isCount(const char *b);
+As3List *RegExpParser_parseAtom(RegExpParser *self);
+As3List *RegExpParser_classEscape(RegExpParser *self, const char *e);
+int32_t RegExpParser_escapeCode(RegExpParser *self, const char *e);
+As3List *RegExpParser_parseEscape(RegExpParser *self, bool inClass);
+As3List *RegExpParser_parseClass(RegExpParser *self);
+As3List *RegExpParser_complement(As3List *r);
+void RegExpParser_static_init(void);
+void RegExpParser_fields(RegExpParser *self);
 
 /* ---- SecurityError.as ---- */
 struct SecurityError {
@@ -5363,6 +5487,20 @@ pkgfn_unescape *pkgfn_unescape_new(void);
 void pkgfn_unescape_ctor(pkgfn_unescape *self);
 const char *pkgfn_unescape_call(const char *s);
 void pkgfn_unescape_static_init(void);
+
+/* ---- UnicodeFold.as ---- */
+struct UnicodeFold {
+	UNICODEFOLD_FIELDS
+};
+extern const As3Class UnicodeFold_class;
+extern As3List *UnicodeFold_FOLD;
+UnicodeFold *UnicodeFold_new(void);
+void UnicodeFold_ctor(UnicodeFold *self);
+int32_t UnicodeFold_fold(int32_t c);
+bool UnicodeFold_sameFolded(const char *a, const char *b);
+void UnicodeFold_static_init(void);
+void UnicodeFold_fields(UnicodeFold *self);
+extern bool UnicodeFold_inited;
 
 /* ---- URICodec.as ---- */
 struct URICodec {

@@ -23,9 +23,10 @@ BaseN *BaseN_new(const char *param1)
 void BaseN_ctor(BaseN *self, const char *param1)
 {
 	uint32_t _loc2_ = 0;
-	As3Dict *_t1;
-	const char *_t2;
-	uint32_t _t3;
+	BaseN *_t1;
+	As3Dict *_t2;
+	const char *_t3;
+	uint32_t _t4;
 	/* super() */ (void)0;
 	if (as3_str_truthy(param1)) {
 		AS3_STORE_FIELD(const char *, self, self->_hashIndex, param1);
@@ -33,10 +34,10 @@ void BaseN_ctor(BaseN *self, const char *param1)
 		AS3_STORE_FIELD(const char *, self, self->_hashIndex, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`~@#$%^&*()+|;/");
 	}
 	self->_base = as3_strlen(AS3_NN(const char *, self->_hashIndex));
-	AS3_STORE_FIELD(As3Dict *, self, self->_hashVal, Dict_new());
+	_t1 = self, AS3_STORE_FIELD(As3Dict *, AS3_NN(BaseN *, _t1), AS3_NN(BaseN *, _t1)->_hashVal, Dict_new());
 	_loc2_ = 0;
 	while (_loc2_ < self->_base) {
-		_t1 = self->_hashVal, _t2 = as3_str_charAt(AS3_NN(const char *, self->_hashIndex), (Number)(_loc2_)), _t3 = _loc2_, Dict_set(_t1, any_str(_t2), any_num(_t3));
+		_t2 = self->_hashVal, _t3 = as3_str_charAt(AS3_NN(const char *, self->_hashIndex), (Number)(_loc2_)), _t4 = _loc2_, Dict_set(_t2, any_str(_t3), any_num(_t4));
 		_loc2_++;
 	}
 }
@@ -87,13 +88,12 @@ const char *BaseN_baseNEncoder(BaseN *self, uint32_t param1, uint32_t param2)
 {
 	const char *_loc3_ = NULL;
 	uint32_t _loc4_ = 0;
-	Number _t1;
 	AS3_SELF(self);
 	_loc3_ = "";
 	_loc4_ = param1;
 	while ((int64_t)_loc4_ != (int64_t)0) {
 		_loc3_ = AS3_CAT(as3_str_charAt(AS3_NN(const char *, self->_hashIndex), as3_mod(_loc4_, self->_base)), _loc3_);
-		_t1 = ((Number)_loc4_ / self->_base), _loc4_ = AS3_UINT(_t1), _t1;
+		_loc4_ = AS3_UINT(((Number)_loc4_ / self->_base));
 	}
 	if (param2 != 0) {
 		while ((int64_t)(as3_strlen(AS3_NN(const char *, _loc3_))) < (int64_t)param2) {
@@ -108,16 +108,15 @@ uint32_t BaseN_baseNDecoder(BaseN *self, const char *param1)
 {
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
-	Number _t1;
-	As3Dict *_t2;
-	const char *_t3;
-	uint32_t _t4;
+	As3Dict *_t1;
+	const char *_t2;
+	uint32_t _t3;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	_loc3_ = 0;
 	while ((int64_t)_loc3_ < (int64_t)(as3_strlen(AS3_NN(const char *, param1)))) {
-		_t1 = (_loc2_ * self->_base), _loc2_ = AS3_UINT(_t1), _t1;
-		_loc2_ = AS3_UINT(any_to_num((_t4 = _loc2_, any_add(any_num(_t4), (_t2 = self->_hashVal, _t3 = as3_str_charAt(AS3_NN(const char *, param1), (Number)(_loc3_)), Dict_get(_t2, any_str(_t3)))))));
+		_loc2_ = AS3_UINT((_loc2_ * self->_base));
+		_loc2_ = AS3_UINT(any_to_num((_t3 = _loc2_, any_add(any_num(_t3), (_t1 = self->_hashVal, _t2 = as3_str_charAt(AS3_NN(const char *, param1), (Number)(_loc3_)), Dict_get(_t1, any_str(_t2)))))));
 		_loc3_++;
 	}
 	return _loc2_;

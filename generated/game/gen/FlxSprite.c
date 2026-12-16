@@ -172,14 +172,16 @@ uint32_t FlxSprite_get_color(FlxSprite *self)
 
 FlxPoint *FlxSprite_getScreenXY(FlxSprite *self, FlxPoint *param1)
 {
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
+	FlxPoint *_t3;
+	Number _t4;
 	AS3_SELF(self);
 	if (param1 == NULL) {
 		param1 = FlxPoint_new(0, 0);
 	}
-	AS3_NN(FlxPoint *, param1)->x = ((_t1 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->x + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t1 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->x * AS3_NN(FlxPoint *, self->scrollFactor)->x))))) - AS3_NN(FlxPoint *, self->offset)->x);
-	AS3_NN(FlxPoint *, param1)->y = ((_t2 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->y + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t2 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->y * AS3_NN(FlxPoint *, self->scrollFactor)->y))))) - AS3_NN(FlxPoint *, self->offset)->y);
+	_t1 = param1, AS3_NN(FlxPoint *, _t1)->x = ((_t2 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->x + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t2 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->x * AS3_NN(FlxPoint *, self->scrollFactor)->x))))) - AS3_NN(FlxPoint *, self->offset)->x);
+	_t3 = param1, AS3_NN(FlxPoint *, _t3)->y = ((_t4 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->y + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t4 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->y * AS3_NN(FlxPoint *, self->scrollFactor)->y))))) - AS3_NN(FlxPoint *, self->offset)->y);
 	return param1;
 	return NULL;
 }
@@ -219,6 +221,9 @@ void FlxSprite_drawBounds(FlxSprite *self)
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
+	Rectangle *_t1;
+	Rectangle *_t2;
+	Rectangle *_t3;
 	AS3_SELF(self);
 	_loc1_ = FlxObject_getBoundingColor((FlxObject *)self);
 	BitmapData_fillRect((BitmapData *)self->_bbb, (*self->_flashRect), 0);
@@ -226,8 +231,8 @@ void FlxSprite_drawBounds(FlxSprite *self)
 	_loc3_ = AS3_UINT(self->_flashRect->height);
 	self->_flashRect->width = self->width;
 	self->_flashRect->height = self->height;
-	self->_flashRect->x = AS3_INT(AS3_NN(FlxPoint *, self->offset)->x);
-	self->_flashRect->y = AS3_INT(AS3_NN(FlxPoint *, self->offset)->y);
+	_t1 = self->_flashRect, _t1->x = AS3_INT(AS3_NN(FlxPoint *, self->offset)->x);
+	_t2 = self->_flashRect, _t2->y = AS3_INT(AS3_NN(FlxPoint *, self->offset)->y);
 	BitmapData_fillRect((BitmapData *)self->_bbb, (*self->_flashRect), _loc1_);
 	self->_flashRect->width -= 2;
 	self->_flashRect->height -= 2;
@@ -236,7 +241,7 @@ void FlxSprite_drawBounds(FlxSprite *self)
 	BitmapData_fillRect((BitmapData *)self->_bbb, (*self->_flashRect), 0);
 	self->_flashRect->width = (Number)(_loc2_);
 	self->_flashRect->height = (Number)(_loc3_);
-	self->_flashRect->x = (self->_flashRect->y = 0);
+	_t3 = self->_flashRect, _t3->x = (self->_flashRect->y = 0);
 	BitmapData_copyPixels((BitmapData *)self->_framePixels, (const BitmapData *)self->_bbb, (*self->_flashRect), (*self->_flashPointZero), true);
 }
 
@@ -245,14 +250,14 @@ void FlxSprite_calcFrame(FlxSprite *self)
 	uint32_t _loc1_ = 0;
 	uint32_t _loc2_ = 0;
 	uint32_t _loc3_ = 0;
-	Number _t1;
+	Rectangle *_t1;
 	AS3_SELF(self);
 	_loc1_ = AS3_UINT(((Number)self->_caf * self->frameWidth));
 	_loc2_ = 0;
 	_loc3_ = ((self->_flipped != 0) ? self->_flipped : AS3_UINT(self->_pixels->width));
 	if (_loc1_ >= _loc3_) {
 		_loc2_ = AS3_UINT(((Number)(AS3_UINT(((Number)_loc1_ / _loc3_))) * self->frameHeight));
-		_t1 = as3_mod(_loc1_, _loc3_), _loc1_ = AS3_UINT(_t1), _t1;
+		_loc1_ = AS3_UINT(as3_mod(_loc1_, _loc3_));
 	}
 	if ((self->_flipped != 0) && (self->_facing == FlxSprite_LEFT)) {
 		_loc1_ = (uint32_t)(((int64_t)((int64_t)(((int32_t)((uint32_t)(int32_t)(self->_flipped) << (1 & 31)))) - _loc1_) - self->frameWidth));
@@ -260,7 +265,7 @@ void FlxSprite_calcFrame(FlxSprite *self)
 	self->_flashRect->x = (Number)(_loc1_);
 	self->_flashRect->y = (Number)(_loc2_);
 	BitmapData_copyPixels((BitmapData *)self->_framePixels, (const BitmapData *)self->_pixels, (*self->_flashRect), (*self->_flashPointZero), false);
-	self->_flashRect->x = (self->_flashRect->y = 0);
+	_t1 = self->_flashRect, _t1->x = (self->_flashRect->y = 0);
 	if (self->_ct != NULL) {
 		BitmapData_colorTransform((BitmapData *)self->_framePixels, (*self->_flashRect), (const ColorTransform *)self->_ct);
 	}
@@ -469,9 +474,6 @@ FlxSprite *FlxSprite_loadRotatedGraphic(FlxSprite *self, const void *param1, uin
 	Number _t1;
 	Number _t2;
 	Number _t3;
-	Number _t4;
-	Number _t5;
-	Number _t6;
 	AS3_SELF(self);
 	_loc12_ = NULL;
 	_loc13_ = 0;
@@ -494,7 +496,7 @@ FlxSprite *FlxSprite_loadRotatedGraphic(FlxSprite *self, const void *param1, uin
 		_loc15_ = AS3_UINT(_loc12_->width);
 		if (_loc13_ >= _loc15_) {
 			_loc14_ = AS3_UINT(((Number)(AS3_UINT(((Number)_loc13_ / _loc15_))) * _loc7_->height));
-			_t1 = as3_mod(_loc13_, _loc15_), _loc13_ = AS3_UINT(_t1), _t1;
+			_loc13_ = AS3_UINT(as3_mod(_loc13_, _loc15_));
 		}
 		self->_flashRect->x = (Number)(_loc13_);
 		self->_flashRect->y = (Number)(_loc14_);
@@ -507,7 +509,7 @@ FlxSprite *FlxSprite_loadRotatedGraphic(FlxSprite *self, const void *param1, uin
 		_loc8_ = AS3_UINT(_loc7_->height);
 	}
 	if (param5) {
-		_t2 = (_loc8_ * 1.5), _loc8_ = AS3_UINT(_t2), _t2;
+		_loc8_ = AS3_UINT((_loc8_ * 1.5));
 	}
 	_loc9_ = AS3_UINT(((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_ceil(((Number)param2 / _loc6_))));
 	self->width = ((Number)_loc8_ * _loc9_);
@@ -515,8 +517,8 @@ FlxSprite *FlxSprite_loadRotatedGraphic(FlxSprite *self, const void *param1, uin
 	_loc10_ = AS3_CAT(any_String(any_classref(param1)), ":", as3_num_str(param3), ":", as3_num_str(self->width), "x", as3_num_str(self->height));
 	_loc11_ = FlxG_checkBitmapCache(_loc10_);
 	AS3_STORE_FIELD(BitmapData *, self, self->_pixels, FlxG_createBitmap(AS3_UINT(self->width), AS3_UINT(self->height), 0, true, _loc10_));
-	self->width = (_t3 = self->_pixels->width, self->frameWidth = AS3_UINT(_t3), _t3);
-	self->height = (_t4 = self->_pixels->height, self->frameHeight = AS3_UINT(_t4), _t4);
+	self->width = (_t1 = self->_pixels->width, self->frameWidth = AS3_UINT(_t1), _t1);
+	self->height = (_t2 = self->_pixels->height, self->frameHeight = AS3_UINT(_t2), _t2);
 	self->_bakedRotation = ((Number)360 / param2);
 	if (!_loc11_) {
 		_loc18_ = 0;
@@ -536,11 +538,11 @@ FlxSprite *FlxSprite_loadRotatedGraphic(FlxSprite *self, const void *param1, uin
 				BitmapData_draw((BitmapData *)self->_pixels, (const BitmapData *)_loc7_, (const Matrix *)self->_mtx, NULL, NULL, NULL, param4);
 				_loc17_++;
 			}
-			_t5 = ((int64_t)_loc22_ + _loc8_), _loc22_ = AS3_UINT(_t5), _t5;
+			_loc22_ = (uint32_t)(((int64_t)_loc22_ + _loc8_));
 			_loc16_++;
 		}
 	}
-	self->frameWidth = AS3_UINT((_t6 = self->width = (self->height = (Number)(_loc8_)), self->frameHeight = AS3_UINT(_t6), _t6));
+	self->frameWidth = AS3_UINT((_t3 = self->width = (self->height = (Number)(_loc8_)), self->frameHeight = AS3_UINT(_t3), _t3));
 	FlxSprite_resetHelpers((FlxSprite *)self);
 	return self;
 	return NULL;
@@ -556,9 +558,8 @@ void FlxSprite_update(FlxSprite *self)
 
 void FlxSprite_set_color(FlxSprite *self, uint32_t param1)
 {
-	Number _t1;
 	AS3_SELF(self);
-	_t1 = ((int32_t)(param1) & 16777215), param1 = AS3_UINT(_t1), _t1;
+	param1 = AS3_UINT(((int32_t)(param1) & 16777215));
 	if (self->_color == param1) {
 		return;
 	}

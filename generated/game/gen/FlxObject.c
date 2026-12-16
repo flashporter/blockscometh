@@ -105,14 +105,16 @@ void FlxObject_ctor(FlxObject *self, Number param1, Number param2, Number param3
 
 FlxPoint *FlxObject_getScreenXY(FlxObject *self, FlxPoint *param1)
 {
-	Number _t1;
+	FlxPoint *_t1;
 	Number _t2;
+	FlxPoint *_t3;
+	Number _t4;
 	AS3_SELF(self);
 	if (param1 == NULL) {
 		param1 = FlxPoint_new(0, 0);
 	}
-	AS3_NN(FlxPoint *, param1)->x = (_t1 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->x + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t1 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->x * AS3_NN(FlxPoint *, self->scrollFactor)->x)))));
-	AS3_NN(FlxPoint *, param1)->y = (_t2 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->y + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t2 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->y * AS3_NN(FlxPoint *, self->scrollFactor)->y)))));
+	_t1 = param1, AS3_NN(FlxPoint *, _t1)->x = (_t2 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->x + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t2 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->x * AS3_NN(FlxPoint *, self->scrollFactor)->x)))));
+	_t3 = param1, AS3_NN(FlxPoint *, _t3)->y = (_t4 = ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((self->y + (*((FlxU_inited ? (void)0 : FlxU_static_init()), &FlxU_roundingError))))), (_t4 + ((FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_floor((FlxG_scroll->y * AS3_NN(FlxPoint *, self->scrollFactor)->y)))));
 	return param1;
 	return NULL;
 }
@@ -303,6 +305,7 @@ void FlxObject_updateMotion(FlxObject *self)
 	Number _loc6_ = NAN;
 	Number _loc3_ = NAN;
 	Number _loc4_ = NAN;
+	FlxPoint *_t1;
 	AS3_SELF(self);
 	_loc1_ = NAN;
 	_loc2_ = NULL;
@@ -328,7 +331,7 @@ void FlxObject_updateMotion(FlxObject *self)
 		} else {
 			_loc6_ = ((AS3_NN(FlxPoint *, _loc5_)->y > 0) ? AS3_NN(FlxPoint *, _loc5_)->y : (-(AS3_NN(FlxPoint *, _loc5_)->y)));
 		}
-		AS3_NN(FlxPoint *, self->maxVelocity)->x = (AS3_NN(FlxPoint *, self->maxVelocity)->y = ((_loc6_ > 0) ? _loc6_ : (-_loc6_)));
+		_t1 = self->maxVelocity, AS3_NN(FlxPoint *, _t1)->x = (AS3_NN(FlxPoint *, self->maxVelocity)->y = ((_loc6_ > 0) ? _loc6_ : (-_loc6_)));
 	} else {
 		_loc2_ = FlxObject__pZero;
 	}

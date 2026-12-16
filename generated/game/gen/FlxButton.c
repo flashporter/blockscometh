@@ -161,6 +161,8 @@ bool FlxButton_get_on(FlxButton *self)
 
 FlxButton *FlxButton_loadGraphic(FlxButton *self, FlxSprite *param1, FlxSprite *param2)
 {
+	FlxSprite *_t1;
+	bool _t2;
 	AS3_SELF(self);
 	AS3_STORE_FIELD(FlxSprite *, self, self->_off, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_off, (FlxObject *)param1), FlxSprite));
 	if (param2 == NULL) {
@@ -171,7 +173,7 @@ FlxButton *FlxButton_loadGraphic(FlxButton *self, FlxSprite *param1, FlxSprite *
 	} else {
 		AS3_STORE_FIELD(FlxSprite *, self, self->_on, AS3_AS((void *)FlxGroup_replace((FlxGroup *)self, (FlxObject *)self->_on, (FlxObject *)param2), FlxSprite));
 	}
-	V_FlxObject_set_solid(self->_on, (V_FlxObject_set_solid(self->_off, false), false));
+	_t1 = self->_on, V_FlxObject_set_solid(_t1, (_t2 = (V_FlxObject_set_solid(self->_off, false), false)));
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->_off)->scrollFactor, self->scrollFactor);
 	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->_on)->scrollFactor, self->scrollFactor);
 	self->width = AS3_NN(FlxSprite *, self->_off)->width;

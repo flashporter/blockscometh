@@ -22,10 +22,12 @@ JSONDecoder *JSONDecoder_new(const char *param1)
 
 void JSONDecoder_ctor(JSONDecoder *self, const char *param1)
 {
+	JSONDecoder *_t1;
+	JSONDecoder *_t2;
 	/* super() */ (void)0;
-	AS3_STORE_FIELD(JSONTokenizer *, self, self->tokenizer, JSONTokenizer_new(param1));
+	_t1 = self, AS3_STORE_FIELD(JSONTokenizer *, AS3_NN(JSONDecoder *, _t1), AS3_NN(JSONDecoder *, _t1)->tokenizer, JSONTokenizer_new(param1));
 	JSONDecoder_nextToken((JSONDecoder *)self);
-	AS3_STORE_WB_ANY(self->value, JSONDecoder_parseValue((JSONDecoder *)self));
+	_t2 = self, AS3_STORE_WB_ANY(AS3_NN(JSONDecoder *, _t2)->value, JSONDecoder_parseValue((JSONDecoder *)self));
 }
 
 Any JSONDecoder_getValue(JSONDecoder *self)
@@ -37,8 +39,9 @@ Any JSONDecoder_getValue(JSONDecoder *self)
 
 JSONToken *JSONDecoder_nextToken(JSONDecoder *self)
 {
+	JSONDecoder *_t1;
 	AS3_SELF(self);
-	return (AS3_STORE_FIELD(JSONToken *, self, self->token, JSONTokenizer_getNextToken((JSONTokenizer *)self->tokenizer)));
+	return ((_t1 = self, AS3_STORE_FIELD(JSONToken *, AS3_NN(JSONDecoder *, _t1), AS3_NN(JSONDecoder *, _t1)->token, JSONTokenizer_getNextToken((JSONTokenizer *)self->tokenizer))));
 	return NULL;
 }
 

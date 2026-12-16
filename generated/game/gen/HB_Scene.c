@@ -168,10 +168,8 @@ void HB_Scene_render(HB_Scene *self)
 	int32_t _loc2_ = 0;
 	BitmapData *_t1;
 	Matrix *_t2;
-	Number _t3;
-	BitmapData *_t4;
-	Matrix *_t5;
-	Number _t6;
+	BitmapData *_t3;
+	Matrix *_t4;
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	_loc3_ = NULL;
@@ -189,14 +187,14 @@ void HB_Scene_render(HB_Scene *self)
 			Graphics_moveTo((Graphics *)(Shape_get_graphics(_loc3_)), 0, (Number)(_loc4_));
 			Graphics_lineTo((Graphics *)(Shape_get_graphics(_loc3_)), HB_SCREEN_WIDTH, (Number)(_loc4_));
 			_t1 = FlxG_buffer, _t2 = as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)), DisplayObject_drawOnto((DisplayObject *)_loc3_, _t1, false, _t2, false, as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform)), NULL, NULL, false);
-			_t3 = ((int64_t)_loc4_ + self->gridSize), _loc4_ = AS3_UINT(_t3), _t3;
+			_loc4_ = (uint32_t)(((int64_t)_loc4_ + self->gridSize));
 		}
 		_loc5_ = 0;
 		while (_loc5_ < HB_SCREEN_WIDTH) {
 			Graphics_moveTo((Graphics *)(Shape_get_graphics(_loc3_)), (Number)(_loc5_), 0);
 			Graphics_lineTo((Graphics *)(Shape_get_graphics(_loc3_)), (Number)(_loc5_), HB_SCREEN_HEIGHT);
-			_t4 = FlxG_buffer, _t5 = as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)), DisplayObject_drawOnto((DisplayObject *)_loc3_, _t4, false, _t5, false, as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform)), NULL, NULL, false);
-			_t6 = ((int64_t)_loc5_ + self->gridSize), _loc5_ = AS3_UINT(_t6), _t6;
+			_t3 = FlxG_buffer, _t4 = as3_copy((Matrix[]){{1, 0, 0, 1, 0, 0}}, sizeof(Matrix)), DisplayObject_drawOnto((DisplayObject *)_loc3_, _t3, false, _t4, false, as3_copy((ColorTransform[]){{1, 1, 1, 1, 0, 0, 0, 0}}, sizeof(ColorTransform)), NULL, NULL, false);
+			_loc5_ = (uint32_t)(((int64_t)_loc5_ + self->gridSize));
 		}
 	}
 	_loc2_ = 0;

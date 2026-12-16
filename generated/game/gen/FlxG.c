@@ -263,6 +263,8 @@ void FlxG_set_volume(Number param1)
 
 void FlxG_setGameData(FlxGame *param1, uint32_t param2, uint32_t param3, uint32_t param4)
 {
+	const void *_t1;
+	const void *_t2;
 	FlxG__game = param1;
 	FlxG__cache = any_obj(Dict_new());
 	FlxG_width = param2;
@@ -275,8 +277,8 @@ void FlxG_setGameData(FlxGame *param1, uint32_t param2, uint32_t param3, uint32_
 	FlxG_scroll = NULL;
 	FlxG__scrollTarget = NULL;
 	FlxG_unfollow();
-	FlxG_levels = List_new();
-	FlxG_scores = List_new();
+	_t1 = &FlxG_class, AS3_STORE_WB(As3List *, FlxG_levels, List_new());
+	_t2 = &FlxG_class, AS3_STORE_WB(As3List *, FlxG_scores, List_new());
 	FlxG_level = 0;
 	FlxG_score = 0;
 	(FlxU_inited ? (void)0 : FlxU_static_init()), FlxU_set_seed(NAN);
@@ -412,6 +414,8 @@ FlxSound *FlxG_stream(const char *param1, Number param2, bool param3)
 
 void FlxG_unfollow(void)
 {
+	Point *_t1;
+	Point *_t2;
 	FlxG_followTarget = NULL;
 	FlxG_followLead = NULL;
 	FlxG_followLerp = 1;
@@ -420,12 +424,12 @@ void FlxG_unfollow(void)
 	if (FlxG_scroll == NULL) {
 		FlxG_scroll = Point_alloc(0, 0);
 	} else {
-		FlxG_scroll->x = (FlxG_scroll->y = 0);
+		_t1 = FlxG_scroll, _t1->x = (FlxG_scroll->y = 0);
 	}
 	if (FlxG__scrollTarget == NULL) {
 		FlxG__scrollTarget = Point_alloc(0, 0);
 	} else {
-		FlxG__scrollTarget->x = (FlxG__scrollTarget->y = 0);
+		_t2 = FlxG__scrollTarget, _t2->x = (FlxG__scrollTarget->y = 0);
 	}
 }
 

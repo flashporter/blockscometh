@@ -210,14 +210,18 @@ void titleScreen_timeOut(titleScreen *self, Any param1)
 
 void titleScreen_update(titleScreen *self)
 {
+	FlxText *_t1;
+	const char *_t2;
+	FlxText *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	SUPER(FlxState_update((FlxState *)self));
 	if (self->waitingForVariable) {
 		FlxText_set_text(self->startGameShadow, "Loading Highscores. Please Wait ...");
 		FlxText_set_text(self->startGame, "Loading Highscores. Please Wait ...");
 	} else {
-		FlxText_set_text(self->startGameShadow, NativeText_lang("titleScreen.update#3", "Press Space Bar To Start"));
-		FlxText_set_text(self->startGame, NativeText_lang("titleScreen.update#4", "Press Space Bar To Start"));
+		_t1 = self->startGameShadow, FlxText_set_text(_t1, (_t2 = NativeText_lang("titleScreen.update#3", "Press Space Bar To Start")));
+		_t3 = self->startGame, FlxText_set_text(_t3, (_t4 = NativeText_lang("titleScreen.update#4", "Press Space Bar To Start")));
 	}
 	if (((FlxKeyboard_justPressed((FlxKeyboard *)FlxG_keys, "SPACE") && !self->waitingForVariable) && !self->playRequested) && !self->creditsRequested) {
 		self->playRequested = true;
@@ -238,6 +242,7 @@ void titleScreen_update(titleScreen *self)
 void titleScreen_varsLoaded(titleScreen *self, Event *param1)
 {
 	int32_t _loc2_ = 0;
+	const void *_t1;
 	AS3_SELF(self);
 	_loc2_ = 0;
 	while (_loc2_ < 10) {
@@ -250,7 +255,7 @@ void titleScreen_varsLoaded(titleScreen *self, Event *param1)
 		}
 		_loc2_++;
 	}
-	HB_Data_Engine_lastScoreObtain = as3_getTimer();
+	_t1 = &HB_Data_Engine_class, HB_Data_Engine_lastScoreObtain = as3_getTimer();
 	HB_Data_Engine_saveData();
 	self->waitingForVariable = false;
 }
@@ -265,13 +270,14 @@ void titleScreen_DisplayScores(titleScreen *self, As3List *param1)
 {
 	Any _loc3_ = ANY_NULL;
 	Number _loc2_ = NAN;
+	const char *_t1;
 	AS3_SELF(self);
 	_loc3_ = any_obj(NULL);
 	_loc2_ = 0;
 	while (_loc2_ < 10) {
 		if ((param1 != NULL) && (_loc2_ < AS3_NN(As3List *, param1)->length)) {
 			_loc3_ = List_get(param1, AS3_INT(_loc2_));
-			As3_traceOn ? as3_trace(AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_dx1, &titleScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_dx2, &titleScreen_class, _loc3_, "Points")))) : (void)0;
+			_t1 = AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_dx1, &titleScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_dx2, &titleScreen_class, _loc3_, "Points"))), (As3_traceOn ? as3_trace(_t1) : (void)0);
 			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_dx3, &titleScreen_class, _loc3_, "Name"));
 			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_dx4, &titleScreen_class, _loc3_, "Points"));
 		} else {
@@ -305,6 +311,10 @@ void titleScreen_create(titleScreen *self)
 	Any _loc2_ = ANY_UNDEF;
 	FlxSprite *_loc3_ = NULL;
 	bool _loc8_ = false;
+	FlxText *_t1;
+	const char *_t2;
+	FlxText *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	_loc4_ = ANY_UNDEF;
 	_loc5_ = NULL;
@@ -324,13 +334,13 @@ void titleScreen_create(titleScreen *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGameShadow)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->startGameShadow, "system", 8, 0, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->startGameShadow);
-	FlxText_set_text(self->startGameShadow, NativeText_lang("titleScreen.create#3", "SPACE BAR TO START"));
+	_t1 = self->startGameShadow, FlxText_set_text(_t1, (_t2 = NativeText_lang("titleScreen.create#3", "SPACE BAR TO START")));
 	AS3_STORE_FIELD(FlxText *, self, self->startGame, FlxText_new(0, (Number)(((int64_t)FlxG_height - 51)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGame)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->startGame)->scrollFactor)->x = 0;
 	FlxText_setFormat((FlxText *)self->startGame, "system", 8, 268435455, "center", 0);
 	FlxState_add((FlxState *)self, (FlxObject *)self->startGame);
-	FlxText_set_text(self->startGame, NativeText_lang("titleScreen.create#6", "SPACE BAR TO START"));
+	_t3 = self->startGame, FlxText_set_text(_t3, (_t4 = NativeText_lang("titleScreen.create#6", "SPACE BAR TO START")));
 	AS3_STORE_FIELD(FlxText *, self, self->controlesGameShadow, FlxText_new(1, (Number)(((int64_t)((int64_t)FlxG_height - 20) + 1)), FlxG_width, NULL, true));
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGameShadow)->scrollFactor)->y = 0;
 	AS3_NN(FlxPoint *, AS3_NN(FlxText *, self->controlesGameShadow)->scrollFactor)->x = 0;
