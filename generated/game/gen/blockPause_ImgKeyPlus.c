@@ -126,6 +126,7 @@ static const As3GcRef blockPause_ImgKeyPlus_gcRefs[] = {
 	{(uint16_t)offsetof(blockPause_ImgKeyPlus, opaqueBackground), 1},
 	{(uint16_t)offsetof(blockPause_ImgKeyPlus, accessibilityProperties), 1},
 	{(uint16_t)offsetof(blockPause_ImgKeyPlus, scale9Grid), 0},
+	{(uint16_t)offsetof(blockPause_ImgKeyPlus, _clipBd), 0},
 	{(uint16_t)offsetof(blockPause_ImgKeyPlus, _cacheBd), 0},
 	{(uint16_t)offsetof(blockPause_ImgKeyPlus, _ct), 0},
 	{(uint16_t)offsetof(blockPause_ImgKeyPlus, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class blockPause_ImgKeyPlus_class = {
 	"blockPause_ImgKeyPlus", &BitmapAsset_class, (void *(*)(void))blockPause_ImgKeyPlus_new,
 	.gvt = &blockPause_ImgKeyPlus_gvt,
 	.gcRefs = blockPause_ImgKeyPlus_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 blockPause_ImgKeyPlus *blockPause_ImgKeyPlus_new(void)

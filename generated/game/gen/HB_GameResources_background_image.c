@@ -126,6 +126,7 @@ static const As3GcRef HB_GameResources_background_image_gcRefs[] = {
 	{(uint16_t)offsetof(HB_GameResources_background_image, opaqueBackground), 1},
 	{(uint16_t)offsetof(HB_GameResources_background_image, accessibilityProperties), 1},
 	{(uint16_t)offsetof(HB_GameResources_background_image, scale9Grid), 0},
+	{(uint16_t)offsetof(HB_GameResources_background_image, _clipBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_background_image, _cacheBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_background_image, _ct), 0},
 	{(uint16_t)offsetof(HB_GameResources_background_image, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class HB_GameResources_background_image_class = {
 	"HB_GameResources_background_image", &BitmapAsset_class, (void *(*)(void))HB_GameResources_background_image_new,
 	.gvt = &HB_GameResources_background_image_gvt,
 	.gcRefs = HB_GameResources_background_image_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 HB_GameResources_background_image *HB_GameResources_background_image_new(void)

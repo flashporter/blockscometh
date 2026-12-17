@@ -63,6 +63,7 @@ static const As3GcRef titleScreen_gcRefs[] = {
 	{(uint16_t)offsetof(titleScreen, opaqueBackground), 1},
 	{(uint16_t)offsetof(titleScreen, accessibilityProperties), 1},
 	{(uint16_t)offsetof(titleScreen, scale9Grid), 0},
+	{(uint16_t)offsetof(titleScreen, _clipBd), 0},
 	{(uint16_t)offsetof(titleScreen, _cacheBd), 0},
 	{(uint16_t)offsetof(titleScreen, _ct), 0},
 	{(uint16_t)offsetof(titleScreen, focusRect), 1},
@@ -94,7 +95,7 @@ const As3Class titleScreen_class = {
 	"titleScreen", &FlxState_class, (void *(*)(void))titleScreen_new,
 	.gvt = &titleScreen_gvt,
 	.gcRefs = titleScreen_gcRefs,
-	.gcRefCount = 39,
+	.gcRefCount = 40,
 };
 
 titleScreen *titleScreen_new(void)

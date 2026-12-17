@@ -126,6 +126,7 @@ static const As3GcRef creditsScreen_ImgGB_gcRefs[] = {
 	{(uint16_t)offsetof(creditsScreen_ImgGB, opaqueBackground), 1},
 	{(uint16_t)offsetof(creditsScreen_ImgGB, accessibilityProperties), 1},
 	{(uint16_t)offsetof(creditsScreen_ImgGB, scale9Grid), 0},
+	{(uint16_t)offsetof(creditsScreen_ImgGB, _clipBd), 0},
 	{(uint16_t)offsetof(creditsScreen_ImgGB, _cacheBd), 0},
 	{(uint16_t)offsetof(creditsScreen_ImgGB, _ct), 0},
 	{(uint16_t)offsetof(creditsScreen_ImgGB, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class creditsScreen_ImgGB_class = {
 	"creditsScreen_ImgGB", &BitmapAsset_class, (void *(*)(void))creditsScreen_ImgGB_new,
 	.gvt = &creditsScreen_ImgGB_gvt,
 	.gcRefs = creditsScreen_ImgGB_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 creditsScreen_ImgGB *creditsScreen_ImgGB_new(void)

@@ -56,6 +56,7 @@ static const As3GcRef creditsScreen_gcRefs[] = {
 	{(uint16_t)offsetof(creditsScreen, opaqueBackground), 1},
 	{(uint16_t)offsetof(creditsScreen, accessibilityProperties), 1},
 	{(uint16_t)offsetof(creditsScreen, scale9Grid), 0},
+	{(uint16_t)offsetof(creditsScreen, _clipBd), 0},
 	{(uint16_t)offsetof(creditsScreen, _cacheBd), 0},
 	{(uint16_t)offsetof(creditsScreen, _ct), 0},
 	{(uint16_t)offsetof(creditsScreen, focusRect), 1},
@@ -87,7 +88,7 @@ const As3Class creditsScreen_class = {
 	"creditsScreen", &FlxState_class, (void *(*)(void))creditsScreen_new,
 	.gvt = &creditsScreen_gvt,
 	.gcRefs = creditsScreen_gcRefs,
-	.gcRefCount = 39,
+	.gcRefCount = 40,
 };
 
 creditsScreen *creditsScreen_new(void)

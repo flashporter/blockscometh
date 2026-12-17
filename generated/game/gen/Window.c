@@ -46,6 +46,7 @@ static const As3GcRef Window_gcRefs[] = {
 	{(uint16_t)offsetof(Window, opaqueBackground), 1},
 	{(uint16_t)offsetof(Window, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Window, scale9Grid), 0},
+	{(uint16_t)offsetof(Window, _clipBd), 0},
 	{(uint16_t)offsetof(Window, _cacheBd), 0},
 	{(uint16_t)offsetof(Window, _ct), 0},
 	{(uint16_t)offsetof(Window, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class Window_class = {
 	"Window", &Component_class, NULL,
 	.gvt = &Window_gvt,
 	.gcRefs = Window_gcRefs,
-	.gcRefCount = 29,
+	.gcRefCount = 30,
 };
 
 Window *Window_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4)

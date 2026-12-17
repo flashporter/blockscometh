@@ -46,6 +46,7 @@ static const As3GcRef Panel_gcRefs[] = {
 	{(uint16_t)offsetof(Panel, opaqueBackground), 1},
 	{(uint16_t)offsetof(Panel, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Panel, scale9Grid), 0},
+	{(uint16_t)offsetof(Panel, _clipBd), 0},
 	{(uint16_t)offsetof(Panel, _cacheBd), 0},
 	{(uint16_t)offsetof(Panel, _ct), 0},
 	{(uint16_t)offsetof(Panel, focusRect), 1},
@@ -63,7 +64,7 @@ const As3Class Panel_class = {
 	"Panel", &Component_class, NULL,
 	.gvt = &Panel_gvt,
 	.gcRefs = Panel_gcRefs,
-	.gcRefCount = 25,
+	.gcRefCount = 26,
 };
 
 Panel *Panel_new(DisplayObjectContainer *param1, Number param2, Number param3)

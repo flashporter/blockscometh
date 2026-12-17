@@ -47,6 +47,7 @@ static const As3GcRef GBPreloader_gcRefs[] = {
 	{(uint16_t)offsetof(GBPreloader, opaqueBackground), 1},
 	{(uint16_t)offsetof(GBPreloader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GBPreloader, scale9Grid), 0},
+	{(uint16_t)offsetof(GBPreloader, _clipBd), 0},
 	{(uint16_t)offsetof(GBPreloader, _cacheBd), 0},
 	{(uint16_t)offsetof(GBPreloader, _ct), 0},
 	{(uint16_t)offsetof(GBPreloader, focusRect), 1},
@@ -85,7 +86,7 @@ const As3Class GBPreloader_class = {
 	"GBPreloader", &FlxPreloader_class, (void *(*)(void))GBPreloader_new,
 	.gvt = &GBPreloader_gvt,
 	.gcRefs = GBPreloader_gcRefs,
-	.gcRefCount = 47,
+	.gcRefCount = 48,
 };
 
 GBPreloader *GBPreloader_new(void)

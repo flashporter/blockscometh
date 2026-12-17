@@ -126,6 +126,7 @@ static const As3GcRef BlocksGameScreen_background_banner2_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_background_banner2, opaqueBackground), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_background_banner2, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_background_banner2, scale9Grid), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_banner2, _clipBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_banner2, _cacheBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_banner2, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_banner2, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class BlocksGameScreen_background_banner2_class = {
 	"BlocksGameScreen_background_banner2", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_background_banner2_new,
 	.gvt = &BlocksGameScreen_background_banner2_gvt,
 	.gcRefs = BlocksGameScreen_background_banner2_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 BlocksGameScreen_background_banner2 *BlocksGameScreen_background_banner2_new(void)

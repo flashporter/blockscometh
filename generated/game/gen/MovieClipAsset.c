@@ -132,6 +132,7 @@ static const As3GcRef MovieClipAsset_gcRefs[] = {
 	{(uint16_t)offsetof(MovieClipAsset, opaqueBackground), 1},
 	{(uint16_t)offsetof(MovieClipAsset, accessibilityProperties), 1},
 	{(uint16_t)offsetof(MovieClipAsset, scale9Grid), 0},
+	{(uint16_t)offsetof(MovieClipAsset, _clipBd), 0},
 	{(uint16_t)offsetof(MovieClipAsset, _cacheBd), 0},
 	{(uint16_t)offsetof(MovieClipAsset, _ct), 0},
 	{(uint16_t)offsetof(MovieClipAsset, focusRect), 1},
@@ -152,7 +153,7 @@ const As3Class MovieClipAsset_class = {
 	"MovieClipAsset", &FlexMovieClip_class, (void *(*)(void))MovieClipAsset_new,
 	.gvt = &MovieClipAsset_gvt,
 	.gcRefs = MovieClipAsset_gcRefs,
-	.gcRefCount = 29,
+	.gcRefCount = 30,
 };
 
 MovieClipAsset *MovieClipAsset_new(void)

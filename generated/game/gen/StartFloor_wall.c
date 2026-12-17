@@ -126,6 +126,7 @@ static const As3GcRef StartFloor_wall_gcRefs[] = {
 	{(uint16_t)offsetof(StartFloor_wall, opaqueBackground), 1},
 	{(uint16_t)offsetof(StartFloor_wall, accessibilityProperties), 1},
 	{(uint16_t)offsetof(StartFloor_wall, scale9Grid), 0},
+	{(uint16_t)offsetof(StartFloor_wall, _clipBd), 0},
 	{(uint16_t)offsetof(StartFloor_wall, _cacheBd), 0},
 	{(uint16_t)offsetof(StartFloor_wall, _ct), 0},
 	{(uint16_t)offsetof(StartFloor_wall, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class StartFloor_wall_class = {
 	"StartFloor_wall", &BitmapAsset_class, (void *(*)(void))StartFloor_wall_new,
 	.gvt = &StartFloor_wall_gvt,
 	.gcRefs = StartFloor_wall_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 StartFloor_wall *StartFloor_wall_new(void)

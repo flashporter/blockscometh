@@ -43,6 +43,7 @@ static const As3GcRef AdLoader_gcRefs[] = {
 	{(uint16_t)offsetof(AdLoader, opaqueBackground), 1},
 	{(uint16_t)offsetof(AdLoader, accessibilityProperties), 1},
 	{(uint16_t)offsetof(AdLoader, scale9Grid), 0},
+	{(uint16_t)offsetof(AdLoader, _clipBd), 0},
 	{(uint16_t)offsetof(AdLoader, _cacheBd), 0},
 	{(uint16_t)offsetof(AdLoader, _ct), 0},
 	{(uint16_t)offsetof(AdLoader, focusRect), 1},
@@ -58,7 +59,7 @@ const As3Class AdLoader_class = {
 	"AdLoader", &Sprite_class, NULL,
 	.gvt = &AdLoader_gvt,
 	.gcRefs = AdLoader_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 AdLoader *AdLoader_new(const char *param1)

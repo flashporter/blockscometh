@@ -43,6 +43,7 @@ static const As3GcRef FlxNG_gcRefs[] = {
 	{(uint16_t)offsetof(FlxNG, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxNG, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxNG, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxNG, _clipBd), 0},
 	{(uint16_t)offsetof(FlxNG, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxNG, _ct), 0},
 	{(uint16_t)offsetof(FlxNG, focusRect), 1},
@@ -56,7 +57,7 @@ const As3Class FlxNG_class = {
 	"FlxNG", &Sprite_class, (void *(*)(void))FlxNG_new,
 	.gvt = &FlxNG_gvt,
 	.gcRefs = FlxNG_gcRefs,
-	.gcRefCount = 21,
+	.gcRefCount = 22,
 };
 
 FlxNG *FlxNG_new(void)

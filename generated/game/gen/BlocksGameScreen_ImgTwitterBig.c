@@ -126,6 +126,7 @@ static const As3GcRef BlocksGameScreen_ImgTwitterBig_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, opaqueBackground), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, scale9Grid), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _clipBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _cacheBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgTwitterBig, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class BlocksGameScreen_ImgTwitterBig_class = {
 	"BlocksGameScreen_ImgTwitterBig", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgTwitterBig_new,
 	.gvt = &BlocksGameScreen_ImgTwitterBig_gvt,
 	.gcRefs = BlocksGameScreen_ImgTwitterBig_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 BlocksGameScreen_ImgTwitterBig *BlocksGameScreen_ImgTwitterBig_new(void)

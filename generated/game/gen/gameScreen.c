@@ -46,6 +46,7 @@ static const As3GcRef gameScreen_gcRefs[] = {
 	{(uint16_t)offsetof(gameScreen, opaqueBackground), 1},
 	{(uint16_t)offsetof(gameScreen, accessibilityProperties), 1},
 	{(uint16_t)offsetof(gameScreen, scale9Grid), 0},
+	{(uint16_t)offsetof(gameScreen, _clipBd), 0},
 	{(uint16_t)offsetof(gameScreen, _cacheBd), 0},
 	{(uint16_t)offsetof(gameScreen, _ct), 0},
 	{(uint16_t)offsetof(gameScreen, focusRect), 1},
@@ -66,7 +67,7 @@ const As3Class gameScreen_class = {
 	"gameScreen", &FlxState_class, (void *(*)(void))gameScreen_new,
 	.gvt = &gameScreen_gvt,
 	.gcRefs = gameScreen_gcRefs,
-	.gcRefCount = 28,
+	.gcRefCount = 29,
 };
 
 gameScreen *gameScreen_new(void)

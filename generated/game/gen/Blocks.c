@@ -43,6 +43,7 @@ static const As3GcRef Blocks_gcRefs[] = {
 	{(uint16_t)offsetof(Blocks, opaqueBackground), 1},
 	{(uint16_t)offsetof(Blocks, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Blocks, scale9Grid), 0},
+	{(uint16_t)offsetof(Blocks, _clipBd), 0},
 	{(uint16_t)offsetof(Blocks, _cacheBd), 0},
 	{(uint16_t)offsetof(Blocks, _ct), 0},
 	{(uint16_t)offsetof(Blocks, focusRect), 1},
@@ -69,7 +70,7 @@ const As3Class Blocks_class = {
 	"Blocks", &FlxGame_class, (void *(*)(void))Blocks_new,
 	.gvt = &Blocks_gvt,
 	.gcRefs = Blocks_gcRefs,
-	.gcRefCount = 34,
+	.gcRefCount = 35,
 };
 
 Blocks *Blocks_new(void)

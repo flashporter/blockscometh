@@ -126,6 +126,7 @@ static const As3GcRef crate_ImgCrate16_gcRefs[] = {
 	{(uint16_t)offsetof(crate_ImgCrate16, opaqueBackground), 1},
 	{(uint16_t)offsetof(crate_ImgCrate16, accessibilityProperties), 1},
 	{(uint16_t)offsetof(crate_ImgCrate16, scale9Grid), 0},
+	{(uint16_t)offsetof(crate_ImgCrate16, _clipBd), 0},
 	{(uint16_t)offsetof(crate_ImgCrate16, _cacheBd), 0},
 	{(uint16_t)offsetof(crate_ImgCrate16, _ct), 0},
 	{(uint16_t)offsetof(crate_ImgCrate16, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class crate_ImgCrate16_class = {
 	"crate_ImgCrate16", &BitmapAsset_class, (void *(*)(void))crate_ImgCrate16_new,
 	.gvt = &crate_ImgCrate16_gvt,
 	.gcRefs = crate_ImgCrate16_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 crate_ImgCrate16 *crate_ImgCrate16_new(void)

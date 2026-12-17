@@ -126,6 +126,7 @@ static const As3GcRef creditsScreen_blockman_title_gcRefs[] = {
 	{(uint16_t)offsetof(creditsScreen_blockman_title, opaqueBackground), 1},
 	{(uint16_t)offsetof(creditsScreen_blockman_title, accessibilityProperties), 1},
 	{(uint16_t)offsetof(creditsScreen_blockman_title, scale9Grid), 0},
+	{(uint16_t)offsetof(creditsScreen_blockman_title, _clipBd), 0},
 	{(uint16_t)offsetof(creditsScreen_blockman_title, _cacheBd), 0},
 	{(uint16_t)offsetof(creditsScreen_blockman_title, _ct), 0},
 	{(uint16_t)offsetof(creditsScreen_blockman_title, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class creditsScreen_blockman_title_class = {
 	"creditsScreen_blockman_title", &BitmapAsset_class, (void *(*)(void))creditsScreen_blockman_title_new,
 	.gvt = &creditsScreen_blockman_title_gvt,
 	.gcRefs = creditsScreen_blockman_title_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 creditsScreen_blockman_title *creditsScreen_blockman_title_new(void)

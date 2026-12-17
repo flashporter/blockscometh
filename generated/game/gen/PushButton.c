@@ -46,6 +46,7 @@ static const As3GcRef PushButton_gcRefs[] = {
 	{(uint16_t)offsetof(PushButton, opaqueBackground), 1},
 	{(uint16_t)offsetof(PushButton, accessibilityProperties), 1},
 	{(uint16_t)offsetof(PushButton, scale9Grid), 0},
+	{(uint16_t)offsetof(PushButton, _clipBd), 0},
 	{(uint16_t)offsetof(PushButton, _cacheBd), 0},
 	{(uint16_t)offsetof(PushButton, _ct), 0},
 	{(uint16_t)offsetof(PushButton, focusRect), 1},
@@ -64,7 +65,7 @@ const As3Class PushButton_class = {
 	"PushButton", &Component_class, NULL,
 	.gvt = &PushButton_gvt,
 	.gcRefs = PushButton_gcRefs,
-	.gcRefCount = 26,
+	.gcRefCount = 27,
 };
 
 PushButton *PushButton_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4, Any param5)

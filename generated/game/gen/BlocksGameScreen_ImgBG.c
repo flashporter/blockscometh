@@ -126,6 +126,7 @@ static const As3GcRef BlocksGameScreen_ImgBG_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, opaqueBackground), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, scale9Grid), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _clipBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _cacheBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgBG, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class BlocksGameScreen_ImgBG_class = {
 	"BlocksGameScreen_ImgBG", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgBG_new,
 	.gvt = &BlocksGameScreen_ImgBG_gvt,
 	.gcRefs = BlocksGameScreen_ImgBG_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 BlocksGameScreen_ImgBG *BlocksGameScreen_ImgBG_new(void)

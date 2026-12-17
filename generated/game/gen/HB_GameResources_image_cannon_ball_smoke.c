@@ -126,6 +126,7 @@ static const As3GcRef HB_GameResources_image_cannon_ball_smoke_gcRefs[] = {
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball_smoke, opaqueBackground), 1},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball_smoke, accessibilityProperties), 1},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball_smoke, scale9Grid), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball_smoke, _clipBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball_smoke, _cacheBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball_smoke, _ct), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball_smoke, bitmapData), 0},
@@ -135,7 +136,7 @@ const As3Class HB_GameResources_image_cannon_ball_smoke_class = {
 	"HB_GameResources_image_cannon_ball_smoke", &BitmapAsset_class, (void *(*)(void))HB_GameResources_image_cannon_ball_smoke_new,
 	.gvt = &HB_GameResources_image_cannon_ball_smoke_gvt,
 	.gcRefs = HB_GameResources_image_cannon_ball_smoke_gcRefs,
-	.gcRefCount = 17,
+	.gcRefCount = 18,
 };
 
 HB_GameResources_image_cannon_ball_smoke *HB_GameResources_image_cannon_ball_smoke_new(void)
