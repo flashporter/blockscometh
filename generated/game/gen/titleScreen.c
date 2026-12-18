@@ -64,6 +64,7 @@ static const As3GcRef titleScreen_gcRefs[] = {
 	{(uint16_t)offsetof(titleScreen, accessibilityProperties), 1},
 	{(uint16_t)offsetof(titleScreen, scale9Grid), 0},
 	{(uint16_t)offsetof(titleScreen, _clipBd), 0},
+	{(uint16_t)offsetof(titleScreen, _filterBd), 0},
 	{(uint16_t)offsetof(titleScreen, _cacheBd), 0},
 	{(uint16_t)offsetof(titleScreen, _ct), 0},
 	{(uint16_t)offsetof(titleScreen, focusRect), 1},
@@ -95,7 +96,7 @@ const As3Class titleScreen_class = {
 	"titleScreen", &FlxState_class, (void *(*)(void))titleScreen_new,
 	.gvt = &titleScreen_gvt,
 	.gcRefs = titleScreen_gcRefs,
-	.gcRefCount = 40,
+	.gcRefCount = 41,
 };
 
 titleScreen *titleScreen_new(void)
@@ -276,8 +277,8 @@ void titleScreen_DisplayScores(titleScreen *self, As3List *param1)
 	_loc3_ = any_obj(NULL);
 	_loc2_ = 0;
 	while (_loc2_ < 10) {
-		if ((param1 != NULL) && (_loc2_ < AS3_NN(As3List *, param1)->length)) {
-			_loc3_ = List_get(param1, AS3_INT(_loc2_));
+		if ((param1 != NULL) && (_loc2_ < List_length(AS3_NN(As3List *, param1)))) {
+			_loc3_ = List_getN(param1, _loc2_);
 			_t1 = AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_dx1, &titleScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_dx2, &titleScreen_class, _loc3_, "Points"))), (As3_traceOn ? as3_trace(_t1) : (void)0);
 			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_dx3, &titleScreen_class, _loc3_, "Name"));
 			dyn_index_set_in(&titleScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_dx4, &titleScreen_class, _loc3_, "Points"));

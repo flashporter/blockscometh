@@ -47,6 +47,7 @@ static const As3GcRef Label_gcRefs[] = {
 	{(uint16_t)offsetof(Label, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Label, scale9Grid), 0},
 	{(uint16_t)offsetof(Label, _clipBd), 0},
+	{(uint16_t)offsetof(Label, _filterBd), 0},
 	{(uint16_t)offsetof(Label, _cacheBd), 0},
 	{(uint16_t)offsetof(Label, _ct), 0},
 	{(uint16_t)offsetof(Label, focusRect), 1},
@@ -63,7 +64,7 @@ const As3Class Label_class = {
 	"Label", &Component_class, NULL,
 	.gvt = &Label_gvt,
 	.gcRefs = Label_gcRefs,
-	.gcRefCount = 25,
+	.gcRefCount = 26,
 };
 
 Label *Label_new(DisplayObjectContainer *param1, Number param2, Number param3, const char *param4)

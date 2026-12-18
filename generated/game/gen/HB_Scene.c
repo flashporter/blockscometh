@@ -138,8 +138,8 @@ void HB_Scene_connectNodes(HB_Scene *self, Number param1, Number param2)
 		_loc4_ = 0;
 		while (_loc4_ < param1) {
 			_loc5_ = AS3_ANY_TO(HB_Node *, dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(_loc4_)), &HB_Node_class);
-			_loc8_ = AS3_ANY_TO(HB_Node *, ((_loc3_ > 0) ? dyn_index_in(NULL, List_get(self->grid, (int32_t)(uint32_t)(((int64_t)_loc3_ - 1))), any_num(_loc4_)) : any_obj(NULL)), &HB_Node_class);
-			_loc9_ = AS3_ANY_TO(HB_Node *, ((_loc3_ < (param2 - 1)) ? dyn_index_in(NULL, List_get(self->grid, (int32_t)(uint32_t)(((int64_t)_loc3_ + 1))), any_num(_loc4_)) : any_obj(NULL)), &HB_Node_class);
+			_loc8_ = AS3_ANY_TO(HB_Node *, ((_loc3_ > 0) ? dyn_index_in(NULL, List_getN(self->grid, (Number)(((int64_t)_loc3_ - 1))), any_num(_loc4_)) : any_obj(NULL)), &HB_Node_class);
+			_loc9_ = AS3_ANY_TO(HB_Node *, ((_loc3_ < (param2 - 1)) ? dyn_index_in(NULL, List_getN(self->grid, (Number)(((int64_t)_loc3_ + 1))), any_num(_loc4_)) : any_obj(NULL)), &HB_Node_class);
 			_loc6_ = AS3_ANY_TO(HB_Node *, ((_loc4_ > 0) ? dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(((int64_t)_loc4_ - 1))) : any_obj(NULL)), &HB_Node_class);
 			_loc7_ = AS3_ANY_TO(HB_Node *, ((_loc4_ < (param1 - 1)) ? dyn_index_in(NULL, List_get(self->grid, _loc3_), any_num(((int64_t)_loc4_ + 1))) : any_obj(NULL)), &HB_Node_class);
 			HB_Node_set_north(_loc5_, _loc8_);
@@ -218,7 +218,7 @@ Any HB_Scene_setNodeAtActive(HB_Scene *self, int32_t param1, int32_t param2, boo
 	AS3_SELF(self);
 	_loc4_ = AS3_INT(as3_mod(param2, self->gridSize));
 	_loc5_ = AS3_INT(as3_mod(param1, self->gridSize));
-	if (((_loc4_ >= 0) && ((int64_t)_loc4_ < (int64_t)(AS3_NN(As3List *, self->grid)->length))) && (((_loc5_ >= 0) && (_loc5_ < any_to_num(dyn_get_site(&_dx1, NULL, List_get(self->grid, 0), "length")))))) {
+	if (((_loc4_ >= 0) && ((int64_t)_loc4_ < (int64_t)(List_length(AS3_NN(As3List *, self->grid))))) && (((_loc5_ >= 0) && (_loc5_ < any_to_num(dyn_get_site(&_dx1, NULL, List_get(self->grid, 0), "length")))))) {
 		AS3_NN(HB_Node *, (AS3_AS(any_to_inst(dyn_index_in(NULL, List_get(self->grid, _loc4_), any_num(_loc5_))), HB_Node)))->active = param3;
 	}
 	return ANY_UNDEF;

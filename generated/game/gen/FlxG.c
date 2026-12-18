@@ -88,10 +88,10 @@ void FlxG_changeSounds(void)
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
 		FlxSound_updateTransform((FlxSound *)FlxG_music);
 	}
-	_loc2_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		_loc1_ = AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc3_))), FlxSound);
+		_loc1_ = AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc3_)), FlxSound);
 		if ((_loc1_ != NULL) && AS3_NN(FlxSound *, _loc1_)->active) {
 			FlxSound_updateTransform((FlxSound *)_loc1_);
 		}
@@ -231,18 +231,18 @@ FlxSound *FlxG_play(const void *param1, Number param2, bool param3)
 	As3List *_t1;
 	uint32_t _t2;
 	FlxSound *_t3;
-	_loc4_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc5_))), FlxSound)))->active)) {
+		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc5_)), FlxSound)))->active)) {
 			break;
 		}
 		_loc5_++;
 	}
-	if (any_is_null(List_get(FlxG_sounds, (int32_t)(_loc5_)))) {
-		_t1 = FlxG_sounds, _t2 = _loc5_, _t3 = FlxSound_new(), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+	if (any_is_null(List_getU(FlxG_sounds, _loc5_))) {
+		_t1 = FlxG_sounds, _t2 = _loc5_, _t3 = FlxSound_new(), List_setU(_t1, _t2, any_obj(_t3));
 	}
-	_loc6_ = AS3_ITEM_TO(FlxSound *, List_get(FlxG_sounds, (int32_t)(_loc5_)), List_getObj(FlxG_sounds, (int32_t)(_loc5_)), &FlxSound_class);
+	_loc6_ = AS3_ANY_TO(FlxSound *, List_getU(FlxG_sounds, _loc5_), &FlxSound_class);
 	FlxSound_loadEmbedded((FlxSound *)_loc6_, param1, param3);
 	FlxSound_set_volume(_loc6_, param2);
 	FlxSound_play((FlxSound *)_loc6_);
@@ -368,10 +368,10 @@ void FlxG_updateSounds(void)
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
 		V_FlxObject_update(FlxG_music);
 	}
-	_loc2_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		_loc1_ = AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc3_))), FlxSound);
+		_loc1_ = AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc3_)), FlxSound);
 		if ((_loc1_ != NULL) && AS3_NN(FlxSound *, _loc1_)->active) {
 			V_FlxObject_update(_loc1_);
 		}
@@ -393,18 +393,18 @@ FlxSound *FlxG_stream(const char *param1, Number param2, bool param3)
 	As3List *_t1;
 	uint32_t _t2;
 	FlxSound *_t3;
-	_loc4_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc5_))), FlxSound)))->active)) {
+		if (!(AS3_NN(FlxSound *, (AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc5_)), FlxSound)))->active)) {
 			break;
 		}
 		_loc5_++;
 	}
-	if (any_is_null(List_get(FlxG_sounds, (int32_t)(_loc5_)))) {
-		_t1 = FlxG_sounds, _t2 = _loc5_, _t3 = FlxSound_new(), List_set(_t1, (int32_t)(_t2), any_obj(_t3));
+	if (any_is_null(List_getU(FlxG_sounds, _loc5_))) {
+		_t1 = FlxG_sounds, _t2 = _loc5_, _t3 = FlxSound_new(), List_setU(_t1, _t2, any_obj(_t3));
 	}
-	_loc6_ = AS3_ITEM_TO(FlxSound *, List_get(FlxG_sounds, (int32_t)(_loc5_)), List_getObj(FlxG_sounds, (int32_t)(_loc5_)), &FlxSound_class);
+	_loc6_ = AS3_ANY_TO(FlxSound *, List_getU(FlxG_sounds, _loc5_), &FlxSound_class);
 	FlxSound_loadStream((FlxSound *)_loc6_, param1, param3);
 	FlxSound_set_volume(_loc6_, param2);
 	FlxSound_play((FlxSound *)_loc6_);
@@ -448,10 +448,10 @@ void FlxG_playSounds(void)
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
 		FlxSound_play((FlxSound *)FlxG_music);
 	}
-	_loc2_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		_loc1_ = AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc3_))), FlxSound);
+		_loc1_ = AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc3_)), FlxSound);
 		if ((_loc1_ != NULL) && AS3_NN(FlxSound *, _loc1_)->active) {
 			FlxSound_play((FlxSound *)_loc1_);
 		}
@@ -528,10 +528,10 @@ void FlxG_pauseSounds(void)
 	if ((FlxG_music != NULL) && AS3_NN(FlxSound *, FlxG_music)->active) {
 		FlxSound_pause((FlxSound *)FlxG_music);
 	}
-	_loc2_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		_loc1_ = AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc3_))), FlxSound);
+		_loc1_ = AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc3_)), FlxSound);
 		if ((_loc1_ != NULL) && AS3_NN(FlxSound *, _loc1_)->active) {
 			FlxSound_pause((FlxSound *)_loc1_);
 		}
@@ -551,10 +551,10 @@ void FlxG_destroySounds(bool param1)
 	if ((FlxG_music != NULL) && ((param1 || !(AS3_NN(FlxSound *, FlxG_music)->survive)))) {
 		V_FlxObject_destroy(FlxG_music);
 	}
-	_loc3_ = AS3_NN(As3List *, FlxG_sounds)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, FlxG_sounds));
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		_loc2_ = AS3_AS(any_to_inst(List_get(FlxG_sounds, (int32_t)(_loc4_))), FlxSound);
+		_loc2_ = AS3_AS(any_to_inst(List_getU(FlxG_sounds, _loc4_)), FlxSound);
 		if ((_loc2_ != NULL) && ((param1 || !(AS3_NN(FlxSound *, _loc2_)->survive)))) {
 			V_FlxObject_destroy(_loc2_);
 		}

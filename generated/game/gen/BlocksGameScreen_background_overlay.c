@@ -127,6 +127,7 @@ static const As3GcRef BlocksGameScreen_background_overlay_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_background_overlay, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_background_overlay, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_overlay, _clipBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_background_overlay, _filterBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_overlay, _cacheBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_overlay, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_background_overlay, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class BlocksGameScreen_background_overlay_class = {
 	"BlocksGameScreen_background_overlay", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_background_overlay_new,
 	.gvt = &BlocksGameScreen_background_overlay_gvt,
 	.gcRefs = BlocksGameScreen_background_overlay_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 BlocksGameScreen_background_overlay *BlocksGameScreen_background_overlay_new(void)

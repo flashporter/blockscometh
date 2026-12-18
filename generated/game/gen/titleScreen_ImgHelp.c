@@ -127,6 +127,7 @@ static const As3GcRef titleScreen_ImgHelp_gcRefs[] = {
 	{(uint16_t)offsetof(titleScreen_ImgHelp, accessibilityProperties), 1},
 	{(uint16_t)offsetof(titleScreen_ImgHelp, scale9Grid), 0},
 	{(uint16_t)offsetof(titleScreen_ImgHelp, _clipBd), 0},
+	{(uint16_t)offsetof(titleScreen_ImgHelp, _filterBd), 0},
 	{(uint16_t)offsetof(titleScreen_ImgHelp, _cacheBd), 0},
 	{(uint16_t)offsetof(titleScreen_ImgHelp, _ct), 0},
 	{(uint16_t)offsetof(titleScreen_ImgHelp, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class titleScreen_ImgHelp_class = {
 	"titleScreen_ImgHelp", &BitmapAsset_class, (void *(*)(void))titleScreen_ImgHelp_new,
 	.gvt = &titleScreen_ImgHelp_gvt,
 	.gcRefs = titleScreen_ImgHelp_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 titleScreen_ImgHelp *titleScreen_ImgHelp_new(void)

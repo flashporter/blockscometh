@@ -127,6 +127,7 @@ static const As3GcRef bullet_ImgBullet_gcRefs[] = {
 	{(uint16_t)offsetof(bullet_ImgBullet, accessibilityProperties), 1},
 	{(uint16_t)offsetof(bullet_ImgBullet, scale9Grid), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, _clipBd), 0},
+	{(uint16_t)offsetof(bullet_ImgBullet, _filterBd), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, _cacheBd), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, _ct), 0},
 	{(uint16_t)offsetof(bullet_ImgBullet, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class bullet_ImgBullet_class = {
 	"bullet_ImgBullet", &BitmapAsset_class, (void *(*)(void))bullet_ImgBullet_new,
 	.gvt = &bullet_ImgBullet_gvt,
 	.gcRefs = bullet_ImgBullet_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 bullet_ImgBullet *bullet_ImgBullet_new(void)

@@ -127,6 +127,7 @@ static const As3GcRef GBPreloader_bg_gcRefs[] = {
 	{(uint16_t)offsetof(GBPreloader_bg, accessibilityProperties), 1},
 	{(uint16_t)offsetof(GBPreloader_bg, scale9Grid), 0},
 	{(uint16_t)offsetof(GBPreloader_bg, _clipBd), 0},
+	{(uint16_t)offsetof(GBPreloader_bg, _filterBd), 0},
 	{(uint16_t)offsetof(GBPreloader_bg, _cacheBd), 0},
 	{(uint16_t)offsetof(GBPreloader_bg, _ct), 0},
 	{(uint16_t)offsetof(GBPreloader_bg, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class GBPreloader_bg_class = {
 	"GBPreloader_bg", &BitmapAsset_class, (void *(*)(void))GBPreloader_bg_new,
 	.gvt = &GBPreloader_bg_gvt,
 	.gcRefs = GBPreloader_bg_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 GBPreloader_bg *GBPreloader_bg_new(void)

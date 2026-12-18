@@ -127,6 +127,7 @@ static const As3GcRef crate_ImgSmallDust_gcRefs[] = {
 	{(uint16_t)offsetof(crate_ImgSmallDust, accessibilityProperties), 1},
 	{(uint16_t)offsetof(crate_ImgSmallDust, scale9Grid), 0},
 	{(uint16_t)offsetof(crate_ImgSmallDust, _clipBd), 0},
+	{(uint16_t)offsetof(crate_ImgSmallDust, _filterBd), 0},
 	{(uint16_t)offsetof(crate_ImgSmallDust, _cacheBd), 0},
 	{(uint16_t)offsetof(crate_ImgSmallDust, _ct), 0},
 	{(uint16_t)offsetof(crate_ImgSmallDust, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class crate_ImgSmallDust_class = {
 	"crate_ImgSmallDust", &BitmapAsset_class, (void *(*)(void))crate_ImgSmallDust_new,
 	.gvt = &crate_ImgSmallDust_gvt,
 	.gcRefs = crate_ImgSmallDust_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 crate_ImgSmallDust *crate_ImgSmallDust_new(void)

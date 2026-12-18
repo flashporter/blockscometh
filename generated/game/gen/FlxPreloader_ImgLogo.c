@@ -127,6 +127,7 @@ static const As3GcRef FlxPreloader_ImgLogo_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader_ImgLogo, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogo, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogo, _ct), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogo, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxPreloader_ImgLogo_class = {
 	"FlxPreloader_ImgLogo", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgLogo_new,
 	.gvt = &FlxPreloader_ImgLogo_gvt,
 	.gcRefs = FlxPreloader_ImgLogo_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxPreloader_ImgLogo *FlxPreloader_ImgLogo_new(void)

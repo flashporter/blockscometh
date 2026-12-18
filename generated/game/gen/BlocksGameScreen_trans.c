@@ -134,6 +134,7 @@ static const As3GcRef BlocksGameScreen_trans_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_trans, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, _clipBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_trans, _filterBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, _cacheBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_trans, focusRect), 1},
@@ -156,7 +157,7 @@ const As3Class BlocksGameScreen_trans_class = {
 	"BlocksGameScreen_trans", &MovieClipLoaderAsset_class, (void *(*)(void))BlocksGameScreen_trans_new,
 	.gvt = &BlocksGameScreen_trans_gvt,
 	.gcRefs = BlocksGameScreen_trans_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 BlocksGameScreen_trans *BlocksGameScreen_trans_new(void)

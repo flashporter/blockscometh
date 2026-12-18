@@ -56,6 +56,7 @@ static const As3GcRef FlxGame_gcRefs[] = {
 	{(uint16_t)offsetof(FlxGame, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxGame, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxGame, _clipBd), 0},
+	{(uint16_t)offsetof(FlxGame, _filterBd), 0},
 	{(uint16_t)offsetof(FlxGame, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxGame, _ct), 0},
 	{(uint16_t)offsetof(FlxGame, focusRect), 1},
@@ -82,7 +83,7 @@ const As3Class FlxGame_class = {
 	"FlxGame", &Sprite_class, NULL,
 	.gvt = &FlxGame_gvt,
 	.gcRefs = FlxGame_gcRefs,
-	.gcRefCount = 35,
+	.gcRefCount = 36,
 };
 
 FlxGame *FlxGame_new(uint32_t param1, uint32_t param2, const void *param3, uint32_t param4)
@@ -340,11 +341,11 @@ void FlxGame_showSoundTray(FlxGame *self, bool param1)
 		_loc2_ = 0;
 	}
 	_loc3_ = 0;
-	while (_loc3_ < AS3_NN(As3List *, self->_soundTrayBars)->length) {
+	while (_loc3_ < List_length(AS3_NN(As3List *, self->_soundTrayBars))) {
 		if (_loc3_ < _loc2_) {
-			dyn_set_site(&_dx5, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(1));
+			dyn_set_site(&_dx5, NULL, List_getU(self->_soundTrayBars, _loc3_), "alpha", any_num(1));
 		} else {
-			dyn_set_site(&_dx6, NULL, List_get(self->_soundTrayBars, (int32_t)(_loc3_)), "alpha", any_num(0.5));
+			dyn_set_site(&_dx6, NULL, List_getU(self->_soundTrayBars, _loc3_), "alpha", any_num(0.5));
 		}
 		_loc3_++;
 	}

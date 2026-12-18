@@ -127,6 +127,7 @@ static const As3GcRef HB_GameResources_image_enemy_test_gcRefs[] = {
 	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, accessibilityProperties), 1},
 	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, scale9Grid), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _clipBd), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _filterBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _cacheBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, _ct), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_enemy_test, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class HB_GameResources_image_enemy_test_class = {
 	"HB_GameResources_image_enemy_test", &BitmapAsset_class, (void *(*)(void))HB_GameResources_image_enemy_test_new,
 	.gvt = &HB_GameResources_image_enemy_test_gvt,
 	.gcRefs = HB_GameResources_image_enemy_test_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 HB_GameResources_image_enemy_test *HB_GameResources_image_enemy_test_new(void)

@@ -49,6 +49,7 @@ static const As3GcRef Component_gcRefs[] = {
 	{(uint16_t)offsetof(Component, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Component, scale9Grid), 0},
 	{(uint16_t)offsetof(Component, _clipBd), 0},
+	{(uint16_t)offsetof(Component, _filterBd), 0},
 	{(uint16_t)offsetof(Component, _cacheBd), 0},
 	{(uint16_t)offsetof(Component, _ct), 0},
 	{(uint16_t)offsetof(Component, focusRect), 1},
@@ -63,7 +64,7 @@ const As3Class Component_class = {
 	"Component", &Sprite_class, NULL,
 	.gvt = &Component_gvt,
 	.gcRefs = Component_gcRefs,
-	.gcRefCount = 23,
+	.gcRefCount = 24,
 };
 
 Component *Component_new(DisplayObjectContainer *param1, Number param2, Number param3)

@@ -126,12 +126,12 @@ void FlxTileblock_renderBlock(FlxTileblock *self)
 	_loc4_ = 0;
 	V_FlxObject_getScreenXY(self, self->_point);
 	_loc1_ = AS3_INT(AS3_NN(FlxPoint *, self->_point)->x);
-	_loc2_ = AS3_NN(As3List *, self->_rects)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, self->_rects));
 	self->_flashPoint->x = AS3_NN(FlxPoint *, self->_point)->x;
 	self->_flashPoint->y = AS3_NN(FlxPoint *, self->_point)->y;
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, ((Rectangle *)((void *)List_getObj(self->_rects, (int32_t)(_loc3_)))));
+		AS3_STORE_FIELD(Rectangle *, self, self->_flashRect, ((Rectangle *)((void *)any_to_obj(List_getU(self->_rects, _loc3_)))));
 		if (self->_flashRect != NULL) {
 			BitmapData_copyPixels((BitmapData *)FlxG_buffer, (const BitmapData *)self->_pixels, (*self->_flashRect), (*self->_flashPoint), true);
 		}

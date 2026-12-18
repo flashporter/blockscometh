@@ -4,6 +4,9 @@
 static const GameVT DropShadowFilter_gvt = {
 	.BitmapFilter_clone = (void *)DropShadowFilter_clone,
 	.BitmapFilter_applyTo = (void *)DropShadowFilter_applyTo,
+	.BitmapFilter_padX = (void *)DropShadowFilter_padX,
+	.BitmapFilter_padY = (void *)DropShadowFilter_padY,
+	.BitmapFilter_filterKey = (void *)DropShadowFilter_filterKey,
 };
 const As3Class DropShadowFilter_class = {
 	"DropShadowFilter", &BitmapFilter_class, NULL,
@@ -63,6 +66,41 @@ void DropShadowFilter_applyTo(DropShadowFilter *self, BitmapData *target, Bitmap
 	AS3_SELF(self);
 	a = ((Number)(self->angle * Math_PI) / 180);
 	_t1 = target, _t2 = source, _t3 = sourceRect, _t4 = destPoint, _t5 = self->color, _t6 = self->alpha, _t7 = self->blurX, _t8 = self->blurY, _t9 = self->strength, _t10 = self->quality, _t11 = (cos(a) * self->distance), _t12 = (sin(a) * self->distance), BitmapFilter_shadow(_t1, _t2, _t3, _t4, _t5, _t6, _t7, _t8, _t9, _t10, _t11, _t12, self->inner, self->knockout, self->hideObject);
+}
+
+int32_t DropShadowFilter_padX(DropShadowFilter *self)
+{
+	Number d = NAN;
+	Number _t1;
+	Number _t2;
+	AS3_SELF(self);
+	if (self->inner) {
+		return 0;
+	}
+	d = Math_abs((cos(((Number)(self->angle * Math_PI) / 180)) * self->distance));
+	return AS3_INT(Math_min(64, ((_t2 = (_t1 = ceil((self->blurX * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality)))), (_t2 + ceil(d))) + 1)));
+	return 0;
+}
+
+int32_t DropShadowFilter_padY(DropShadowFilter *self)
+{
+	Number d = NAN;
+	Number _t1;
+	Number _t2;
+	AS3_SELF(self);
+	if (self->inner) {
+		return 0;
+	}
+	d = Math_abs((sin(((Number)(self->angle * Math_PI) / 180)) * self->distance));
+	return AS3_INT(Math_min(64, ((_t2 = (_t1 = ceil((self->blurY * 0.5)), (_t1 * Math_max(1, Math_min(3, self->quality)))), (_t2 + ceil(d))) + 1)));
+	return 0;
+}
+
+Number DropShadowFilter_filterKey(DropShadowFilter *self, Number h)
+{
+	AS3_SELF(self);
+	return ((((((((((((((((((((h * 0.97) + 4.0)) * 0.97) + (self->distance * 2.3)) + (self->angle * 2.9)) + (self->color * 0.0001)) + (self->alpha * 11.3))) * 0.97) + (self->blurX * 3.1)) + (self->blurY * 5.3)) + (self->strength * 7.1)) + (self->quality * 13.7))) * 0.97) + ((self->inner ? 17.0 : 0.0))) + ((self->knockout ? 19.0 : 0.0))) + ((self->hideObject ? 23.0 : 0.0))));
+	return NAN;
 }
 
 /* the field initialisers of a library class: run by every X_new before the constructors */

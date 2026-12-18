@@ -95,7 +95,7 @@ Medal *Medal_createFromObject(Any param1)
 const char *Medal_get_difficulty(Medal *self)
 {
 	AS3_SELF(self);
-	return any_coerce_str(List_get(Medal_DIFFICULT_NAMES, (int32_t)(self->_difficultyId)));
+	return any_coerce_str(List_getU(Medal_DIFFICULT_NAMES, self->_difficultyId));
 	return NULL;
 }
 
@@ -192,7 +192,7 @@ uint32_t Medal_getValue(Medal *self)
 const char *Medal_getDifficulty(Medal *self)
 {
 	AS3_SELF(self);
-	return any_coerce_str(List_get(Medal_DIFFICULT_NAMES, (int32_t)(self->_difficultyId)));
+	return any_coerce_str(List_getU(Medal_DIFFICULT_NAMES, self->_difficultyId));
 	return NULL;
 }
 

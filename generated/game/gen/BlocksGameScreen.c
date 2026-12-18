@@ -58,6 +58,7 @@ static const As3GcRef BlocksGameScreen_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen, _clipBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen, _filterBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen, _cacheBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen, focusRect), 1},
@@ -140,7 +141,7 @@ const As3Class BlocksGameScreen_class = {
 	"BlocksGameScreen", &FlxState_class, (void *(*)(void))BlocksGameScreen_new,
 	.gvt = &BlocksGameScreen_gvt,
 	.gcRefs = BlocksGameScreen_gcRefs,
-	.gcRefCount = 91,
+	.gcRefCount = 92,
 };
 
 BlocksGameScreen *BlocksGameScreen_new(void)
@@ -725,8 +726,8 @@ void BlocksGameScreen_DisplayScores(BlocksGameScreen *self, As3List *param1)
 	_loc3_ = any_obj(NULL);
 	_loc2_ = 0;
 	while (_loc2_ < 10) {
-		if ((param1 != NULL) && (_loc2_ < AS3_NN(As3List *, param1)->length)) {
-			_loc3_ = List_get(param1, AS3_INT(_loc2_));
+		if ((param1 != NULL) && (_loc2_ < List_length(AS3_NN(As3List *, param1)))) {
+			_loc3_ = List_getN(param1, _loc2_);
 			_t1 = AS3_CAT("Got gcore with name ", any_to_str(dyn_get_site(&_dx5, &BlocksGameScreen_class, _loc3_, "Name")), " and score ", any_to_str(dyn_get_site(&_dx6, &BlocksGameScreen_class, _loc3_, "Points"))), (As3_traceOn ? as3_trace(_t1) : (void)0);
 			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("name", as3_num_str(_loc2_))), dyn_get_site(&_dx7, &BlocksGameScreen_class, _loc3_, "Name"));
 			dyn_index_set_in(&BlocksGameScreen_class, AS3_NN(SharedObject *, HB_Data_Engine_sharedObject)->data, any_str(AS3_CAT("score", as3_num_str(_loc2_))), dyn_get_site(&_dx8, &BlocksGameScreen_class, _loc3_, "Points"));
@@ -880,15 +881,15 @@ void BlocksGameScreen_update(BlocksGameScreen *self)
 		}
 	}
 	_loc1_ = 0;
-	while ((int64_t)_loc1_ < (int64_t)(AS3_NN(As3List *, self->bestScoresArray)->length)) {
+	while ((int64_t)_loc1_ < (int64_t)(List_length(AS3_NN(As3List *, self->bestScoresArray)))) {
 		if (FlxObject_onScreen((FlxObject *)(AS3_AS(any_to_inst(List_get(self->bestScoresArray, _loc1_)), FlxSprite)))) {
 			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_get(self->bestScoresArray, _loc1_)), FlxSprite)))->visible = true;
-			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_get(self->bestScoresArray, (int32_t)(uint32_t)(((int64_t)_loc1_ + 1)))), FlxSprite)))->visible = true;
-			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_get(self->bestScoresArray, (int32_t)(uint32_t)(((int64_t)_loc1_ + 2)))), FlxSprite)))->visible = true;
+			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_getN(self->bestScoresArray, (Number)(((int64_t)_loc1_ + 1)))), FlxSprite)))->visible = true;
+			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_getN(self->bestScoresArray, (Number)(((int64_t)_loc1_ + 2)))), FlxSprite)))->visible = true;
 		} else {
 			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_get(self->bestScoresArray, _loc1_)), FlxSprite)))->visible = false;
-			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_get(self->bestScoresArray, (int32_t)(uint32_t)(((int64_t)_loc1_ + 1)))), FlxSprite)))->visible = false;
-			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_get(self->bestScoresArray, (int32_t)(uint32_t)(((int64_t)_loc1_ + 2)))), FlxSprite)))->visible = false;
+			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_getN(self->bestScoresArray, (Number)(((int64_t)_loc1_ + 1)))), FlxSprite)))->visible = false;
+			AS3_NN(FlxSprite *, (AS3_AS(any_to_inst(List_getN(self->bestScoresArray, (Number)(((int64_t)_loc1_ + 2)))), FlxSprite)))->visible = false;
 		}
 		_loc1_ += 3;
 	}

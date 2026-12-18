@@ -127,6 +127,7 @@ static const As3GcRef FlxPreloader_ImgLogoCorners_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPreloader_ImgLogoCorners, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogoCorners, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogoCorners, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPreloader_ImgLogoCorners, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogoCorners, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogoCorners, _ct), 0},
 	{(uint16_t)offsetof(FlxPreloader_ImgLogoCorners, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxPreloader_ImgLogoCorners_class = {
 	"FlxPreloader_ImgLogoCorners", &BitmapAsset_class, (void *(*)(void))FlxPreloader_ImgLogoCorners_new,
 	.gvt = &FlxPreloader_ImgLogoCorners_gvt,
 	.gcRefs = FlxPreloader_ImgLogoCorners_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxPreloader_ImgLogoCorners *FlxPreloader_ImgLogoCorners_new(void)

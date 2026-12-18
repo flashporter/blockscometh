@@ -44,6 +44,7 @@ static const As3GcRef FlxConsole_gcRefs[] = {
 	{(uint16_t)offsetof(FlxConsole, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxConsole, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxConsole, _clipBd), 0},
+	{(uint16_t)offsetof(FlxConsole, _filterBd), 0},
 	{(uint16_t)offsetof(FlxConsole, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxConsole, _ct), 0},
 	{(uint16_t)offsetof(FlxConsole, focusRect), 1},
@@ -65,7 +66,7 @@ const As3Class FlxConsole_class = {
 	"FlxConsole", &Sprite_class, NULL,
 	.gvt = &FlxConsole_gvt,
 	.gcRefs = FlxConsole_gcRefs,
-	.gcRefCount = 30,
+	.gcRefCount = 31,
 };
 
 FlxConsole *FlxConsole_new(uint32_t param1, uint32_t param2, uint32_t param3)
@@ -159,12 +160,12 @@ void FlxConsole_log(FlxConsole *self, const char *param1)
 	}
 	As3_traceOn ? as3_trace(param1) : (void)0;
 	List_push(AS3_NN(As3List *, self->_lines), any_str(param1));
-	if (AS3_NN(As3List *, self->_lines)->length > self->MAX_CONSOLE_LINES) {
+	if (List_length(AS3_NN(As3List *, self->_lines)) > self->MAX_CONSOLE_LINES) {
 		List_shift(AS3_NN(As3List *, self->_lines));
 		_loc2_ = "";
 		_loc3_ = 0;
-		while (_loc3_ < AS3_NN(As3List *, self->_lines)->length) {
-			_loc2_ = AS3_CAT(_loc2_, AS3_CAT(any_to_str(List_get(self->_lines, (int32_t)(_loc3_))), "\n"));
+		while (_loc3_ < List_length(AS3_NN(As3List *, self->_lines))) {
+			_loc2_ = AS3_CAT(_loc2_, AS3_CAT(any_to_str(List_getU(self->_lines, _loc3_)), "\n"));
 			_loc3_++;
 		}
 		TextField_set_text(self->_text, _loc2_);

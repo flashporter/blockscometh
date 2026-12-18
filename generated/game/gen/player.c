@@ -242,11 +242,11 @@ void player_update(player *self)
 				_loc3_ = AS3_INT((_loc3_ + (self->width - 4)));
 				_loc1_ = self->_bulletVel;
 			} else {
-				_loc3_ = AS3_INT((_loc3_ - (any_to_num(dyn_get_site(&_dx1, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "width")) - 4)));
+				_loc3_ = AS3_INT((_loc3_ - (any_to_num(dyn_get_site(&_dx1, &player_class, List_getU(self->_bullets, self->_curBullet), "width")) - 4)));
 				_loc1_ = AS3_INT((-(Number)self->_bulletVel));
 			}
-			dyn_callv_site(&_dx2, &player_class, List_get(self->_bullets, (int32_t)(self->_curBullet)), "shoot", 4, (Any[]){any_num(_loc3_), any_num(_loc4_), any_num(_loc1_), any_num(_loc2_)});
-			if (++self->_curBullet >= AS3_NN(As3List *, self->_bullets)->length) {
+			dyn_callv_site(&_dx2, &player_class, List_getU(self->_bullets, self->_curBullet), "shoot", 4, (Any[]){any_num(_loc3_), any_num(_loc4_), any_num(_loc1_), any_num(_loc2_)});
+			if (++self->_curBullet >= List_length(AS3_NN(As3List *, self->_bullets))) {
 				self->_curBullet = 0;
 			}
 			FlxG_play(self->SoundShoot, 1, false);

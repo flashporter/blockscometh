@@ -127,6 +127,7 @@ static const As3GcRef HB_GameResources_image_cannon_ball_gcRefs[] = {
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, accessibilityProperties), 1},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, scale9Grid), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _clipBd), 0},
+	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _filterBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _cacheBd), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, _ct), 0},
 	{(uint16_t)offsetof(HB_GameResources_image_cannon_ball, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class HB_GameResources_image_cannon_ball_class = {
 	"HB_GameResources_image_cannon_ball", &BitmapAsset_class, (void *(*)(void))HB_GameResources_image_cannon_ball_new,
 	.gvt = &HB_GameResources_image_cannon_ball_gvt,
 	.gcRefs = HB_GameResources_image_cannon_ball_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 HB_GameResources_image_cannon_ball *HB_GameResources_image_cannon_ball_new(void)

@@ -77,10 +77,10 @@ void GTweener_remove(GTween *param1)
 	if (_loc2_ == NULL) {
 		return;
 	}
-	_loc3_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, _loc2_));
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		if (any_eq(List_get(_loc2_, (int32_t)(_loc4_)), any_obj(param1))) {
+		if (any_eq(List_getU(_loc2_, _loc4_), any_obj(param1))) {
 			List_spliceDrop(AS3_NN(As3List *, _loc2_), (int32_t)(_loc4_), 1, NULL);
 			return;
 		}
@@ -98,10 +98,10 @@ void GTweener_removeTweens(Any param1)
 	if (_loc2_ == NULL) {
 		return;
 	}
-	_loc3_ = AS3_NN(As3List *, _loc2_)->length;
+	_loc3_ = List_length(AS3_NN(As3List *, _loc2_));
 	_loc4_ = 0;
 	while (_loc4_ < _loc3_) {
-		dyn_delete(dyn_get_site(&_dx2, NULL, List_get(_loc2_, (int32_t)(_loc4_)), "pluginData"), any_str("GTweener"));
+		dyn_delete(dyn_get_site(&_dx2, NULL, List_getU(_loc2_, _loc4_), "pluginData"), any_str("GTweener"));
 		_loc4_++;
 	}
 	dyn_delete(any_obj(GTweener_tweens), param1);
@@ -171,10 +171,10 @@ GTween *GTweener_getTween(Any param1, const char *param2)
 	if (_loc3_ == NULL) {
 		return NULL;
 	}
-	_loc4_ = AS3_NN(As3List *, _loc3_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc3_));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		_loc6_ = AS3_ITEM_TO(GTween *, List_get(_loc3_, (int32_t)(_loc5_)), List_getObj(_loc3_, (int32_t)(_loc5_)), &GTween_class);
+		_loc6_ = AS3_ANY_TO(GTween *, List_getU(_loc3_, _loc5_), &GTween_class);
 		if (!(isnan((Number)(GTween_getValue((GTween *)_loc6_, param2))))) {
 			return _loc6_;
 		}
@@ -193,10 +193,10 @@ void GTweener_pauseTweens(Any param1, bool param2)
 	if (_loc3_ == NULL) {
 		return;
 	}
-	_loc4_ = AS3_NN(As3List *, _loc3_)->length;
+	_loc4_ = List_length(AS3_NN(As3List *, _loc3_));
 	_loc5_ = 0;
 	while (_loc5_ < _loc4_) {
-		dyn_set_site(&_dx3, NULL, List_get(_loc3_, (int32_t)(_loc5_)), "paused", any_bool(param2));
+		dyn_set_site(&_dx3, NULL, List_getU(_loc3_, _loc5_), "paused", any_bool(param2));
 		_loc5_++;
 	}
 }

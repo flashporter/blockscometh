@@ -3,12 +3,19 @@
 
 static As3DynSite _dx1; /* a dynamic access's site */
 
+static const GameVT TargetProxy_gvt = {
+	.Proxy_getProperty = (void *)TargetProxy_getProperty,
+	.Proxy_setProperty = (void *)TargetProxy_setProperty,
+	.Proxy_callProperty = (void *)TargetProxy_callProperty,
+	.Proxy_deleteProperty = (void *)TargetProxy_deleteProperty,
+};
 static const As3GcRef TargetProxy_gcRefs[] = {
 	{(uint16_t)offsetof(TargetProxy, _dyn), 0},
 	{(uint16_t)offsetof(TargetProxy, tween), 0},
 };
 const As3Class TargetProxy_class = {
-	"TargetProxy", NULL, NULL,
+	"TargetProxy", &Proxy_class, NULL,
+	.gvt = &TargetProxy_gvt,
 	.gcRefs = TargetProxy_gcRefs,
 	.gcRefCount = 2,
 };
@@ -17,13 +24,14 @@ TargetProxy *TargetProxy_new(GTween *param1)
 {
 	TargetProxy *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &TargetProxy_class;
+	Proxy_fields((Proxy *)self);
 	TargetProxy_ctor(self, param1);
 	return self;
 }
 
 void TargetProxy_ctor(TargetProxy *self, GTween *param1)
 {
-	/* super() */ (void)0;
+	SUPER(Proxy_ctor((Proxy *)self));
 	AS3_STORE_FIELD(GTween *, self, self->tween, param1);
 }
 

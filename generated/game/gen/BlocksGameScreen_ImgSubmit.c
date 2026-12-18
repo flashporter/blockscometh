@@ -127,6 +127,7 @@ static const As3GcRef BlocksGameScreen_ImgSubmit_gcRefs[] = {
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, accessibilityProperties), 1},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, scale9Grid), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, _clipBd), 0},
+	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, _filterBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, _cacheBd), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, _ct), 0},
 	{(uint16_t)offsetof(BlocksGameScreen_ImgSubmit, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class BlocksGameScreen_ImgSubmit_class = {
 	"BlocksGameScreen_ImgSubmit", &BitmapAsset_class, (void *(*)(void))BlocksGameScreen_ImgSubmit_new,
 	.gvt = &BlocksGameScreen_ImgSubmit_gvt,
 	.gcRefs = BlocksGameScreen_ImgSubmit_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 BlocksGameScreen_ImgSubmit *BlocksGameScreen_ImgSubmit_new(void)

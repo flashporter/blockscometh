@@ -146,10 +146,10 @@ void FlxEmitter_updateMembers(FlxEmitter *self)
 	uint32_t _loc3_ = 0;
 	AS3_SELF(self);
 	_loc1_ = NULL;
-	_loc2_ = AS3_NN(As3List *, self->members)->length;
+	_loc2_ = List_length(AS3_NN(As3List *, self->members));
 	_loc3_ = 0;
 	while (_loc3_ < _loc2_) {
-		_loc1_ = AS3_AS(any_to_inst(List_get(self->members, (int32_t)(_loc3_))), FlxObject);
+		_loc1_ = AS3_AS(any_to_inst(List_getU(self->members, _loc3_)), FlxObject);
 		if (((_loc1_ != NULL) && AS3_NN(FlxObject *, _loc1_)->exists) && AS3_NN(FlxObject *, _loc1_)->active) {
 			V_FlxObject_update(_loc1_);
 		}
@@ -160,7 +160,7 @@ void FlxEmitter_updateMembers(FlxEmitter *self)
 void FlxEmitter_start(FlxEmitter *self, bool param1, Number param2, uint32_t param3)
 {
 	AS3_SELF(self);
-	if ((int64_t)(AS3_NN(As3List *, self->members)->length) <= (int64_t)0) {
+	if ((int64_t)(List_length(AS3_NN(As3List *, self->members))) <= (int64_t)0) {
 		FlxG_log(any_str("WARNING: there are no sprites loaded in your emitter.\nAdd some to FlxEmitter.members or use FlxEmitter.createSprites()."));
 		return;
 	}
@@ -210,7 +210,7 @@ void FlxEmitter_updateEmitter(FlxEmitter *self)
 		}
 		if (self->on) {
 			self->on = false;
-			_loc2_ = AS3_NN(As3List *, self->members)->length;
+			_loc2_ = List_length(AS3_NN(As3List *, self->members));
 			if ((int64_t)self->quantity > (int64_t)0) {
 				_loc2_ = self->quantity;
 			}
@@ -313,7 +313,7 @@ void FlxEmitter_emitParticle(FlxEmitter *self)
 	AS3_SELF(self);
 	_loc1_ = NULL;
 	++self->_counter;
-	_loc1_ = AS3_AS(any_to_inst(List_get(self->members, (int32_t)(self->_particle))), FlxSprite);
+	_loc1_ = AS3_AS(any_to_inst(List_getU(self->members, self->_particle)), FlxSprite);
 	AS3_NN(FlxSprite *, _loc1_)->visible = true;
 	AS3_NN(FlxSprite *, _loc1_)->exists = true;
 	AS3_NN(FlxSprite *, _loc1_)->active = true;
@@ -339,7 +339,7 @@ void FlxEmitter_emitParticle(FlxEmitter *self)
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, _loc1_)->drag)->y = AS3_NN(FlxPoint *, self->particleDrag)->y;
 	AS3_NN(FlxSprite *, _loc1_)->visible = true;
 	++self->_particle;
-	if (self->_particle >= AS3_NN(As3List *, self->members)->length) {
+	if (self->_particle >= List_length(AS3_NN(As3List *, self->members))) {
 		self->_particle = 0;
 	}
 	FlxSprite_onEmit((FlxSprite *)_loc1_);

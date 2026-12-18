@@ -103,8 +103,8 @@ void GTween_installPlugin(Any param1, As3List *param2, bool param3)
 	uint32_t _loc4_ = 0;
 	_loc5_ = NULL;
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, param2)->length) {
-		_loc5_ = any_coerce_str(List_get(param2, (int32_t)(_loc4_)));
+	while (_loc4_ < List_length(AS3_NN(As3List *, param2))) {
+		_loc5_ = any_coerce_str(List_getU(param2, _loc4_));
 		if (as3_streq(_loc5_, "*")) {
 			GTween_hasStarPlugins = true;
 		}
@@ -205,11 +205,11 @@ void GTween_init(GTween *self)
 		_loc1_ = any_coerce_str(List_get(_l1, _i1));
 		if (any_to_bool(dyn_index_in(NULL, GTween_plugins, any_str(_loc1_)))) {
 			_loc2_ = ((As3List *)any_to_obj(dyn_index_in(NULL, GTween_plugins, any_str(_loc1_))));
-			_loc3_ = AS3_NN(As3List *, _loc2_)->length;
+			_loc3_ = List_length(AS3_NN(As3List *, _loc2_));
 			_loc4_ = (dyn_has_in(AS3_SCOPE_PUBLIC, self->target, any_str(_loc1_)) ? any_to_num(dyn_index_in(NULL, self->target, any_str(_loc1_))) : NAN);
 			_loc5_ = 0;
 			while (_loc5_ < _loc3_) {
-				_loc4_ = any_to_num(dyn_callv_site(&_dx4, NULL, List_get(_loc2_, (int32_t)(_loc5_)), "init", 3, (Any[]){any_obj(self), any_str(_loc1_), any_num(_loc4_)}));
+				_loc4_ = any_to_num(dyn_callv_site(&_dx4, NULL, List_getU(_loc2_, _loc5_), "init", 3, (Any[]){any_obj(self), any_str(_loc1_), any_num(_loc4_)}));
 				_loc5_++;
 			}
 			if (!(isnan((Number)_loc4_))) {
@@ -221,10 +221,10 @@ void GTween_init(GTween *self)
 	}
 	if (GTween_hasStarPlugins) {
 		_loc2_ = ((As3List *)any_to_obj(dyn_index_in(NULL, GTween_plugins, any_str("*"))));
-		_loc3_ = AS3_NN(As3List *, _loc2_)->length;
+		_loc3_ = List_length(AS3_NN(As3List *, _loc2_));
 		_loc5_ = 0;
 		while (_loc5_ < _loc3_) {
-			dyn_callv_site(&_dx5, NULL, List_get(_loc2_, (int32_t)(_loc5_)), "init", 3, (Any[]){any_obj(self), any_str("*"), any_num(NAN)});
+			dyn_callv_site(&_dx5, NULL, List_getU(_loc2_, _loc5_), "init", 3, (Any[]){any_obj(self), any_str("*"), any_num(NAN)});
 			_loc5_++;
 		}
 	}
@@ -420,10 +420,10 @@ void GTween_set_position(GTween *self, Number param1)
 			_loc7_ = (_loc5_ + (_loc6_ * self->ratio));
 			_loc8_ = ((As3List *)any_to_obj(dyn_index_in(NULL, GTween_plugins, any_str(_loc4_))));
 			if (_loc8_ != NULL) {
-				_loc9_ = AS3_NN(As3List *, _loc8_)->length;
+				_loc9_ = List_length(AS3_NN(As3List *, _loc8_));
 				_loc10_ = 0;
 				while (_loc10_ < _loc9_) {
-					_loc7_ = any_to_num(dyn_callv_site(&_dx8, NULL, List_get(_loc8_, (int32_t)(_loc10_)), "tween", 7, (Any[]){any_obj(self), any_str(_loc4_), any_num(_loc7_), any_num(_loc5_), any_num(_loc6_), any_num(self->ratio), any_bool(_loc3_)}));
+					_loc7_ = any_to_num(dyn_callv_site(&_dx8, NULL, List_getU(_loc8_, _loc10_), "tween", 7, (Any[]){any_obj(self), any_str(_loc4_), any_num(_loc7_), any_num(_loc5_), any_num(_loc6_), any_num(self->ratio), any_bool(_loc3_)}));
 					_loc10_++;
 				}
 				if (!(isnan((Number)_loc7_))) {
@@ -436,10 +436,10 @@ void GTween_set_position(GTween *self, Number param1)
 	}
 	if (GTween_hasStarPlugins) {
 		_loc8_ = ((As3List *)any_to_obj(dyn_index_in(NULL, GTween_plugins, any_str("*"))));
-		_loc9_ = AS3_NN(As3List *, _loc8_)->length;
+		_loc9_ = List_length(AS3_NN(As3List *, _loc8_));
 		_loc10_ = 0;
 		while (_loc10_ < _loc9_) {
-			dyn_callv_site(&_dx9, NULL, List_get(_loc8_, (int32_t)(_loc10_)), "tween", 7, (Any[]){any_obj(self), any_str("*"), any_num(NAN), any_num(NAN), any_num(NAN), any_num(self->ratio), any_bool(_loc3_)});
+			dyn_callv_site(&_dx9, NULL, List_getU(_loc8_, _loc10_), "tween", 7, (Any[]){any_obj(self), any_str("*"), any_num(NAN), any_num(NAN), any_num(NAN), any_num(self->ratio), any_bool(_loc3_)});
 			_loc10_++;
 		}
 	}

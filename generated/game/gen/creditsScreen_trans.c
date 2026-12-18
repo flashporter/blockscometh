@@ -134,6 +134,7 @@ static const As3GcRef creditsScreen_trans_gcRefs[] = {
 	{(uint16_t)offsetof(creditsScreen_trans, accessibilityProperties), 1},
 	{(uint16_t)offsetof(creditsScreen_trans, scale9Grid), 0},
 	{(uint16_t)offsetof(creditsScreen_trans, _clipBd), 0},
+	{(uint16_t)offsetof(creditsScreen_trans, _filterBd), 0},
 	{(uint16_t)offsetof(creditsScreen_trans, _cacheBd), 0},
 	{(uint16_t)offsetof(creditsScreen_trans, _ct), 0},
 	{(uint16_t)offsetof(creditsScreen_trans, focusRect), 1},
@@ -156,7 +157,7 @@ const As3Class creditsScreen_trans_class = {
 	"creditsScreen_trans", &MovieClipLoaderAsset_class, (void *(*)(void))creditsScreen_trans_new,
 	.gvt = &creditsScreen_trans_gvt,
 	.gcRefs = creditsScreen_trans_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 creditsScreen_trans *creditsScreen_trans_new(void)

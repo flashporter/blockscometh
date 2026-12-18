@@ -751,8 +751,8 @@ void API_populateMedals(As3List *param1)
 	if (API__medals == NULL) {
 		API__medals = List_new();
 		_loc2_ = 0;
-		while (_loc2_ < AS3_NN(As3List *, param1)->length) {
-			_loc3_ = List_get(param1, (int32_t)(_loc2_));
+		while (_loc2_ < List_length(AS3_NN(As3List *, param1))) {
+			_loc3_ = List_getU(param1, _loc2_);
 			List_push(AS3_NN(As3List *, API__medals), any_obj(((Medal_inited ? (void)0 : Medal_static_init()), Medal_createFromObject(_loc3_))));
 			_loc2_++;
 		}
@@ -767,8 +767,8 @@ void API_populateSaveGroups(As3List *param1)
 	_loc3_ = NULL;
 	API__saveGroups = List_new();
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, param1)->length) {
-		_loc3_ = ((SaveGroup_inited ? (void)0 : SaveGroup_static_init()), SaveGroup_createFromObject(List_get(param1, (int32_t)(_loc2_))));
+	while (_loc2_ < List_length(AS3_NN(As3List *, param1))) {
+		_loc3_ = ((SaveGroup_inited ? (void)0 : SaveGroup_static_init()), SaveGroup_createFromObject(List_getU(param1, _loc2_)));
 		List_push(AS3_NN(As3List *, API__saveGroups), any_obj(_loc3_));
 		_loc2_++;
 	}
@@ -779,8 +779,8 @@ void API_populateScoreBoards(As3List *param1)
 	uint32_t _loc2_ = 0;
 	API__scoreboards = List_new();
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, param1)->length) {
-		List_push(AS3_NN(As3List *, API__scoreboards), any_obj(ScoreBoard_new(AS3_UINT(any_to_num(dyn_get_site(&_dx27, &API_class, List_get(param1, (int32_t)(_loc2_)), "id"))), any_coerce_str(dyn_get_site(&_dx28, &API_class, List_get(param1, (int32_t)(_loc2_)), "name")), "")));
+	while (_loc2_ < List_length(AS3_NN(As3List *, param1))) {
+		List_push(AS3_NN(As3List *, API__scoreboards), any_obj(ScoreBoard_new(AS3_UINT(any_to_num(dyn_get_site(&_dx27, &API_class, List_getU(param1, _loc2_), "id"))), any_coerce_str(dyn_get_site(&_dx28, &API_class, List_getU(param1, _loc2_), "name")), "")));
 		_loc2_++;
 	}
 }
@@ -1041,14 +1041,14 @@ const char *API_uncompressHex(const char *param1)
 SaveGroup *API_getSaveGroupById(uint32_t param1)
 {
 	uint32_t _loc2_ = 0;
-	if (!(API__saveGroups != NULL) || ((int64_t)(AS3_NN(As3List *, API__saveGroups)->length) < (int64_t)1)) {
+	if (!(API__saveGroups != NULL) || ((int64_t)(List_length(AS3_NN(As3List *, API__saveGroups))) < (int64_t)1)) {
 		API_sendWarning("No save groups found", NULL);
 		return NULL;
 	}
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, API__saveGroups)->length) {
-		if (any_eq(dyn_get_site(&_dx32, &API_class, List_get(API__saveGroups, (int32_t)(_loc2_)), "id"), any_num(param1))) {
-			return AS3_ITEM_TO(SaveGroup *, List_get(API__saveGroups, (int32_t)(_loc2_)), List_getObj(API__saveGroups, (int32_t)(_loc2_)), &SaveGroup_class);
+	while (_loc2_ < List_length(AS3_NN(As3List *, API__saveGroups))) {
+		if (any_eq(dyn_get_site(&_dx32, &API_class, List_getU(API__saveGroups, _loc2_), "id"), any_num(param1))) {
+			return AS3_ANY_TO(SaveGroup *, List_getU(API__saveGroups, _loc2_), &SaveGroup_class);
 		}
 		_loc2_++;
 	}
@@ -1059,14 +1059,14 @@ SaveGroup *API_getSaveGroupById(uint32_t param1)
 SaveGroup *API_getSaveGroup(const char *param1)
 {
 	uint32_t _loc2_ = 0;
-	if (!(API__saveGroups != NULL) || ((int64_t)(AS3_NN(As3List *, API__saveGroups)->length) < (int64_t)1)) {
+	if (!(API__saveGroups != NULL) || ((int64_t)(List_length(AS3_NN(As3List *, API__saveGroups))) < (int64_t)1)) {
 		API_sendWarning("No save groups found", NULL);
 		return NULL;
 	}
 	_loc2_ = 0;
-	while (_loc2_ < AS3_NN(As3List *, API__saveGroups)->length) {
-		if (as3_streq(any_to_str(dyn_get_site(&_dx33, &API_class, List_get(API__saveGroups, (int32_t)(_loc2_)), "name")), param1)) {
-			return AS3_ITEM_TO(SaveGroup *, List_get(API__saveGroups, (int32_t)(_loc2_)), List_getObj(API__saveGroups, (int32_t)(_loc2_)), &SaveGroup_class);
+	while (_loc2_ < List_length(AS3_NN(As3List *, API__saveGroups))) {
+		if (as3_streq(any_to_str(dyn_get_site(&_dx33, &API_class, List_getU(API__saveGroups, _loc2_), "name")), param1)) {
+			return AS3_ANY_TO(SaveGroup *, List_getU(API__saveGroups, _loc2_), &SaveGroup_class);
 		}
 		_loc2_++;
 	}
@@ -1775,8 +1775,8 @@ void API_onCommandComplete(Event *volatile param1)
 	loader = ((SmartURLLoader *)any_cast(AS3_NN(Event *, e)->target, &SmartURLLoader_class));
 	API_echo(AS3_CAT("INPUT: \n", any_to_str(SmartURLLoader_get_response(loader)), "\n"));
 	i = 0;
-	while (i < AS3_NN(As3List *, API__preloadAssets)->length) {
-		if (any_eq(List_get(API__preloadAssets, (int32_t)(i)), any_obj(loader))) {
+	while (i < List_length(AS3_NN(As3List *, API__preloadAssets))) {
+		if (any_eq(List_getU(API__preloadAssets, i), any_obj(loader))) {
 			List_spliceDrop(AS3_NN(As3List *, API__preloadAssets), (int32_t)(i), 1, NULL);
 			break;
 		}
@@ -1826,8 +1826,8 @@ void API_onCommandError(Event *param1)
 	_loc3_ = ((SmartURLLoader *)any_cast(AS3_NN(Event *, param1)->target, &SmartURLLoader_class));
 	dyn_set_site(&_dx274, &API_class, _loc2_, "owner", AS3_NN(SmartURLLoader *, _loc3_)->owner);
 	_loc4_ = 0;
-	while (_loc4_ < AS3_NN(As3List *, API__preloadAssets)->length) {
-		if (any_eq(List_get(API__preloadAssets, (int32_t)(_loc4_)), any_obj(_loc3_))) {
+	while (_loc4_ < List_length(AS3_NN(As3List *, API__preloadAssets))) {
+		if (any_eq(List_getU(API__preloadAssets, _loc4_), any_obj(_loc3_))) {
 			List_spliceDrop(AS3_NN(As3List *, API__preloadAssets), (int32_t)(_loc4_), 1, NULL);
 			break;
 		}
@@ -1921,16 +1921,16 @@ bool API_isFlashVersion(uint32_t param1, uint32_t param2, uint32_t param3, uint3
 	_loc6_ = ((As3List *)any_to_obj(dyn_callv_site(&_dx278, &API_class, List_get(as3_str_split(AS3_NN(const char *, Capabilities_version), " ", 0x7fffffff), 1), "split", 1, (Any[]){any_str(",")})));
 	_loc7_ = arguments;
 	_loc8_ = 0;
-	while (_loc8_ < AS3_NN(As3List *, _loc7_)->length) {
-		_t1 = _loc6_, _t2 = _loc8_, _t3 = AS3_UINT(any_to_num(List_get(_loc6_, (int32_t)(_loc8_)))), List_set(_t1, (int32_t)(_t2), any_num(_t3));
+	while (_loc8_ < List_length(AS3_NN(As3List *, _loc7_))) {
+		_t1 = _loc6_, _t2 = _loc8_, _t3 = AS3_UINT(any_to_num(List_getU(_loc6_, _loc8_))), List_setU(_t1, _t2, any_num(_t3));
 		_loc8_++;
 	}
 	_loc8_ = 0;
-	while (_loc8_ < AS3_NN(As3List *, _loc7_)->length) {
-		if (any_to_num(List_get(_loc6_, (int32_t)(_loc8_))) > any_to_num(List_get(_loc7_, (int32_t)(_loc8_)))) {
+	while (_loc8_ < List_length(AS3_NN(As3List *, _loc7_))) {
+		if (any_to_num(List_getU(_loc6_, _loc8_)) > any_to_num(List_getU(_loc7_, _loc8_))) {
 			return true;
 		}
-		if (any_to_num(List_get(_loc6_, (int32_t)(_loc8_))) < any_to_num(List_get(_loc7_, (int32_t)(_loc8_)))) {
+		if (any_to_num(List_getU(_loc6_, _loc8_)) < any_to_num(List_getU(_loc7_, _loc8_))) {
 			return false;
 		}
 		_loc8_++;

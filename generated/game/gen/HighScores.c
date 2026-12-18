@@ -116,7 +116,7 @@ As3List *HighScores_ProcessScores(URLLoader *param1)
 		_loc7_ = AS3_INT(as3_str_num(as3_str_substring(AS3_NN(const char *, _loc5_), 0, as3_str_indexOf(AS3_NN(const char *, _loc5_), "/", 0))));
 		_loc8_ = AS3_INT(as3_str_num(as3_str_substring(AS3_NN(const char *, as3_str_substring(AS3_NN(const char *, _loc5_), (Number)(((int64_t)(as3_str_indexOf(AS3_NN(const char *, _loc5_), "/", 0)) + 1)), 0x7fffffff)), 0, 2)));
 		Date_setFullYear((Date *)_loc9_, _loc6_, _loc7_, _loc8_);
-		List_push(AS3_NN(As3List *, _loc4_), any_obj(Dict_of(5, "Name", dyn_index_in(&HighScores_class, any_obj(_loc10_), any_str("name")), "Points", dyn_index_in(&HighScores_class, any_obj(_loc10_), any_str("points")), "Website", dyn_index_in(&HighScores_class, any_obj(_loc10_), any_str("website")), "Rank", any_num(((int64_t)(AS3_NN(As3List *, _loc4_)->length) + 1)), "SDate", any_obj(_loc9_))));
+		List_push(AS3_NN(As3List *, _loc4_), any_obj(Dict_of(5, "Name", dyn_index_in(&HighScores_class, any_obj(_loc10_), any_str("name")), "Points", dyn_index_in(&HighScores_class, any_obj(_loc10_), any_str("points")), "Website", dyn_index_in(&HighScores_class, any_obj(_loc10_), any_str("website")), "Rank", any_num(((int64_t)(List_length(AS3_NN(As3List *, _loc4_))) + 1)), "SDate", any_obj(_loc9_))));
 	}
 	return _loc4_;
 	return NULL;

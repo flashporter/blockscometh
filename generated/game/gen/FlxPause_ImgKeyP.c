@@ -127,6 +127,7 @@ static const As3GcRef FlxPause_ImgKeyP_gcRefs[] = {
 	{(uint16_t)offsetof(FlxPause_ImgKeyP, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxPause_ImgKeyP, scale9Grid), 0},
 	{(uint16_t)offsetof(FlxPause_ImgKeyP, _clipBd), 0},
+	{(uint16_t)offsetof(FlxPause_ImgKeyP, _filterBd), 0},
 	{(uint16_t)offsetof(FlxPause_ImgKeyP, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxPause_ImgKeyP, _ct), 0},
 	{(uint16_t)offsetof(FlxPause_ImgKeyP, bitmapData), 0},
@@ -136,7 +137,7 @@ const As3Class FlxPause_ImgKeyP_class = {
 	"FlxPause_ImgKeyP", &BitmapAsset_class, (void *(*)(void))FlxPause_ImgKeyP_new,
 	.gvt = &FlxPause_ImgKeyP_gvt,
 	.gcRefs = FlxPause_ImgKeyP_gcRefs,
-	.gcRefCount = 18,
+	.gcRefCount = 19,
 };
 
 FlxPause_ImgKeyP *FlxPause_ImgKeyP_new(void)
