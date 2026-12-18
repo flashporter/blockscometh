@@ -111,7 +111,7 @@ class lookups by a name made at run time (a class only such a name reaches is no
   FlxPreloader.as:170: _loc4_ = Class(getDefinitionByName(className));
   FlxU.as:82: public static function getClass(param1:String) : Class
   FlxU.as:84: return getDefinitionByName(param1) as Class;
-  Loader.as:128: return getDefinitionByName(name) as Class;
+  Loader.as:130: return getDefinitionByName(name) as Class;
   ApplicationDomain.as:25: return getDefinitionByName(name);
   ApplicationDomain.as:31: return getDefinitionByName(name) != null;
   GBPreloader.as:147: mainClass = Class(getDefinitionByName(className));
